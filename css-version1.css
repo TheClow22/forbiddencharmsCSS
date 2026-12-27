@@ -2930,6 +2930,10 @@ html.js .category .forums .fs-panel.is-active{
   text-shadow: none;
 }
 
+.profile-username strong {
+  font-weight: 400 !important;
+}
+
 .header-stats {
   display: flex;
   gap: 10px;
