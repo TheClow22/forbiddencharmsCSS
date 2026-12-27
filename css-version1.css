@@ -2918,8 +2918,9 @@ html.js .category .forums .fs-panel.is-active{
 }
 
 .profile-username {
-  font-family: 'Glamour', var(--font-3);
-  font-size: 42px;
+  font-family: 'Grimoire', var(--font-3);
+  font-size: 48px;
+  font-weight: normal;
   line-height: 1;
   margin: 0;
   background: var(--co-gradient);
@@ -3228,7 +3229,7 @@ html.js .category .forums .fs-panel.is-active{
 }
 
 .module-header h2 {
-  font-family: var(--font-3);
+  font-family: 'Historical';
   font-size: 12px;
   text-transform: uppercase;
   letter-spacing: 2px;
@@ -3469,7 +3470,7 @@ html.js .category .forums .fs-panel.is-active{
 }
 
 .identity-header h2 {
-  font-family: Glamour;
+  font-family: 'Historical';
   font-size: 12px;
   text-transform: uppercase;
   letter-spacing: 2px;
