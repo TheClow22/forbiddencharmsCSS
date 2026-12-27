@@ -2920,7 +2920,7 @@ html.js .category .forums .fs-panel.is-active{
 .profile-username {
   font-family: 'Grimoire', var(--font-3);
   font-size: 48px;
-  font-weight: normal;
+  font-weight: 400 !important;
   line-height: 1;
   margin: 0;
   background: var(--co-gradient);
