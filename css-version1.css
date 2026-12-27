@@ -793,12 +793,17 @@ h1.qeel_title i {
   border: 2px solid transparent;
 }
 
+/* Icônes (cp, sf, th) */
 .group-card span:first-child {
+  display: inline-block;
   font-size: 26px;
   transition: transform 0.3s ease;
 }
 
-.group-card span:first-child {
+.group-card span.sf-snake:first-child { font-size: 32px; }
+
+/* Noms des maisons */
+.group-card .group-name {
   font-family: 'Grimoire';
   font-size: 20px;
   letter-spacing: 1px;
@@ -813,7 +818,7 @@ h1.qeel_title i {
 .group-card.pragmatistes span:first-child { color: #98A0AE; }
 
 .group-card.intacts { border-color: #670404; }
-.group-card.intacts span:first-child { color: #6704045; }
+.group-card.intacts span:first-child { color: #670404; }
 
 .group-card.ambigus { border-color: #B79415; }
 .group-card.ambigus span:first-child { color: #B79415; }
@@ -824,14 +829,14 @@ h1.qeel_title i {
 .group-card.conscients { border-color: #215037; }
 .group-card.conscients span:first-child { color: #215037; }
 
-/* Hover effects */
+/* Survol */
 .group-card:hover {
   background: var(--co-gradient);
   transform: translateY(-3px);
   box-shadow: 0 8px 20px rgba(0,0,0,0.3);
 }
 
-.group-card:hover .cp {
+.group-card:hover span:first-child {
   color: white;
   transform: scale(1.15);
 }
