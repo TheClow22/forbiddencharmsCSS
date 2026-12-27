@@ -6131,3 +6131,52 @@ a.fsb-btn:hover{color:var(--co-3)!important}
   text-align: left;
 }
 
+/* ============================================ */
+/* BILLETS ENSORCELÉS */
+/* ============================================ */
+.billet { --cire: #5a3a22; max-width: 430px; margin: 20px auto 20px 0; }
+.billet.billet-droite { margin: 20px 0 20px auto; }
+.billet.gryffondor { --cire: #670404; }
+.billet.poufsouffle { --cire: #B79415; }
+.billet.serdaigle { --cire: #243565; }
+.billet.serpentard { --cire: #215037; }
+
+/* Billet plié */
+.billet details > summary {
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  padding: 18px; margin: 0;
+  background: #d9c59a; color: #3b2a18;
+  border: 1px dashed #8a6d45; border-radius: 4px 30px 4px 30px;
+  text-transform: none; letter-spacing: 0; cursor: pointer;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.4);
+}
+.billet details > summary::before { content: none !important; }
+.billet summary .cp { font-size: 34px; color: var(--cire); animation: billet-vole 2.5s ease-in-out infinite; }
+.billet-pour { font-family: 'Grimoire'; font-size: 24px; }
+.billet-note { font-family: 'Libre Baskerville'; font-size: 11px; font-style: italic; }
+
+/* Parchemin déplié */
+.billet-papier {
+  margin-top: 6px; padding: 22px 26px;
+  background: radial-gradient(circle, #efe2bf 55%, #cdb483 100%);
+  color: #2e2013; border-radius: 3px;
+  box-shadow: 0 8px 18px rgba(0,0,0,0.45);
+  animation: billet-deplie 0.6s ease;
+  transform-origin: top;
+}
+.billet-lieu { font-family: 'Libre Baskerville'; font-size: 11px; font-style: italic; text-align: right; }
+.billet-texte { font-family: 'Handwriting', cursive; font-size: 22px; line-height: 1.4; margin: 14px 0; text-align: left; }
+.billet-signature { font-family: 'Handwriting', cursive; font-size: 26px; text-align: right; }
+
+/* Cachet de cire */
+.billet-cachet {
+  display: flex; align-items: center; justify-content: center;
+  width: 48px; height: 48px; margin-top: -20px;
+  border-radius: 50%; background: var(--cire); color: #f1e3c0;
+  font-family: 'Grimoire'; font-size: 24px;
+  box-shadow: inset 0 0 0 4px rgba(0,0,0,0.25), 0 3px 6px rgba(0,0,0,0.4);
+  transform: rotate(-12deg);
+}
+
+@keyframes billet-vole { 0%, 100% { transform: translateY(0) rotate(-6deg); } 50% { transform: translateY(-6px) rotate(6deg); } }
+@keyframes billet-deplie { from { opacity: 0; transform: scaleY(0.1); } to { opacity: 1; transform: scaleY(1); } }
