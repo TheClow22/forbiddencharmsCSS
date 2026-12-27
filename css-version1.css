@@ -6165,7 +6165,7 @@ a.fsb-btn:hover{color:var(--co-3)!important}
   transform-origin: top;
 }
 .billet-lieu { font-family: 'Libre Baskerville'; font-size: 11px; font-style: italic; text-align: right; }
-.billet-texte { font-family: 'Handwriting', cursive; font-size: 22px; line-height: 1.4; margin: 14px 0; text-align: left; }
+.billet-texte { font-family: 'Handwriting', cursive; font-size: 32px; line-height: 1.4; margin: 14px 0; text-align: left; }
 .billet-signature { font-family: 'Handwriting', cursive; font-size: 26px; text-align: right; }
 
 /* Cachet de cire */
