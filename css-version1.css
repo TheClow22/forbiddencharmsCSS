@@ -799,8 +799,8 @@ h1.qeel_title i {
 }
 
 .group-card span:first-child {
-  font-family: var(--font-2);
-  font-size: 25px;
+  font-family: 'Grimoire';
+  font-size: 20px;
   letter-spacing: 1px;
   color: var(--textColorAccent);
   font-weight: 500;
