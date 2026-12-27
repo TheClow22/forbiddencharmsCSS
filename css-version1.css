@@ -796,11 +796,11 @@ h1.qeel_title i {
 /* Icônes (cp, sf, th) */
 .group-card span:first-child {
   display: inline-block;
+  height: 30px;
+  line-height: 30px;
   font-size: 26px;
   transition: transform 0.3s ease;
 }
-
-.group-card span.sf-snake:first-child { font-size: 32px; }
 
 /* Noms des maisons */
 .group-card .group-name {
