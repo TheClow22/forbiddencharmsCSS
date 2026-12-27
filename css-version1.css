@@ -809,20 +809,20 @@ h1.qeel_title i {
 }
 
 /* Couleurs par groupe */
-.group-card.pragmatistes { border-color: #9B9BAB; }
-.group-card.pragmatistes .cp { color: #9B9BAB; }
+.group-card.pragmatistes { border-color: #98A0AE; }
+.group-card.pragmatistes .cp { color: #98A0AE; }
 
-.group-card.intacts { border-color: #E9E7BE; }
-.group-card.intacts .cp { color: #E9E7BE; }
+.group-card.intacts { border-color: #670404; }
+.group-card.intacts .cp { color: #6704045; }
 
-.group-card.ambigus { border-color: #BBA286; }
-.group-card.ambigus .cp { color: #BBA286; }
+.group-card.ambigus { border-color: #B79415; }
+.group-card.ambigus .cp { color: #B79415; }
 
-.group-card.irreversibles { border-color: #BFE5F8; }
-.group-card.irreversibles .cp { color: #BFE5F8; }
+.group-card.irreversibles { border-color: #243565; }
+.group-card.irreversibles .cp { color: #243565; }
 
-.group-card.conscients { border-color: #F0958F; }
-.group-card.conscients .cp { color: #F0958F; }
+.group-card.conscients { border-color: #215037; }
+.group-card.conscients .cp { color: #215037; }
 
 /* Hover effects */
 .group-card:hover {
@@ -2817,7 +2817,7 @@ html.js .category .forums .fs-panel.is-active{
 /* Le "contenu réel" (que FA peut baliser en h2/a/etc.) */
 .cateFloatText,
 .cateFloatText *{
-  font-family:'Nebula', serif !important;
+  font-family:'Grimoire', serif !important;
   font-size: clamp(34px, 4.5vw, 54px) !important;
   line-height: 1 !important;
   letter-spacing: 2px !important;
