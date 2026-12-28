@@ -6180,3 +6180,93 @@ a.fsb-btn:hover{color:var(--co-3)!important}
 
 @keyframes billet-vole { 0%, 100% { transform: translateY(0) rotate(-6deg); } 50% { transform: translateY(-6px) rotate(6deg); } }
 @keyframes billet-deplie { from { opacity: 0; transform: scaleY(0.1); } to { opacity: 1; transform: scaleY(1); } }
+
+
+/* ===== MYRÉA : LISTE DES REFLETS ===== */
+
+/* La carte : contour en dégradé, coins coupés */
+.myr-carte {
+  --myr-coin: 22px;
+  max-width: 640px;
+  margin: 0 auto 24px;
+  padding: 1.5px;
+  background: linear-gradient(135deg, var(--co-1), transparent 45%, var(--co-1));
+  clip-path: polygon(var(--myr-coin) 0, calc(100% - var(--myr-coin)) 0, 100% var(--myr-coin), 100% calc(100% - var(--myr-coin)), calc(100% - var(--myr-coin)) 100%, var(--myr-coin) 100%, 0 calc(100% - var(--myr-coin)), 0 var(--myr-coin));
+}
+
+/* L'intérieur : le "verre" du miroir */
+.myr-verre {
+  padding: 22px 26px;
+  background: var(--neutralDarker);
+  clip-path: inherit;
+}
+
+.myr-entete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+}
+.myr-titre {
+  font-family: var(--font-3);
+  font-size: 22px;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+.myr-date {
+  margin-left: auto;
+  font-size: 11px;
+  opacity: .7;
+}
+
+/* Public / Privé */
+.myr-visibilite {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 1px 12px;
+  border: 1px solid var(--co-1);
+  border-radius: 20px;
+  font-size: 11px;
+  color: var(--textColorAccent);
+}
+
+/* Texte et images du reflet */
+.myr-contenu {
+  margin: 16px 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--textColorAccent);
+  overflow-wrap: anywhere;
+}
+.myr-contenu img {
+  max-width: 100%;
+  max-height: 420px;
+  height: auto;
+  border-radius: 8px;
+}
+
+.myr-pied {
+  padding-top: 10px;
+  border-top: 1px solid var(--neutralDark);
+  font-size: 12px;
+}
+
+/* Sujet épinglé = page d'accueil du miroir */
+.myr-ouvrir { display: none; }
+.myr-type:empty { display: none; }
+
+.myr-carte:has(.myr-type:not(:empty)) { text-align: center; }
+.myr-carte:has(.myr-type:not(:empty)) .myr-entete { justify-content: center; }
+.myr-carte:has(.myr-type:not(:empty)) .myr-type,
+.myr-carte:has(.myr-type:not(:empty)) .myr-date,
+.myr-carte:has(.myr-type:not(:empty)) .myr-contenu,
+.myr-carte:has(.myr-type:not(:empty)) .myr-pied,
+.myr-carte:has(.myr-type:not(:empty)) .myr-visibilite { display: none; }
+.myr-carte:has(.myr-type:not(:empty)) .myr-ouvrir {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 6px 20px;
+  border: 1px solid var(--co-1);
+  border-radius: 20px;
+  font-size: 12px;
+}
