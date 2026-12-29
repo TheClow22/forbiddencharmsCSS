@@ -6374,14 +6374,14 @@ a.fsb-btn:hover{color:var(--co-3)!important}
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
+  gap: 14px;
   width: 100%;
-  max-width: 310px;
+  max-width: 440px;
   margin: 0 auto;
-  padding: 18px 14px;
+  padding: 26px 20px;
   text-align: center;
   background: linear-gradient(135deg, var(--perso1), var(--perso2) 45%, var(--perso1));
-  clip-path: polygon(22px 0, calc(100% - 22px) 0, 100% 22px, 100% calc(100% - 22px), calc(100% - 22px) 100%, 22px 100%, 0 calc(100% - 22px), 0 22px);
+  clip-path: polygon(30px 0, calc(100% - 30px) 0, 100% 30px, 100% calc(100% - 30px), calc(100% - 30px) 100%, 30px 100%, 0 calc(100% - 30px), 0 30px);
 }
 .myr-accueil::before {
   content: "";
@@ -6389,27 +6389,29 @@ a.fsb-btn:hover{color:var(--co-3)!important}
   inset: 2px;
   z-index: -1;
   background: var(--neutralDarker);
-  clip-path: polygon(21px 0, calc(100% - 21px) 0, 100% 21px, 100% calc(100% - 21px), calc(100% - 21px) 100%, 21px 100%, 0 calc(100% - 21px), 0 21px);
+  clip-path: polygon(29px 0, calc(100% - 29px) 0, 100% 29px, 100% calc(100% - 29px), calc(100% - 29px) 100%, 29px 100%, 0 calc(100% - 29px), 0 29px);
 }
 /* Les retours à la ligne du message ne cassent pas la mise en page */
 .myr-accueil br { display: none; }
 
 .myr-humeur {
-  padding: 4px 12px;
-  font-size: 12px;
+  padding: 7px 18px;
+  font-family: var(--font-4);
+  font-style: italic;
+  font-size: 14px;
   border: 1px solid var(--perso1);
-  border-radius: 14px 14px 14px 4px;
+  border-radius: 18px 18px 18px 4px;
 }
 
 /* Le GIF et sa lumière qui tourne */
 .myr-portrait {
   position: relative;
   overflow: hidden;
-  width: 178px;
-  height: 178px;
+  width: 260px;
+  height: 260px;
   flex: none;
   background: var(--perso2);
-  clip-path: polygon(52px 0, calc(100% - 52px) 0, 100% 52px, 100% calc(100% - 52px), calc(100% - 52px) 100%, 52px 100%, 0 calc(100% - 52px), 0 52px);
+  clip-path: polygon(76px 0, calc(100% - 76px) 0, 100% 76px, 100% calc(100% - 76px), calc(100% - 76px) 100%, 76px 100%, 0 calc(100% - 76px), 0 76px);
 }
 .myr-portrait::before {
   content: "";
@@ -6421,13 +6423,13 @@ a.fsb-btn:hover{color:var(--co-3)!important}
 .myr-portrait img,
 .myr-nom {
   position: absolute;
-  clip-path: polygon(50px 0, calc(100% - 50px) 0, 100% 50px, 100% calc(100% - 50px), calc(100% - 50px) 100%, 50px 100%, 0 calc(100% - 50px), 0 50px);
+  clip-path: polygon(74px 0, calc(100% - 74px) 0, 100% 74px, 100% calc(100% - 74px), calc(100% - 74px) 100%, 74px 100%, 0 calc(100% - 74px), 0 74px);
 }
 .myr-accueil .myr-portrait img {
   top: 4px;
   left: 4px;
-  width: 170px !important;
-  height: 170px !important;
+  width: 252px !important;
+  height: 252px !important;
   max-width: none !important;
   max-height: none !important;
   margin: 0;
@@ -6438,18 +6440,40 @@ a.fsb-btn:hover{color:var(--co-3)!important}
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  padding: 0 24px 17px;
-  font-family: var(--font-3);
-  font-size: 16px;
+  padding: 0 30px 22px;
+  font-family: 'Historical', var(--font-3);
+  font-size: 27px;
   line-height: 1.1;
   color: #fff;
   text-shadow: 0 1px 4px #000;
   background: linear-gradient(transparent 55%, rgba(0, 0, 0, .85));
 }
 
-.myr-citation { font-style: italic; font-size: 15px; }
-.myr-lieu { font-size: 12px; color: var(--perso1); }
+.myr-citation { font-family: 'Handwriting', cursive; font-size: 30px; line-height: 1.25; }
+.myr-lieu { font-family: var(--font-4); font-style: italic; font-size: 14px; color: var(--perso1); }
 .myr-lieu::before { content: "⌖ "; }
+
+/* L'ornement : lune, boule de cristal, étoiles */
+.myr-ornement {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  color: var(--perso1);
+}
+.myr-ornement::before,
+.myr-ornement::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--perso1));
+}
+.myr-ornement::after { transform: scaleX(-1); }
+.myr-ornement .cp { font-size: 17px; }
+.myr-ornement .cp-crystal-ball {
+  font-size: 30px;
+  animation: myr-lueur 3s ease-in-out infinite;
+}
 
 /* Le bouton et la baguette */
 .myr-accueil .myr-bouton {
@@ -6458,19 +6482,21 @@ a.fsb-btn:hover{color:var(--co-3)!important}
   gap: 8px;
   width: auto;
   height: auto;
-  min-height: 40px;
-  padding: 6px 18px;
-  font: inherit;
-  font-size: 13px;
+  min-height: 46px;
+  padding: 9px 24px;
+  font-family: var(--font-4);
+  font-size: 14px;
+  text-transform: none;
+  letter-spacing: .5px;
   color: var(--textColorAccent);
   background: transparent;
   border: 1px solid var(--perso1);
-  border-radius: 22px;
+  border-radius: 26px;
   cursor: pointer;
 }
 .myr-bouton .cp {
   display: inline-block;
-  font-size: 18px;
+  font-size: 22px;
   color: var(--perso1);
   transform-origin: 20% 80%;
   animation: myr-baguette 1.8s ease-in-out infinite;
@@ -6480,9 +6506,9 @@ a.fsb-btn:hover{color:var(--co-3)!important}
 .myr-souvenirs {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  grid-template-rows: 84px 22px 22px 84px;
-  grid-auto-rows: 100px;
-  gap: 6px;
+  grid-template-rows: 124px 33px 33px 124px;
+  grid-auto-rows: 145px;
+  gap: 8px;
   width: 100%;
   animation: myr-apparait .6s ease;
 }
@@ -6504,9 +6530,10 @@ a.fsb-btn:hover{color:var(--co-3)!important}
   overflow: hidden;
   min-height: 0;
   padding: 6px;
-  font-style: italic;
-  font-size: 12px;
-  line-height: 1.3;
+  font-family: 'Handwriting', cursive;
+  font-size: 20px;
+  overflow-wrap: normal;
+  line-height: 1.2;
   border: 1px solid var(--perso1);
 }
 /* Place de chaque souvenir : colonne / rangées */
@@ -6520,8 +6547,9 @@ a.fsb-btn:hover{color:var(--co-3)!important}
 
 @keyframes myr-tourne { to { transform: rotate(360deg); } }
 @keyframes myr-baguette { 0%, 100% { transform: rotate(-10deg); } 50% { transform: rotate(16deg); } }
+@keyframes myr-lueur { 0%, 100% { text-shadow: 0 0 3px var(--perso1); } 50% { text-shadow: 0 0 14px var(--perso1); } }
 @keyframes myr-apparait { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .myr-portrait::before, .myr-bouton .cp, .myr-souvenirs { animation: none; }
+  .myr-portrait::before, .myr-bouton .cp, .myr-ornement .cp, .myr-souvenirs { animation: none; }
 }
