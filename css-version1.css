@@ -6556,77 +6556,168 @@ a.fsb-btn:hover{color:var(--co-3)!important}
 
 /* ===== MYRÉA : LES REFLETS DU QUOTIDIEN ===== */
 
+/* Le cadre du reflet : plus étroit, aux couleurs du forum */
+.myr-carte:has(.myr-reflet) {
+  max-width: 460px;
+  padding: 2px;
+  background: linear-gradient(135deg, var(--co-1), var(--co-2) 45%, var(--co-1));
+}
+.myr-carte:has(.myr-reflet) .myr-verre {
+  padding: 22px 20px;
+  background:
+    radial-gradient(circle at 50% 0, color-mix(in srgb, var(--co-1) 28%, transparent), transparent 55%),
+    radial-gradient(circle at 50% 100%, color-mix(in srgb, var(--co-2) 18%, transparent), transparent 50%),
+    var(--neutralDarker);
+}
+
 .myr-reflet {
   --perso1: var(--co-1);
+  --perso2: var(--co-2);
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 14px;
+  gap: 16px;
   width: 100%;
-  max-width: 440px;
+  max-width: 420px;
   margin: 0 auto;
   text-align: center;
+  color: var(--textColorAccent);
 }
-/* Retours à la ligne ignorés partout, sauf dans la légende */
 .myr-reflet br { display: none; }
 .myr-reflet .myr-legende br { display: inline; }
-.myr-reflet > div:empty { display: none; }
 
-/* Photos */
-.myr-cadre { position: relative; width: 100%; }
-.myr-photos { position: relative; width: 100%; }
+/* Petites étoiles qui scintillent */
+.myr-etincelle {
+  position: absolute;
+  font-size: 13px;
+  color: var(--co-1);
+  pointer-events: none;
+  animation: myr-scintille 2.6s ease-in-out infinite;
+}
+
+/* Le miroir photo : même taille pour toutes les images */
+.myr-cadre {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: 100%;
+  max-width: 320px;
+  padding: 4px;
+  background: var(--co-2);
+  clip-path: polygon(34px 0, calc(100% - 34px) 0, 100% 34px, 100% calc(100% - 34px), calc(100% - 34px) 100%, 34px 100%, 0 calc(100% - 34px), 0 34px);
+}
+.myr-cadre::before {
+  content: "";
+  position: absolute;
+  inset: -50%;
+  z-index: -1;
+  background: conic-gradient(var(--co-2), var(--co-1), #fff6d8, var(--co-1), var(--co-2), var(--co-2), var(--co-1), #fff6d8, var(--co-1), var(--co-2));
+  animation: myr-tourne 6s linear infinite;
+}
+.myr-photos {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow-y: auto;
+  scroll-snap-type: y mandatory;
+  scrollbar-width: none;
+  background: var(--neutralDarker);
+  clip-path: polygon(32px 0, calc(100% - 32px) 0, 100% 32px, 100% calc(100% - 32px), calc(100% - 32px) 100%, 32px 100%, 0 calc(100% - 32px), 0 32px);
+}
+.myr-photos::-webkit-scrollbar { display: none; }
 .myr-reflet .myr-photos img {
   display: block;
   width: 100% !important;
-  height: auto;
-  max-width: 100% !important;
-  max-height: 560px !important;
-  margin: 0;
-  object-fit: cover;
-  border-radius: 12px;
-}
-/* À partir de 2 photos : défilement vertical, la suivante dépasse */
-.myr-photos.myr-plusieurs {
-  height: 480px;
-  overflow-y: auto;
-  overscroll-behavior: auto;
-  scroll-snap-type: y proximity;
-  scrollbar-width: none;
-}
-.myr-photos.myr-plusieurs::-webkit-scrollbar { display: none; }
-.myr-reflet .myr-photos.myr-plusieurs img {
-  height: 430px !important;
+  height: 100% !important;
+  max-width: none !important;
   max-height: none !important;
-  margin-bottom: 8px;
+  margin: 0;
+  border-radius: 0;
+  object-fit: cover;
   scroll-snap-align: start;
+  scroll-snap-stop: always;
 }
+
+/* Compteur, points et flèche : seulement à partir de 2 photos */
 .myr-compteur {
   position: absolute;
-  top: 10px;
-  right: 10px;
-  padding: 3px 10px;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 2px 12px;
+  font-family: var(--font-4);
   font-size: 11px;
   color: #fff;
-  background: rgba(0, 0, 0, .65);
+  background: rgba(0, 0, 0, .6);
   border-radius: 12px;
   pointer-events: none;
 }
+.myr-points {
+  position: absolute;
+  top: 50%;
+  right: 14px;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  pointer-events: none;
+}
+.myr-points span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .55);
+  box-shadow: 0 0 3px #000;
+}
+.myr-points span.actif { background: var(--co-1); transform: scale(1.4); }
 .myr-indice {
-  margin-top: 6px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: -8px;
   font-family: var(--font-4);
   font-style: italic;
-  font-size: 11px;
-  opacity: .65;
+  font-size: 12px;
+  color: var(--co-2);
+}
+.myr-indice span { animation: myr-descend 1.4s ease-in-out infinite; }
+
+/* Citation */
+.myr-reflet .myr-citation {
+  width: 100%;
+  padding: 4px 10px;
+  font-size: 32px;
+  color: var(--co-2);
+}
+.myr-reflet .myr-citation::before,
+.myr-reflet .myr-citation::after {
+  content: "✦";
+  display: block;
+  font-size: 13px;
+  color: var(--co-1);
 }
 
-/* Citation, légende, musique */
-.myr-reflet .myr-citation { padding: 0 10px; }
-.myr-legende {
-  font-family: var(--font-4);
-  font-size: 14px;
-  line-height: 1.7;
+/* Musique */
+.myr-musique {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 8px;
+  border: 1px solid var(--co-1);
+  border-radius: 18px;
 }
-.myr-musique { width: 100%; }
+.myr-titre-bloc {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-family: var(--font-3);
+  font-size: 15px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--co-2);
+}
+.myr-titre-bloc .cp { color: var(--co-1); animation: myr-descend 1.6s ease-in-out infinite; }
 .myr-musique iframe {
   display: block;
   width: 100%;
@@ -6635,3 +6726,25 @@ a.fsb-btn:hover{color:var(--co-3)!important}
   border-radius: 12px;
 }
 .myr-erreur { font-size: 12px; font-style: italic; opacity: .7; }
+
+/* Lieu */
+.myr-reflet .myr-lieu {
+  padding: 5px 16px;
+  color: var(--co-2);
+  border: 1px solid var(--co-1);
+  border-radius: 20px;
+}
+
+/* Texte */
+.myr-legende {
+  font-family: var(--font-4);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+@keyframes myr-scintille { 0%, 100% { opacity: .2; transform: scale(.6); } 50% { opacity: 1; transform: scale(1.2); } }
+@keyframes myr-descend { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(4px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .myr-etincelle, .myr-cadre::before, .myr-indice span, .myr-titre-bloc .cp { animation: none; }
+}
