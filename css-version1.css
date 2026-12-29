@@ -6752,3 +6752,23 @@ a.fsb-btn:hover{color:var(--co-3)!important}
 @media (prefers-reduced-motion: reduce) {
   .myr-etincelle, .myr-cadre::before, .myr-indice span, .myr-titre-bloc .cp { animation: none; }
 }
+
+/* ===== MYRÉA : J'AIME / JE N'AIME PAS ===== */
+.myr-sujet .like_button.myr-jaime {
+  position: static;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  width: auto;
+  height: auto;
+  margin-top: 10px;
+  padding: 0;
+  background: transparent;
+}
+.myr-sujet .myr-jaime .rep-button {
+  padding: 3px 12px;
+  font-size: 12px;
+  color: var(--textColorAccent);
+  border: 1px solid var(--co-1);
+  border-radius: 20px;
+}
