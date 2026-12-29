@@ -6553,3 +6553,85 @@ a.fsb-btn:hover{color:var(--co-3)!important}
 @media (prefers-reduced-motion: reduce) {
   .myr-portrait::before, .myr-bouton .cp, .myr-ornement .cp, .myr-souvenirs { animation: none; }
 }
+
+/* ===== MYRÉA : LES REFLETS DU QUOTIDIEN ===== */
+
+.myr-reflet {
+  --perso1: var(--co-1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto;
+  text-align: center;
+}
+/* Retours à la ligne ignorés partout, sauf dans la légende */
+.myr-reflet br { display: none; }
+.myr-reflet .myr-legende br { display: inline; }
+.myr-reflet > div:empty { display: none; }
+
+/* Photos */
+.myr-cadre { position: relative; width: 100%; }
+.myr-photos { position: relative; width: 100%; }
+.myr-reflet .myr-photos img {
+  display: block;
+  width: 100% !important;
+  height: auto;
+  max-width: 100% !important;
+  max-height: 560px !important;
+  margin: 0;
+  object-fit: cover;
+  border-radius: 12px;
+}
+/* À partir de 2 photos : défilement vertical, la suivante dépasse */
+.myr-photos.myr-plusieurs {
+  height: 480px;
+  overflow-y: auto;
+  overscroll-behavior: auto;
+  scroll-snap-type: y proximity;
+  scrollbar-width: none;
+}
+.myr-photos.myr-plusieurs::-webkit-scrollbar { display: none; }
+.myr-reflet .myr-photos.myr-plusieurs img {
+  height: 430px !important;
+  max-height: none !important;
+  margin-bottom: 8px;
+  scroll-snap-align: start;
+}
+.myr-compteur {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 3px 10px;
+  font-size: 11px;
+  color: #fff;
+  background: rgba(0, 0, 0, .65);
+  border-radius: 12px;
+  pointer-events: none;
+}
+.myr-indice {
+  margin-top: 6px;
+  font-family: var(--font-4);
+  font-style: italic;
+  font-size: 11px;
+  opacity: .65;
+}
+
+/* Citation, légende, musique */
+.myr-reflet .myr-citation { padding: 0 10px; }
+.myr-legende {
+  font-family: var(--font-4);
+  font-size: 14px;
+  line-height: 1.7;
+}
+.myr-musique { width: 100%; }
+.myr-musique iframe {
+  display: block;
+  width: 100%;
+  height: 80px;
+  border: 0;
+  border-radius: 12px;
+}
+.myr-erreur { font-size: 12px; font-style: italic; opacity: .7; }
