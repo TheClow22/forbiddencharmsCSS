@@ -6773,141 +6773,52 @@ a.fsb-btn:hover{color:var(--co-3)!important}
   border-radius: 20px;
 }
 
-/* ===== MYRÉA : ornements, souvenirs, photos et musique ===== */
-document.addEventListener('DOMContentLoaded', function () {
+/* ===== MYRÉA : RÉPONSES (citations des commentaires) ===== */
+.myr-texte blockquote {
+  position: static !important;
+  margin: 0 0 12px !important;
+  padding: 2px 0 2px 12px !important;
+  background: none !important;
+  border: 0 !important;
+  border-left: 2px solid var(--co-1) !important;
+  border-radius: 0 !important;
+  font-family: inherit !important;
+  font-size: 12px !important;
+  line-height: 1.5 !important;
+}
+.myr-texte blockquote::before,
+.myr-texte blockquote cite::before { display: none !important; }
+.myr-texte blockquote cite {
+  position: static !important;
+  display: block !important;
+  padding: 0 !important;
+  font-size: 12px !important;
+  font-style: normal !important;
+  color: var(--co-1) !important;
+}
+.myr-texte blockquote div {
+  padding: 0 !important;
+  opacity: .7;
+  max-height: 110px;
+  overflow: auto;
+}
+.myr-texte blockquote img { max-height: 60px !important; width: auto !important; }
 
-  function creer(balise, classe, contenu) {
-    var el = document.createElement(balise);
-    el.className = classe;
-    if (contenu) { el.innerHTML = contenu; }
-    return el;
-  }
-
-  function ornement() {
-    var el = creer('div', 'myr-ornement',
-      '<i class="cp cp-moon"></i><i class="cp cp-crystal-ball"></i><i class="cp cp-stars"></i>');
-    el.setAttribute('aria-hidden', 'true');
-    return el;
-  }
-
-  /* ---------- ACCUEIL ---------- */
-  document.querySelectorAll('.myr-accueil .myr-portrait').forEach(function (portrait) {
-    portrait.parentNode.insertBefore(ornement(), portrait.nextSibling);
-  });
-
-  document.querySelectorAll('.myr-accueil .myr-souvenirs').forEach(function (galerie) {
-    var souvenirs = Array.prototype.filter.call(galerie.children, function (el) {
-      return el.tagName === 'IMG' || el.tagName === 'SPAN';
-    });
-
-    // Galerie vide : elle disparaît, sans bouton
-    if (!souvenirs.length) { galerie.remove(); return; }
-
-    souvenirs.forEach(function (el, i) { el.classList.add('s' + (i + 1)); });
-    galerie.classList.add('myr-ferme');
-
-    var bouton = creer('button', 'myr-bouton',
-      '<i class="cp cp-magic-wand" aria-hidden="true"></i><span>Ouvrir les souvenirs</span>');
-    bouton.type = 'button';
-    bouton.setAttribute('aria-expanded', 'false');
-    bouton.addEventListener('click', function () {
-      var ferme = galerie.classList.toggle('myr-ferme');
-      bouton.setAttribute('aria-expanded', String(!ferme));
-      bouton.lastChild.textContent = ferme ? 'Ouvrir les souvenirs' : 'Refermer les souvenirs';
-    });
-    galerie.parentNode.insertBefore(bouton, galerie);
-  });
-
-  /* ---------- REFLETS : DÉCOR ---------- */
-  document.querySelectorAll('.myr-reflet').forEach(function (reflet) {
-    var legende = reflet.querySelector('.myr-legende');
-    if (legende && legende.previousElementSibling) {
-      reflet.insertBefore(ornement(), legende);
-    }
-    reflet.insertBefore(ornement(), reflet.firstChild);
-
-    [['2%', '4%', 0], ['1%', '92%', 0.9], ['48%', '1%', 1.5], ['62%', '95%', 0.4]].forEach(function (p) {
-      var etoile = creer('span', 'myr-etincelle', '✦');
-      etoile.setAttribute('aria-hidden', 'true');
-      etoile.style.top = p[0];
-      etoile.style.left = p[1];
-      etoile.style.animationDelay = p[2] + 's';
-      reflet.appendChild(etoile);
-    });
-  });
-
-  /* ---------- REFLETS : PHOTOS ---------- */
-  document.querySelectorAll('.myr-reflet .myr-photos').forEach(function (bloc) {
-    var photos = Array.prototype.slice.call(bloc.querySelectorAll('img'));
-    if (!photos.length) { bloc.remove(); return; }
-
-    // On garde uniquement les images, toutes au même niveau
-    bloc.innerHTML = '';
-    photos.forEach(function (photo) { bloc.appendChild(photo); });
-
-    var cadre = creer('div', 'myr-cadre');
-    bloc.parentNode.insertBefore(cadre, bloc);
-    cadre.appendChild(bloc);
-    if (photos.length < 2) { return; }
-
-    var compteur = creer('span', 'myr-compteur');
-    var points = creer('div', 'myr-points', new Array(photos.length + 1).join('<span></span>'));
-    cadre.appendChild(compteur);
-    cadre.appendChild(points);
-    var indice = creer('div', 'myr-indice', '<span aria-hidden="true">↓</span>Fais défiler le miroir');
-    cadre.parentNode.insertBefore(indice, cadre.nextSibling);
-
-    function actualiser() {
-      var n = bloc.clientHeight ? Math.round(bloc.scrollTop / bloc.clientHeight) : 0;
-      n = Math.min(n, photos.length - 1);
-      compteur.textContent = (n + 1) + ' / ' + photos.length;
-      Array.prototype.forEach.call(points.children, function (point, i) {
-        point.className = i === n ? 'actif' : '';
-      });
-    }
-    bloc.addEventListener('scroll', actualiser);
-    actualiser();
-  });
-
-  /* ---------- REFLETS : SPOTIFY ---------- */
-  document.querySelectorAll('.myr-reflet .myr-musique').forEach(function (bloc) {
-    var lien = bloc.querySelector('a');
-    var texte = (lien ? lien.href + ' ' : '') + bloc.textContent;
-    var trouve = texte.match(/open\.spotify\.com\/(?:intl-[a-z-]+\/)?(?:embed\/)?(track|album|playlist|episode)\/([A-Za-z0-9]+)/);
-
-    if (!trouve) {
-      bloc.innerHTML = '<span class="myr-erreur">Lien Spotify non reconnu</span>';
-      return;
-    }
-    var lecteur = document.createElement('iframe');
-    lecteur.src = 'https://open.spotify.com/embed/' + trouve[1] + '/' + trouve[2];
-    lecteur.title = 'Lecteur Spotify';
-    lecteur.loading = 'lazy';
-    lecteur.allow = 'autoplay; encrypted-media; clipboard-write';
-    bloc.innerHTML = '<div class="myr-titre-bloc"><i class="cp cp-music-note" aria-hidden="true"></i>À l\'écoute</div>';
-    bloc.appendChild(lecteur);
-  });
-
-  /* ---------- COMMENTAIRES : RÉPONSES ---------- */
-  document.querySelectorAll('.myr-texte blockquote cite').forEach(function (cite) {
-    var nom = cite.textContent.replace(/\s*a écrit\s*:?\s*$/i, '').trim();
-    if (nom) { cite.textContent = '↪ En réponse à ' + nom; }
-  });
-
-  /* ---------- COMMENTAIRES : MURMURES PRIVÉS ---------- */
-  document.querySelectorAll('.myr-texte dl.spoiler').forEach(function (spoiler) {
-    var titre = spoiler.querySelector('dt');
-    // Seuls les spoilers nommés « privé » deviennent des murmures
-    if (!titre || !/priv[ée]/i.test(titre.textContent)) { return; }
-
-    var contenu = spoiler.querySelector('.spoiler_content') || spoiler.querySelector('dd');
-    if (!contenu) { return; }
-
-    var murmure = creer('details', 'myr-murmure', '<summary>✦ Murmure privé · toucher pour révéler</summary>');
-    var texte = creer('div', 'myr-murmure-texte');
-    while (contenu.firstChild) { texte.appendChild(contenu.firstChild); }
-    murmure.appendChild(texte);
-    spoiler.parentNode.replaceChild(murmure, spoiler);
-  });
-
-});
+/* ===== MYRÉA : MURMURES PRIVÉS ===== */
+.myr-texte .myr-murmure {
+  margin: 8px 0;
+  padding: 9px 16px;
+  border: 1px dashed var(--co-1);
+  border-radius: 14px;
+}
+.myr-texte .myr-murmure summary {
+  display: block;
+  margin: 0;
+  padding: 0;
+  text-transform: none;
+  letter-spacing: 1px;
+  color: var(--co-1);
+  cursor: pointer;
+}
+.myr-texte .myr-murmure[open] summary { margin-bottom: 8px; }
+.myr-texte .myr-murmure-texte { font-style: italic; }
