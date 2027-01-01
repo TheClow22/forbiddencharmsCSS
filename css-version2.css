@@ -2091,70 +2091,6 @@ padding: 25px;
     left: 0;
 }
 
-/* BARRE DE MENU SIDEBAR */
-.navig {
-    display: grid;
-    align-items: center;
-    position: relative;
-    transition: .3s all;
-}
-
-.navig_button {
-    cursor: pointer;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    box-sizing: border-box;
-    gap: 3px;
-    width: 26px;
-    height: 25px;
-    margin: 5px 20px 15px;
-    border: 1px solid var(--co-3);
-    border-radius: 50%;
-}
-
-.navig_button span {
-    display: block;
-    width: 14px;
-    height: 1px;
-    background: var(--contrast);
-}
-
-.navig:hover .navig_button span:nth-child(1) {
-    transform: rotate(45deg) translateY(0);
-    transition: top .3s cubic-bezier(0.21, 0.83, 0.26, 0.87),transform .3s cubic-bezier(0.21, 0.83, 0.26, 0.87) .3s;
-}
-
-.navig:hover .navig_button span:nth-child(2) {
-    display: none;
-}
-
-.navig:hover .navig_button span:nth-child(3) {
-    margin-top: -4px;
-    transform: rotate(-45deg) translateY(0);
-    transition: bottom .3s cubic-bezier(0.21, 0.83, 0.26, 0.87),transform .3s cubic-bezier(0.21, 0.83, 0.26, 0.87) .3s;
-}
-
-.navig_ctn {
-    position: absolute;
-    top: 45px;
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    background: var(--neutralDark);
-    border-radius: var(--radius);
-    padding: 10px;
-    transform: scale(0);
-    opacity: 0;
-    transition: opacity .3s;
-}
-
-.navig:hover .navig_ctn {
-    opacity: 1;
-    transform: scaleY(1);
-}
-
 /*SMS MINIFIED*/
 .bubble #wrapper {width:550px; margin: 0 auto; background: var(--neutral); padding: 20px; border-radius: var(--radius); border: 2px solid var(--neutral) } .bubble #wrapper::before { content: ''; display: block; margin: -20px auto 5px; width: 150px; height: 20px; background: var(--neutral); border-radius: 0 0 30px 30px }
 .bubble .poster-list { margin: 20px 0 0; background: var(--neutralDark); border-radius: var(--radius) var(--radius) 0 0 } 
@@ -3517,9 +3453,13 @@ body#phpbb{margin-top:0!important}
 /* Messenger : caché visuellement mais cliquable par JS */
 #FAM-button-open{position:fixed!important;left:-9999px!important;opacity:0!important;pointer-events:none!important}
 
-/* BARRE LATÉRALE — pastille flottante au milieu du bord gauche */
+/* LES DEUX PASTILLES — flottantes, au milieu des bords gauche et droit */
+:root{--pastille:var(--co-3)}
+[data-color-scheme="dark"]{--pastille:var(--co-1)}
 .fsb-sidebar{position:fixed;left:10px;top:0;bottom:0;width:44px;height:fit-content;margin:auto 0;z-index:998;display:flex;flex-direction:column;align-items:center;padding:5px 0 6px;background:var(--neutralDarker);border:1px solid var(--co-1);border-radius:22px;box-shadow:0 4px 16px rgba(0,0,0,.35);transition:all .3s;animation:fsb-bar .5s cubic-bezier(.4,0,.2,1) both}
-@keyframes fsb-bar{from{transform:translateX(-100%);opacity:0}to{transform:translateX(0);opacity:1}}
+/* celle de droite : recherche, jour/nuit, comptes, haut/bas de page */
+.fsb-sidebar.fsb-droite{--fsb-depart:100%;left:auto;right:10px;padding:6px 0}
+@keyframes fsb-bar{from{transform:translateX(var(--fsb-depart,-100%));opacity:0}to{transform:translateX(0);opacity:1}}
 .fsb-sidebar>*{animation:fsb-fade .4s ease both}
 .fsb-sidebar>*:nth-child(1){animation-delay:.15s}.fsb-sidebar>*:nth-child(2){animation-delay:.2s}.fsb-sidebar>*:nth-child(3){animation-delay:.25s}.fsb-sidebar>*:nth-child(4){animation-delay:.3s}.fsb-sidebar>*:nth-child(5){animation-delay:.35s}.fsb-sidebar>*:nth-child(6){animation-delay:.4s}.fsb-sidebar>*:nth-child(7){animation-delay:.45s}.fsb-sidebar>*:nth-child(8){animation-delay:.5s}.fsb-sidebar>*:nth-child(9){animation-delay:.55s}.fsb-sidebar>*:nth-child(10){animation-delay:.6s}
 @keyframes fsb-fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
@@ -3534,16 +3474,19 @@ body#phpbb{margin-top:0!important}
 /* TOOLTIPS */
 .fsb-tip{position:absolute;left:calc(100% + 12px);top:50%;transform:translateY(-50%) scale(.96);background:var(--neutralDarker);color:var(--contrast);padding:4px 12px;border-radius:8px;font-size:var(--small-size);font-weight:600;text-transform:uppercase;letter-spacing:1px;white-space:nowrap;opacity:0;pointer-events:none;transition:all .2s cubic-bezier(.43,.09,.38,2.56);z-index:1001}
 .fsb-tip::before{content:"";position:absolute;left:-4px;top:50%;transform:translateY(-50%) rotate(45deg);width:8px;height:8px;background:var(--neutralDarker);border-radius:1px}
+.fsb-droite .fsb-tip{left:auto;right:calc(100% + 12px)}
+.fsb-droite .fsb-tip::before{left:auto;right:-4px}
 .fsb-avatar:hover .fsb-tip,.fsb-btn:hover .fsb-tip{opacity:1;transform:translateY(-50%) scale(1)}
 
 /* SÉPARATEUR */
 .fsb-sep{width:18px;height:1px;background:var(--co-gradient);margin:5px 0;flex-shrink:0;opacity:.6}
 
-/* BOUTONS — icônes co-3 le jour, co-1 la nuit */
-.fsb-btn,a.fsb-btn{position:relative;width:34px;height:32px;border-radius:50%;border:none;background:0 0;color:var(--co-3)!important;font-weight:normal!important;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:15px;transition:all .25s;flex-shrink:0;margin:1px 0}
-[data-color-scheme="dark"] .fsb-btn{color:var(--co-1)!important}
+/* BOUTONS */
+.fsb-btn,a.fsb-btn{position:relative;width:34px;height:32px;border-radius:50%;border:none;background:0 0;color:var(--pastille)!important;font-weight:normal!important;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:15px;transition:all .25s;flex-shrink:0;margin:1px 0}
 .fsb-btn:hover{background:var(--co-3);color:white!important;transform:scale(1.08)}
 .fsb-btn.is-active{background:var(--co-gradient);color:white!important;border-radius:10px}
+/* la lune le jour, le soleil la nuit */
+:root:not([data-color-scheme="dark"]) .fsb-droite .cp-sun,[data-color-scheme="dark"] .fsb-droite .cp-moon{display:none}
 
 /* Forcer les icônes cappuccicons et bootstrap-icons dans TOUS les éléments de la sidebar */
 .fsb-sidebar .cp,.fsb-pop .cp{font-family:'cappuccicons'!important;font-style:normal;font-weight:normal;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
@@ -3557,6 +3500,11 @@ body#phpbb{margin-top:0!important}
 /* PANNEAUX — ouverts à côté de la pastille, au milieu de l'écran */
 .fsb-pop{position:fixed;left:64px;top:50%;translate:0 -50%;width:340px;max-height:450px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--neutral);border-radius:16px;box-shadow:4px 4px 20px rgba(0,0,0,.25);overflow:hidden;opacity:0;transform:translateX(-10px) scale(.98);pointer-events:none;transition:all .25s cubic-bezier(.4,0,.2,1);z-index:999;display:flex;flex-direction:column}
 .fsb-pop.is-open{opacity:1;transform:translateX(0) scale(1);pointer-events:auto}
+
+/* PANNEAU MES COMPTES (switcheroo) — à droite */
+.fsb-pop.fsb-pop-comptes{left:auto;right:64px;width:206px;max-height:none;overflow:visible;background:var(--neutralDarker);border-color:var(--co-1)}
+.fsb-pop-comptes:not(.is-open){transform:translateX(10px) scale(.98)}
+.fsb-pop-comptes .fsb-pop-header{justify-content:center;border-radius:16px 16px 0 0}
 
 /* Header des panneaux — fond neutralDark distinct */
 .fsb-pop-header{background:var(--neutralDark);padding:12px 16px 8px;font-family:'Glamour',var(--font-3);font-size:var(--little-size);text-transform:uppercase;letter-spacing:2px;font-weight:bold;border-bottom:1px solid transparent;border-image:var(--co-gradient) 1;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;gap:8px;white-space:nowrap}
