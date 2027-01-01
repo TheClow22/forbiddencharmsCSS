@@ -2608,7 +2608,7 @@ summary::marker {content: ""; display:none}
 
 /* ========================================
    PROFILS - FORBIDDEN CHARMS
-   Réglages : largeurs dans .pf-etage1 et .pf-etage3, hauteur des longs textes dans .pf-texte
+   Réglages : largeur de la colonne de gauche dans .pf-etage1, hauteur des longs textes dans .pf-texte, taille de la photo dans .pf-liens
    ======================================== */
 .new-profile-container { --pf-accent: var(--co-3); display: grid; gap: 16px; color: var(--textColor); }
 [data-color-scheme="dark"] .new-profile-container { --pf-accent: var(--co-1); --textColor: #c3c2c8; }
@@ -2623,42 +2623,60 @@ summary::marker {content: ""; display:none}
 .pf-corps { flex: 1; padding: 16px; }
 
 /* --- Haut du profil --- */
-.pf-haut { flex-direction: row; align-items: center; gap: 22px; padding: 18px 22px; border-top: 2px solid var(--co-1); }
-.pf-gif { flex: none; width: 110px; height: 110px; }
+.pf-haut { flex-direction: row; align-items: center; gap: 20px; padding: 18px 20px; border-top: 2px solid var(--co-1); }
+.pf-gif { flex: none; width: 124px; height: 124px; }
 .pf-identite { flex: 1; min-width: 0; }
-.new-profile-container .pf-pseudo, .new-profile-container .pf-pseudo * { margin: 0; background: none; -webkit-text-fill-color: currentColor; font: 400 52px/1.05 'Grimoire', serif; text-align: left; text-transform: none; }
+.new-profile-container .pf-pseudo, .new-profile-container .pf-pseudo * { margin: 0; background: none; -webkit-text-fill-color: currentColor; font: 400 49px/1.05 'Grimoire', serif; text-align: left; text-transform: none; }
 .new-profile-container .pf-pseudo { color: var(--textColorAccent); }
 .pf-infos, .pf-actions { display: flex; flex-wrap: wrap; gap: 8px; }
-.pf-infos { margin-top: 12px; }
-.pf-infos span { padding: 4px 12px; background: var(--neutralDark); border-radius: 12px; font-size: 10px; letter-spacing: 1px; text-transform: uppercase; }
+.pf-infos { gap: 6px; margin-top: 14px; }
+.pf-infos span { padding: 4px 10px; white-space: nowrap; background: var(--neutralDark); border-radius: 12px; font-size: 10px; letter-spacing: 1px; text-transform: uppercase; }
 .pf-infos .pf-statut { background: var(--qeel-plein); color: #fff; font-weight: 600; }
-.pf-actions { flex-direction: column; }
-.pf-actions a { display: flex; align-items: center; gap: 8px; padding: 7px 16px; background: var(--qeel-plein); border: 1px solid var(--co-1); border-radius: 12px; font-size: 10px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: #fff !important; transition: transform .3s; }
-.pf-actions a:hover { transform: translateX(-3px); }
+.pf-cote { flex: none; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.pf-actions a { display: flex; align-items: center; gap: 8px; padding: 8px 12px; background: var(--qeel-plein); border: 1px solid var(--co-1); border-radius: 12px; font-size: 10px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: #fff !important; transition: transform .3s; }
+.pf-actions a:hover { transform: translateY(-3px); }
 .pf-actions .cp { font-size: 13px; }
 
-/* --- Étage 1 : avatar, liens, charte, parchemin --- */
-.pf-etage1 { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 16px; }
+/* --- Étage 1 : à gauche avatar, liens et patronus ; à droite parchemin et charte astrale --- */
+.pf-etage1 { display: grid; grid-template-columns: 304px minmax(0, 1fr); gap: 16px; }
 .pf-gauche { display: flex; flex-direction: column; gap: 16px; }
-.pf-avatar { align-items: center; padding: 15px; }
-.pf-arche { width: 206px; height: 326px; padding: 3px; background: var(--co-gradient); border-radius: 20px 20px 150px 150px; }
-.pf-arche img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 17px 17px 147px 147px; }
+.pf-droite { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.pf-avatar { flex: 1 0 auto; align-items: center; justify-content: center; padding: 15px; }
+.pf-arche { position: relative; flex: none; width: 270px; height: 428px; padding: 3px; background: var(--co-gradient); border-radius: 20px 20px 135px 135px; }
+.pf-arche img { position: absolute; inset: 3px; display: block; width: calc(100% - 6px); height: calc(100% - 6px); object-fit: cover; border-radius: 17px 17px 132px 132px; }
 .pf-trait { display: flex; align-items: center; gap: 5px; width: 100%; margin: 12px 0; font-size: 11px; color: var(--pf-accent); }
 .pf-trait::before, .pf-trait::after { content: ""; flex: 1; height: 1px; background: var(--co-gradient); opacity: .5; }
-.pf-rang { width: 206px; padding: 7px 10px; background: var(--neutral); border: 1px solid var(--co-1); border-radius: var(--xs-radius); font-size: 9px; font-weight: 600; letter-spacing: 1px; text-align: center; text-transform: uppercase; color: var(--contrast); }
+.pf-rang { width: 270px; padding: 10px 14px; background: var(--neutral); border: 1px solid var(--co-1); border-radius: var(--xs-radius); font-size: 10.5px; font-weight: 600; letter-spacing: 1px; text-align: center; text-transform: uppercase; color: var(--contrast); }
 .pf-rang :is(b, strong) { color: var(--pf-accent); }
-.pf-contacts { flex-direction: row; justify-content: space-around; padding: 14px; border-radius: 10px 30px 10px 30px; }
-.pf-contacts a { display: flex; align-items: center; justify-content: center; width: 38px; height: 38px; background: var(--neutralDark); border-radius: 50%; font-size: 17px; color: var(--pf-accent) !important; transition: all .3s; }
+.pf-contacts { display: flex; gap: 14px; }
+.pf-contacts a { display: flex; align-items: center; justify-content: center; width: 42px; height: 42px; background: var(--neutralDark); border-radius: 50%; font-size: 19px; color: var(--pf-accent) !important; transition: all .3s; }
 .pf-contacts a:hover { background: var(--qeel-plein); color: #fff !important; transform: scale(1.1); }
-.pf-charte { flex: 1; }
-.pf-charte .pf-corps { display: flex; align-items: center; gap: 12px; padding: 16px 12px 16px 14px; }
-.new-profile-container .pf-signes .pf-champ > .field_uneditable:not(.invisible) { font-size: 12px; }
-.pf-medaillon { flex: none; width: 62px; height: 62px; }
-.pf-signes { flex: 1; min-width: 0; display: grid; gap: 4px; }
-.pf-signes .pf-champ { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 5px; padding-right: 17px; }
-.pf-signes .field_editable:not(.invisible) { flex-basis: 100%; }
 
-.new-profile-container .pf-signes .pf-champ > .pf-titre { margin: 0; font-size: 9px; letter-spacing: .6px; }
+/* --- Patronus : l'image remplit le bloc, le nom est posé dessus --- */
+.pf-patronus { flex: 100 0 auto; max-height: 440px; }
+.pf-tableau { position: relative; flex: 1; min-height: 190px; background: var(--qeel-plein); border-radius: 0 0 29px 9px; }
+.pf-miroir { position: absolute; inset: 0; }
+.pf-tableau::after { content: ""; position: absolute; inset: 40% 0 0; background: linear-gradient(transparent, rgba(0,0,0,.82)); border-radius: 0 0 29px 9px; pointer-events: none; }
+.pf-tableau::before { content: ""; position: absolute; z-index: 2; inset: 9px; border: 1px solid var(--co-1); border-radius: 6px 2px 20px 3px; opacity: .85; pointer-events: none; }
+.pf-animal { position: absolute; z-index: 3; left: 18px; right: 18px; bottom: 26px; text-align: center; }
+.new-profile-container .pf-animal .pf-champ > .field_uneditable:not(.invisible), .new-profile-container .pf-animal .field_uneditable * { font: 400 29px/1.05 'Daisy', cursive; color: #fff; text-shadow: 0 2px 6px #000; }
+
+.new-profile-container .pf-animal .field_editable textarea { min-height: 60px; height: 60px; }
+
+/* --- Charte astrale : trois cartes, le Soleil au centre --- */
+.pf-charte { flex: 1; }
+.pf-ciel { display: flex; gap: 10px; }
+.pf-astre { flex: 1; min-width: 0; background: var(--neutralDark); border-radius: 10px; }
+.pf-astre.pf-soleil { flex: 1.25; }
+.pf-astre .pf-champ { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; padding: 22px 12px 18px; text-align: center; }
+.pf-glyphe { display: grid; place-items: center; width: 64px; height: 64px; margin-bottom: 14px; background: var(--qeel-plein); border: 2px solid var(--co-1); border-radius: 50%; box-shadow: 0 0 0 5px color-mix(in srgb, var(--co-1), transparent 78%); font-size: 31px; line-height: 1; color: #fff; }
+.pf-soleil .pf-glyphe { width: 84px; height: 84px; margin-bottom: 18px; box-shadow: 0 0 0 6px color-mix(in srgb, var(--co-1), transparent 70%), 0 0 0 13px color-mix(in srgb, var(--co-1), transparent 86%); font-size: 43px; }
+.new-profile-container .pf-astre .pf-champ > .pf-titre { margin: 0; letter-spacing: 1.5px; }
+.new-profile-container .pf-astre .pf-champ > .field_uneditable:not(.invisible), .new-profile-container .pf-astre .field_uneditable * { font: 400 25px/1.15 'Grimoire', serif; }
+.new-profile-container .pf-soleil .pf-champ > .field_uneditable:not(.invisible), .new-profile-container .pf-soleil .field_uneditable * { font-size: 32px; }
+/* Petit ornement : étincelles, vif d'or, étincelles */
+.pf-astre .pf-champ::after { content: '\eca0\2002\eb16\2002\eca0'; margin-top: 10px; font: 400 15px/1 var(--font-ic); color: var(--co-1); }
+.pf-soleil .pf-champ::after { font-size: 19px; }
 
 /* --- Les cases --- */
 .pf-cases { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 10px; }
@@ -2673,46 +2691,44 @@ summary::marker {content: ""; display:none}
 .new-profile-container :is(.pf-cases, .pf-longs) .pf-champ > .field_uneditable:not(.invisible) { margin-top: 4px; }
 .new-profile-container :is(.pf-cases, .pf-longs) .field_uneditable [style*="justify"] { text-align: inherit !important; }
 .new-profile-container .field_uneditable :is(i, em) { color: var(--textColorAccent); }
-.new-profile-container :is(.pf-cases, .pf-signes, .pf-longs) .field_uneditable :is(i, em) { font: inherit; color: inherit; }
+.new-profile-container :is(.pf-cases, .pf-astre, .pf-longs) .field_uneditable :is(i, em) { font: inherit; color: inherit; }
 .new-profile-container .field_uneditable :is(b, strong) { background: none; -webkit-text-fill-color: currentColor; color: var(--pf-accent); }
 
 /* Longs textes : la case grandit, puis défile */
 .new-profile-container .pf-texte .pf-champ > .field_uneditable:not(.invisible),
-.new-profile-container .pf-mot .pf-champ > .field_uneditable:not(.invisible) { max-height: 220px; padding-right: 6px; overflow-y: auto; font: 400 13px/1.65 var(--font), sans-serif; color: var(--textColor); }
-.new-profile-container .pf-grand .pf-champ > .field_uneditable:not(.invisible) { max-height: 420px; }
+.new-profile-container .pf-mot .pf-champ > .field_uneditable:not(.invisible) { max-height: 170px; padding-right: 6px; overflow-y: auto; font: 400 13px/1.65 var(--font), sans-serif; color: var(--textColor); }
+.new-profile-container .pf-grand .pf-champ > .field_uneditable:not(.invisible) { max-height: 300px; }
 .pf-parchemin .pf-cases { flex: none; padding-bottom: 10px; }
 .pf-longs { display: flex; flex-direction: column; gap: 10px; padding-top: 0; }
 .pf-longs .pf-case { flex: 1 0 auto; }
 .pf-longs .pf-grand { flex-grow: 2; }
 
 /* --- Étage 2 : empreinte magique --- */
-.pf-empreinte .pf-case { flex-basis: calc(33.333% - 7px); text-align: center; }
-.pf-empreinte .pf-champ { padding: 16px 14px; }
+/* Toutes les cases ont la même taille, quel que soit le texte */
+.pf-empreinte .pf-cases { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-auto-rows: 1fr; }
+.pf-empreinte .pf-case { grid-column: span 2; text-align: center; }
+.pf-empreinte .pf-champ { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 118px; padding: 14px 16px; }
 .pf-empreinte .pf-icone { display: block; margin-bottom: 8px; font-size: 26px; line-height: 1; color: var(--co-1); }
 .new-profile-container .pf-empreinte .pf-champ > .pf-titre { margin: 0; }
 
-/* --- Étage 3 : liens du sort et patronus --- */
-.pf-etage3 { display: flex; gap: 16px; }
-.pf-liens { flex: 1; }
-.pf-patronus { flex: 0 0 306px; }
-.pf-liens .pf-corps { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 14px; }
+/* --- Étage 3 : liens du sort --- */
+.pf-liens .pf-corps { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 14px; }
 .pf-photo { display: flex; flex-direction: column; gap: 10px; }
-.pf-cadre { flex: 1; min-height: 180px; }
-.new-profile-container .pf-mot .pf-champ > .field_uneditable:not(.invisible) { max-height: 300px; }
+.pf-cadre { width: 100%; aspect-ratio: 1; } /* 1 = carré */
+.pf-mot { position: relative; }
+.pf-mot::before { content: '“'; position: absolute; left: 16px; top: 4px; font: 400 90px/1 'Grimoire', serif; color: var(--co-1); opacity: .45; }
+.pf-mot .pf-champ { display: flex; align-items: center; padding: 22px 34px 22px 62px; }
+.new-profile-container .pf-mot .pf-champ > .field_uneditable:not(.invisible) { width: 100%; max-height: 300px; font-size: 14px; line-height: 1.8; }
 .pf-coeur .pf-champ { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px; min-height: 34px; padding: 6px 26px; background: var(--qeel-plein); border-radius: 10px; color: #fff; }
 .new-profile-container .pf-coeur .pf-champ > .field_uneditable:not(.invisible), .new-profile-container .pf-coeur .field_uneditable * { font: 600 10px/1.5 var(--font), sans-serif; letter-spacing: 1px; text-transform: uppercase; text-align: center; color: #fff; }
-.pf-miroir { height: 150px; }
-.pf-animal { margin-top: 14px; text-align: center; }
-.new-profile-container .pf-animal .pf-champ > .field_uneditable:not(.invisible) { font: 400 22px/1.2 'Daisy', cursive; }
 
-/* --- Images (GIF, médaillon, photo, patronus) --- */
+/* --- Images (GIF, photo, patronus) --- */
 .pf-image .pf-champ { width: 100%; height: 100%; }
 .new-profile-container .pf-image .pf-champ > .field_uneditable, .new-profile-container .pf-image .pf-champ > .field_uneditable.invisible { display: block !important; visibility: visible !important; width: 100%; height: 100%; overflow: hidden; background: var(--neutralDarker); border: 2px solid var(--co-1); border-radius: 14px; font-size: 0; }
 .new-profile-container .pf-image .field_uneditable :not(img) { display: contents; }
 .new-profile-container .pf-image .field_uneditable img { display: block; width: 100% !important; height: 100% !important; max-width: none !important; margin: 0 !important; padding: 0; object-fit: cover !important; border-radius: 0 !important; }
 .new-profile-container .pf-gif .pf-champ > .field_uneditable.field_uneditable { border-radius: 22px; }
-.new-profile-container .pf-medaillon .pf-champ > .field_uneditable.field_uneditable { border-radius: 50%; }
-.new-profile-container .pf-miroir .pf-champ > .field_uneditable.field_uneditable { border-radius: 60px 60px 10px 10px; }
+.new-profile-container .pf-miroir .pf-champ > .field_uneditable.field_uneditable { border: 0; border-radius: 0 0 29px 9px; }
 
 /* --- Cases vides : cachées aux visiteurs, à remplir pour le propriétaire --- */
 .pf-vide:not(:has(.pf-modifiable)) { display: none; }
@@ -2724,18 +2740,9 @@ summary::marker {content: ""; display:none}
 /* ========================================
    ÉDITION RAPIDE (flèche jaune et verte, puis V vert)
    ======================================== */
-/* Petit crayon discret : visible seulement par la personne qui peut modifier */
-.pf-modifiable::after { content: '\ea7d'; position: absolute; z-index: 2; top: 8px; right: 8px; font: 400 11px/1 var(--font-ic); color: var(--pf-accent); opacity: .45; pointer-events: none; }
-.pf-modifiable:hover::after, .pf-modifiable:has(.field_editable:not(.invisible))::after { display: none; }
-.pf-coeur .pf-modifiable::after { top: 11px; color: #fff; }
 /* La flèche, au survol */
 .ajax-profil_edit { position: absolute; z-index: 5; top: 5px; right: 5px; display: flex; padding: 3px; background: var(--neutralDarker); border: 1px solid var(--co-1); border-radius: 6px; line-height: 0; cursor: pointer; }
-/* Sur les images, la flèche et le crayon passent dans le coin, en dehors du rond */
-.pf-image .pf-modifiable::after { top: 4px; right: 4px; padding: 4px; background: var(--neutralDarker); border: 1px solid var(--co-1); border-radius: 6px; opacity: .9; }
-.pf-medaillon .pf-modifiable::after { top: -8px; right: -8px; }
-.pf-medaillon .ajax-profil_edit { top: -9px; right: -9px; }
-.pf-signes .pf-modifiable::after { top: 4px; right: 0; }
-.pf-signes .ajax-profil_edit { top: 0; right: 0; padding: 1px; }
+.pf-miroir .ajax-profil_edit { z-index: 6; top: 14px; right: 14px; }
 /* Le V vert */
 .ajax-profil_valid { display: block; width: 30px; height: 30px; margin: 8px 0 0; padding: 6px; background: var(--neutralDarker); border: 1px solid #4caf50; border-radius: 8px; cursor: pointer; }
 /* Les zones de saisie */
@@ -2744,7 +2751,6 @@ summary::marker {content: ""; display:none}
 .new-profile-container .field_editable textarea { min-height: 120px; resize: vertical; }
 /* Images : la saisie s'ouvre dans un petit cadre */
 .new-profile-container .pf-image .field_editable:not(.invisible) { position: absolute; z-index: 30; top: calc(100% + 8px); left: 0; width: 290px; margin: 0; padding: 12px; background: var(--neutralDarker); border: 1px solid var(--co-1); border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,.45); }
-.new-profile-container .pf-miroir .field_editable:not(.invisible) { left: auto; right: 0; }
 .form-error { margin: 4px 0; color: #d9534f; font-size: 11px; }
 
 /*** EDITION DE PROFIL ------------- ***/
