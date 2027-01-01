@@ -6831,3 +6831,90 @@ a.fsb-btn:hover{color:var(--co-3)!important}
 }
 .myr-texte .myr-murmure[open] summary { margin-bottom: 8px; }
 .myr-texte .myr-murmure-texte { font-style: italic; }
+
+
+/* =========================================================
+   JOURNAL DE PERSONNAGE
+   Suit les couleurs du forum (--co-1, --co-3, --co-gradient,
+   --neutral...). Les couleurs des statuts sont dans le JS.
+   ========================================================= */
+.jperso.jdp-pret, .jlien.jdp-pret { max-width: 700px; margin: 0 auto; color: var(--textColor); font-family: var(--font); font-size: 14px; line-height: 1.7; text-align: left; }
+.jlien.jdp-pret { scroll-margin-top: 20px; margin-bottom: 14px; }
+.jdp-pret *, .jdp-plan * { box-sizing: border-box; }
+.jdp-carte { background: var(--neutralDark); border: 1px solid var(--neutralDarker); border-radius: var(--radius); box-shadow: 0 8px 20px rgba(0,0,0,.18); padding: 20px 24px; }
+
+/* En-tête du portrait */
+.jdp-tete { position: relative; display: flex; flex-wrap: wrap; gap: 22px; align-items: center; overflow: hidden; }
+.jdp-tete::before, .jdp-tete::after { content: "✦"; position: absolute; color: var(--co-3); animation: jdp-scintille 3s ease-in-out infinite; pointer-events: none; }
+.jdp-tete::before { top: 12px; right: 20px; font-size: 20px; }
+.jdp-tete::after { bottom: 14px; right: 48px; font-size: 13px; animation-delay: 1.4s; }
+.jdp-portrait { flex: none; padding: 4px; border-radius: 100px 100px 24px 24px; background: var(--co-gradient); }
+.jperso .jdp-portrait img, .jlien .jdp-portrait img { display: block; width: 160px; height: 200px; margin: 0; object-fit: cover; border-radius: 96px 96px 20px 20px; }
+.jdp-infos { flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.jdp-sans-image .jdp-infos { align-items: center; text-align: center; }
+.jdp-surtitre { font-family: 'Historical', var(--font-3); font-size: 13px; letter-spacing: 3px; text-transform: uppercase; color: var(--co-1); }
+.jdp-nom { font-family: 'Grimoire', serif; font-size: 38px; line-height: 1.1; color: var(--co-1); background: var(--co-gradient); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.jdp-citation { font-family: 'Handwriting', cursive; font-size: 27px; line-height: 1.2; color: var(--textColorAccent); }
+.jdp-spotify { width: 100%; max-width: 360px; height: 80px; border: 0; border-radius: 14px; }
+.jdp-bouton { display: inline-flex; align-items: center; gap: 8px; padding: 7px 18px; border-radius: 30px; background: var(--co-gradient); font-family: 'Historical', var(--font-3); text-transform: uppercase; letter-spacing: 1px; }
+.jdp-bouton, .jdp-bouton .cp, .jdp-bouton:hover { color: #fff !important; }
+
+/* Séparateur et titres */
+.jdp-sep { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 24px 0 8px; color: var(--co-1); }
+.jdp-sep::before, .jdp-sep::after { content: ""; flex: 1; height: 1px; background: var(--co-gradient); }
+.jdp-sep .cp { font-size: 16px; }
+.jdp-sep .cp:nth-child(2) { font-size: 30px; animation: jdp-flotte 3.5s ease-in-out infinite; }
+.jdp-titre { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 8px 0 14px; font-family: 'Grimoire', serif; font-size: 27px; line-height: 1.2; color: var(--textColorAccent); }
+.jdp-titre .cp { font-size: 19px; color: var(--co-1); }
+.jdp-titre:hover .cp { animation: jdp-remue .6s ease; }
+
+/* Backstory et Between the Lines */
+.jdp-histoire { border-left: 8px solid var(--co-1); }
+.jdp-pret .jdp-p { margin: 0 0 10px; }
+.jdp-pret .jdp-p:last-child { margin-bottom: 0; }
+.jdp-grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.jdp-savoir { border-top: 5px solid var(--co-1); padding: 14px 18px; transition: transform .25s; }
+.jdp-savoir:nth-child(even) { border-top-color: var(--co-3); }
+.jdp-savoir:hover { transform: translateY(-4px) rotate(-.6deg); }
+.jdp-savoir-titre { font-family: 'Historical', var(--font-3); font-size: 16px; text-transform: uppercase; letter-spacing: 1px; color: var(--co-1); }
+
+/* Carte des liens */
+.jdp-plan { margin: 0 auto 22px; max-width: 700px; }
+.jdp-plan:has(.jdp-puces:empty) { display: none; }
+.jdp-puces { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.jdp-puce { display: inline-flex; align-items: center; gap: 8px; padding: 7px 16px; border-radius: 30px; background: var(--statut); box-shadow: 0 4px 10px rgba(0,0,0,.2); text-decoration: none !important; border: 0; transition: transform .2s; }
+.jdp-puce, .jdp-puce *, .jdp-puce:hover { color: #fff !important; text-shadow: none; text-decoration: none !important; }
+.jdp-puce:hover { transform: translateY(-3px); }
+.jdp-puce span { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; opacity: .9; }
+
+/* Un lien */
+.jlien .jdp-lien { border-top: 8px solid var(--statut); }
+.jdp-lien-tete { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; }
+.jlien .jdp-portrait { background: var(--statut); border-radius: 50%; }
+.jlien .jdp-portrait img { width: 96px; height: 96px; border-radius: 50%; }
+.jlien .jdp-nom { font-size: 32px; }
+.jdp-badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 14px; border-radius: 30px; background: var(--statut); font-size: 12px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; }
+.jdp-badge, .jdp-badge * { color: #fff; }
+.jdp-sceau { flex-direction: column; justify-content: center; width: 100px; height: 100px; padding: 6px; border-radius: 50%; font-size: 10px; box-shadow: inset 0 0 0 5px rgba(0,0,0,.22), 0 5px 10px rgba(0,0,0,.25); transform: rotate(-10deg); transition: transform .3s; }
+.jdp-sceau .cp { font-size: 26px; }
+.jdp-sceau:hover { transform: rotate(8deg) scale(1.08); }
+.jdp-evolution { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; margin: 16px 0; color: var(--co-1); }
+.jdp-lien .jdp-titre { margin-top: 20px; font-size: 24px; }
+
+/* Souvenirs dépliables (remplace le style "summary" général) */
+.jdp-pret .jdp-souvenir { margin: 0 0 10px; padding: 4px 12px; border-radius: 16px; background: var(--neutral); border: 1px solid var(--neutralDarker); text-align: left; }
+.jdp-pret .jdp-souvenir > summary { display: flex; align-items: center; gap: 10px; margin: 0; padding: 6px 0; border: 0; background: none; font-size: 14px; letter-spacing: 0; text-transform: none; color: var(--textColorAccent); font-weight: 600; cursor: pointer; }
+.jdp-pret .jdp-souvenir > summary::before { content: "\eb76"; flex: none; display: flex; width: 26px; height: 26px; border-radius: 50%; background: var(--co-gradient); color: #fff; font-family: 'cappuccicons'; font-size: 13px; font-weight: normal; align-items: center; justify-content: center; transition: transform .3s; }
+.jdp-pret .jdp-souvenir[open] > summary::before { content: "\eb76"; transform: rotate(-90deg); }
+.jdp-pret .jdp-vide > summary { cursor: default; }
+.jdp-age { font-family: 'Historical', var(--font-3); font-size: 18px; font-weight: 400; color: var(--co-1); white-space: nowrap; }
+.jdp-corps { display: flex; flex-direction: column; gap: 8px; padding: 4px 0 10px; animation: jdp-ouvre .4s ease; }
+.jdp-pret .jdp-corps .jdp-p { margin: 0; }
+.jdp-bulle { align-self: flex-start; max-width: 85%; padding: 7px 14px; border-radius: 16px 16px 16px 4px; background: var(--neutralDarker); border: 1px solid var(--co-3); color: var(--textColorAccent); }
+.jdp-bulle.jdp-droite { align-self: flex-end; border-radius: 16px 16px 4px 16px; border-color: var(--co-1); }
+
+@keyframes jdp-scintille { 0%, 100% { opacity: .2; transform: scale(.7); } 50% { opacity: 1; transform: scale(1.2); } }
+@keyframes jdp-flotte { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@keyframes jdp-remue { 0%, 100% { transform: rotate(0); } 30% { transform: rotate(-20deg); } 70% { transform: rotate(20deg); } }
+@keyframes jdp-ouvre { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .jdp-pret *, .jdp-pret *::before, .jdp-pret *::after { animation: none !important; transition: none !important; } }
