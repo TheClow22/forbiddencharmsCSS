@@ -5907,3 +5907,29 @@ a.fsb-btn:hover{color:var(--co-3)!important}
 @keyframes gz-remplit { from { height: 0; } }
 @keyframes gz-flotte { 50% { transform: translateY(-4px); } }
 @media (prefers-reduced-motion: reduce) { .gz-pret * { animation: none !important; transition: none !important; } }
+
+/* --- PROFILS : avatar en pleine taille + message si une image ne s'affiche pas --- */
+.new-profile-container .pf-arche img { width: calc(100% - 6px) !important; height: calc(100% - 6px) !important; max-width: none !important; max-height: none !important; margin: 0 !important; object-fit: cover !important; }
+.new-profile-container .pf-image .field_uneditable img { max-height: none !important; }
+.pf-image[data-etat] img { opacity: 0; }
+.pf-image[data-etat]:has(.pf-modifiable) { position: relative; }
+.pf-miroir.pf-image[data-etat]:has(.pf-modifiable) { position: absolute; }
+.pf-image[data-etat]:has(.pf-modifiable)::after { content: attr(data-etat); position: absolute; inset: 0; display: grid; place-items: center; padding: 14px; font: italic 11px/1.4 var(--font), sans-serif; text-align: center; color: var(--textColor); pointer-events: none; }
+
+/* --- PROFILS : avatar en face du parchemin, patronus en face de la charte, toujours à la même hauteur --- */
+.new-profile-container { --pf-hauteur: 260px; } /* hauteur du patronus et de la charte, identique sur tous les profils */
+.pf-etage1 > .pf-gauche, .pf-etage1 > .pf-droite { display: contents; }
+.pf-etage1 .pf-avatar { grid-column: 1; grid-row: 1; }
+.pf-etage1 .pf-parchemin { grid-column: 2; grid-row: 1; }
+.pf-etage1 .pf-patronus { grid-column: 1; grid-row: 2; min-height: var(--pf-hauteur); max-height: none; }
+.pf-etage1 .pf-charte { grid-column: 2; grid-row: 2; min-height: var(--pf-hauteur); }
+.pf-etage1:has(.pf-patronus.pf-cache) .pf-charte { grid-column: 1 / -1; }
+.pf-etage1:has(.pf-charte.pf-cache) .pf-parchemin { grid-row: 1 / span 2; }
+.pf-parchemin .pf-cases { flex: 2 0 auto; align-content: stretch; }
+.pf-parchemin .pf-longs { flex: 1 0 auto; }
+.pf-charte .pf-ciel { flex: 1; padding-block: 12px; }
+.pf-astre .pf-champ { padding: 8px 12px; }
+.pf-soleil .pf-champ { padding-top: 18px; padding-bottom: 12px; }
+.pf-glyphe { width: 58px; height: 58px; margin-bottom: 12px; font-size: 28px; }
+.pf-soleil .pf-glyphe { width: 70px; height: 70px; margin-bottom: 15px; box-shadow: 0 0 0 5px color-mix(in srgb, var(--co-1), transparent 70%), 0 0 0 10px color-mix(in srgb, var(--co-1), transparent 86%); font-size: 36px; }
+.pf-astre .pf-champ::after { margin-top: 7px; }
