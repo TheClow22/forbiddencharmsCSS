@@ -278,7 +278,7 @@ abs {
 
 /* Contenu général qui sert généralement de fond et/ou de contour*/
 .container {
-	background: var(--neutral);
+	background: var(--panneau);
 	padding: 20px;
 	border-radius: var(--radius);
 	text-align: justify;
@@ -392,9 +392,10 @@ a.specials_links:empty {
 }
 
 /* FOND DU CONTENU : du trait sous l'en-tête jusqu'en bas. Pour l'éclaircir ou le foncer : les 2 derniers chiffres de chaque couleur (00 = invisible, ff = plein) */
-:root { --fond-haut: #4a1a16c7; --fond-bas: #3b1411d1; }
-[data-color-scheme="dark"] { --fond-haut: #0d2019c9; --fond-bas: #0c1e18d6; }
-.main_forum { border-image: linear-gradient(var(--menu-trait) 1px, var(--fond-haut) 1px, var(--fond-bas) 340px) 0 fill / 0 / 0 100vw; }
+:root { --fond-haut: #4a1a16c7; --fond-bas: #3b1411d1; --panneau: #eadcc299; } /* --panneau : les grands blocs posés dessus, beige chaud le jour */
+[data-color-scheme="dark"] { --fond-haut: #0d2019c9; --fond-bas: #0c1e18d6; --panneau: var(--neutral); }
+.main_forum { border-image: linear-gradient(var(--fond-haut), var(--fond-bas) 340px) 0 fill / 0 / 0 100vw; }
+.main_forum::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1px; border-image: linear-gradient(var(--menu-trait), var(--menu-trait)) 0 fill / 0 / 0 100vw; }
 .main_forum::after, .pied::before { content: "✦"; position: absolute; top: -16px; left: calc(50% - 16px); display: grid; place-items: center; width: 32px; height: 32px; border: 1px solid var(--menu-trait); border-radius: 50%; background: var(--qeel-plein); color: var(--menu-trait); font-size: 13px; line-height: 1; }
 
 /* Textes posés directement sur ce fond (pagination, liens, « Sauter vers »...) */
@@ -807,7 +808,7 @@ h1.qeel_title > .cp {
   flex-direction: column;
   gap: 20px;
   margin-bottom: 20px;
-  background: var(--neutral);
+  background: var(--panneau);
   backdrop-filter: blur(5px);
   border-radius: 0 0 var(--radius) var(--radius);
   padding: 20px;
@@ -2345,7 +2346,7 @@ summary::marker {content: ""; display:none}
 }
 
 /* --- Le bloc en verre --- */
-.category.tableaux { display: block; padding: 0 22px 22px; background: var(--neutral); }
+.category.tableaux { display: block; padding: 0 22px 22px; background: var(--panneau); }
 [data-color-scheme="dark"] .category.tableaux { box-shadow: inset 0 0 0 1px #ced9d333; }
 
 /* --- La tringle et les fanions --- */
@@ -2455,7 +2456,7 @@ summary::marker {content: ""; display:none}
 .new-profile-container .pf-cache { display: none; }
 
 /* --- Blocs et bandeaux --- */
-.pf-module { display: flex; flex-direction: column; min-width: 0; background: var(--neutral); border: var(--border); border-radius: 30px 10px 30px 10px; }
+.pf-module { display: flex; flex-direction: column; min-width: 0; background: var(--panneau); border: var(--border); border-radius: 30px 10px 30px 10px; }
 .pf-module:has(.field_editable:not(.invisible)) { position: relative; z-index: 20; }
 .pf-bandeau { display: flex; align-items: center; gap: 10px; height: 50px; padding: 0 20px; background: var(--qeel-plein); border-bottom: 1px solid var(--co-1); border-radius: 29px 9px 0 0; color: #fff; }
 .pf-bandeau .cp { font-size: 20px; }
@@ -3612,7 +3613,7 @@ body#phpbb{margin-top:0!important}
 .flex.pa_links { display: none !important; }
 
 /* LE PANNEAU */
-.pa { position: relative; display: grid; grid-template-columns: 232px minmax(0, 1fr) 290px; gap: 20px 22px; margin-bottom: 30px; padding: 26px 24px 22px; background: var(--neutral); border: 1px solid color-mix(in srgb, var(--co-1), transparent 45%); border-radius: 44px 14px 44px 14px; box-shadow: var(--shadowBox); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); color: var(--contrast); font-size: 12px; line-height: 1.5; text-align: left; }
+.pa { position: relative; display: grid; grid-template-columns: 232px minmax(0, 1fr) 290px; gap: 20px 22px; margin-bottom: 30px; padding: 26px 24px 22px; background: var(--panneau); border: 1px solid color-mix(in srgb, var(--co-1), transparent 45%); border-radius: 44px 14px 44px 14px; box-shadow: var(--shadowBox); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); color: var(--contrast); font-size: 12px; line-height: 1.5; text-align: left; }
 .pa, .pa * { box-sizing: border-box; }
 .pa :is(h4, p, ul) { margin: 0; padding: 0; }
 .pa h4 { font-weight: 400; }
@@ -3649,8 +3650,8 @@ body#phpbb{margin-top:0!important}
 
 /* son ruban, et le texte au dos */
 .pa-ruban { position: absolute; left: -10px; right: -10px; bottom: 48px; display: grid; place-content: center; height: 74px; text-align: center; background: var(--qeel-plein); border: solid var(--co-1); border-width: 1px 0; clip-path: polygon(0 0, 100% 0, calc(100% - 11px) 50%, 100% 100%, 0 100%, 11px 50%); }
-.pa-ruban small { color: var(--pa-lueur); font: 400 24px/1.1 'Daisy', var(--font-2); }
-.pa-ruban big { color: #fff; font: 400 25px/1.1 var(--font-3); letter-spacing: 2.5px; text-transform: uppercase; }
+.pa-ruban > * { color: #fff !important; font: 400 25px/1.1 var(--font-3) !important; letter-spacing: 2.5px; text-transform: uppercase; }
+.pa-ruban > :first-child { color: var(--pa-lueur) !important; font: 400 24px/1.1 'Daisy', var(--font-2) !important; letter-spacing: 0; text-transform: none; }
 .pa-dos { position: absolute; inset: 14px; display: flex; flex-direction: column; justify-content: center; gap: 8px; padding: 50px 22px 40px; text-align: center; background: var(--pa-papier); color: var(--pa-encre); clip-path: var(--pa-forme); }
 .pa-dos h4 { color: var(--pa-accent); font: 400 25px/1 'Grimoire'; }
 .pa-dos p { font: italic 400 11px/1.5 var(--font-4); }
