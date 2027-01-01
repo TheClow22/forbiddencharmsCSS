@@ -2789,7 +2789,8 @@ summary::marker {content: ""; display:none}
 html.js .category .forums .fs-panel{
   display: none;
 }
-html.js .category .forums .fs-panel.is-active{
+html.js .category .forums .fs-panel.is-active,
+html.js .category .forums .fs-panel:only-child{
   display: flex;
 }
 /* ===== TITRE FLOTTANT CATEGORIE (hors bloc) ===== */
