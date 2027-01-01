@@ -2490,367 +2490,131 @@ summary::marker {content: ""; display:none}
 .mentiontag {}
 
 /* =========================================================
-   FORUMS INDEX — Layout (FS) CLEAN
+   CATÉGORIES DE L'INDEX : LE TABLEAU ENCHANTÉ
+   Template : index_box / JavaScript : "Switch forums catégories"
+   Toutes les couleurs suivent --co-1, --co-3 et le mode jour/nuit.
    ========================================================= */
 
-:root{
-  --fs-gap: 18px;
-  --fs-desc-h: 425px;
+/* RÉGLAGES RAPIDES */
+.tableaux {
+  --fs-format: 2.1;       /* forme de l'image : plus petit = image plus haute */
+  --fs-desc-h: 112px;     /* hauteur de la description avant défilement */
+  --fs-encre: var(--textColorAccent);
+  --fs-dore: color-mix(in srgb, var(--co-1) 60%, black);   /* doré lisible sur fond clair */
+  --fs-fanion: var(--neutralDarker);
+  --fs-metal: linear-gradient(135deg, color-mix(in srgb, var(--co-1) 40%, white), color-mix(in srgb, var(--co-1) 84%, black) 30%, color-mix(in srgb, var(--co-1) 55%, white) 52%, color-mix(in srgb, var(--co-1) 68%, black) 75%, var(--co-1));
+}
+[data-color-scheme="dark"] .tableaux {
+  --fs-dore: var(--co-1);
+  --fs-fanion: color-mix(in srgb, var(--co-3) 28%, #15181a);
 }
 
-/* Carte forum */
-.fs-forum{
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: var(--fs-gap);
-  background: var(--neutral);
-  border: 1px solid var(--neutral);
-  border-radius: var(--radius);
-  overflow: hidden;
-  padding: 18px;
-  transition: background .4s, transform .4s;
-}
-.fs-forum:hover{
-  background: var(--neutralDark);
-  transform: translateY(-2px);
-}
-
-/* Bandeau titre (cliquable) */
-.fs-cover{
-  position: relative;
-  display: block;
-  width: 100%;
-  padding: 0;
-  background: transparent;
-}
-.fs-coverOverlay{ display:none; }
-
-.fs-coverTitle{
-  position: relative;
-  padding: 14px 16px;
-  border-radius: 16px;
-  backdrop-filter: blur(6px);
-  border: 1px solid transparent;
-  background:
-    linear-gradient(var(--neutralDark), var(--neutralDark)) padding-box,
-    linear-gradient(90deg, var(--co-1), var(--co-3)) border-box;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.fs-title{
-  font-family: var(--font-3);
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  font-size: var(--large-size);
-  color: var(--contrast);
-}
-.fs-sub{
-  font-size: var(--small-size);
-  text-transform: uppercase;
-  letter-spacing: 3px;
-  color: var(--co-1);
-}
-
-/* Corps : gauche (desc) + droite (infos) */
-.fs-body{
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 240px;
-  gap: var(--fs-gap);
-  align-items: start;
-}
-
-/* Description : scroll seulement sur le contenu */
-.fs-desc{
-  background: var(--lighter);
-  border: 1px solid var(--neutral);
-  border-radius: calc(var(--radius) - 6px);
-  padding: 16px;
-}
-.fs-descInner{
-  max-height: var(--fs-desc-h);
-  overflow: auto;
-  padding-right: 6px;
-  text-align: justify;
-}
-
-/* Image bannière dans la description */
-.fs-descInner .fo-img{
-  margin: 0 0 12px 0;
-  border-radius: 16px;
-  overflow: hidden;
-  border: 1px solid var(--neutral);
-}
-.fs-descInner .fo-img img{
-  display: block;
-  width: 100%;
-  height: 290px;
-  object-fit: cover;
-  object-position: center;
-}
-
-/* Colonne droite */
-.fs-side{
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-/* Stats */
-.fs-stats{
-  display: grid;
-  gap: 8px;
-}
-.fs-stats span{
-  display:flex;
-  justify-content: space-between;
-  align-items:center;
-  background: var(--co-gradient);
-  border-radius: var(--radius);
-  padding: 8px 12px;
-  font-size: var(--small-size);
-  text-transform: uppercase;
-  color: white;
-  font-weight: 600;
-}
-.fs-stats b{ color: white !important; }
-
-/* Lastpost */
-.fs-lastpost{
-  display: grid;
-  grid-template-columns: 54px 1fr;
-  gap: 10px;
-  align-items: center;
-  background: var(--neutralDarker);
-  border: 1px solid var(--neutral);
-  border-radius: calc(var(--radius) - 6px);
-  padding: 10px;
-}
-.fs-lastAvatar,
-.fs-lastAvatar img{
-  width: 54px;
-  height: 54px;
-  border-radius: 12px;
-  object-fit: cover;
-  overflow: hidden;
-  background: var(--neutralDark);
-}
-.fs-lastTitle{
-  display:block;
-  font-size: var(--small-size);
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  max-width: 160px;
-  color: var(--contrast) !important;
-}
-.fs-lastAuthor{
-  margin-top: 2px;
-  font-size: var(--small-size);
-  text-transform: uppercase;
-  opacity: .85;
-}
-
-/* Sous-lieux : conteneur fixe + scroll sur la liste */
-.fs-subforums{
-  background: var(--neutral);
-  border: 1px solid var(--neutral);
-  border-radius: calc(var(--radius) - 6px);
-  padding: 10px 12px;
-  max-height: 285px;
-  overflow: hidden;
-}
-.fs-subLabel{
-  display:block;
-  font-size: 9px;
-  text-transform: uppercase;
-  letter-spacing: 3px;
-  color: var(--co-3);
-  margin-bottom: 10px;
-  padding-bottom: 8px;
-  border-bottom: 2px solid var(--co-1);
-}
-.fs-subLinks{
-  display: block;
-  max-height: 265px;
-  overflow: auto;
-  padding-right: 6px;
-  font-size: 0;
-  line-height: 0;
-  scrollbar-width: thin;
-  scrollbar-color: var(--co-3) transparent;
-}
-.fs-subLinks a{
-  display:inline-block;
-  margin: 0 8px 6px 0;
-  padding: 4px 8px;
-  border-radius: 999px;
-  background: var(--neutralDark);
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  font-size: var(--small-size);
-  line-height: 16px;
-}
-
-/* Scrollbar fine */
-.fs-subLinks::-webkit-scrollbar{ width: 1px; height: 1px; }
-.fs-subLinks::-webkit-scrollbar-track-piece{ background-color: transparent; }
-.fs-subLinks::-webkit-scrollbar-thumb{
-  background: var(--co-3);
-  border-radius: 999px;
-}
-
-/* Icône état forum */
-.fs-folderIcon{
-  position: absolute;
-  top: 18px;
-  right: 18px;
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  padding: 6px;
-  background: var(--neutralDark);
-  border: 1px solid var(--neutral);
-  opacity: .85;
-}
-
-/* Anti-anciens styles qui mangent le layout */
-.category .forums{ overflow: visible; }
-.category .forums .forum_row.fs-forum{
-  display: flex;
-  flex-direction: column;
-  height: auto;
-  min-height: 0;
-  overflow: visible;
-  width: 100%;
-  box-sizing: border-box;
-}
-
-/* Responsive */
-@media (max-width: 1100px){
-  .fs-body{ grid-template-columns: 1fr; }
-  .fs-lastTitle{ max-width: 100%; }
-}
-
-/* =========================================================
-   SWITCH PAR FORUM DANS UNE CATEGORIE (sans ratatiner)
-   ========================================================= */
-
-.category .forums .cateSwitch{
-  position: relative;
-  width: 100%;
-}
-
-/* Boutons visibles (au-dessus, pleine largeur, pas de colonne) */
-.category .forums .cateNav{
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin: 0 0 18px 0;
-}
-
-/* Style boutons */
-.category .forums .cateBtn{
-  cursor: pointer;
-  border: 1px solid var(--neutral);
-  background: var(--neutralDark);
-  color: var(--contrast);
-  border-radius: 999px;
-  padding: 6px 10px;
-  font-size: var(--small-size);
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  transition: transform .2s, background .2s;
-}
-.category .forums .cateBtn:hover{
-  transform: translateY(-1px);
-}
-.category .forums .cateBtn[aria-pressed="true"]{
-  background: var(--co-gradient);
-  border-color: transparent;
-  color: white;
-}
-
-/* Panels */
-.category .forums .catePanels{
-  position: relative;
-}
-
-/* Sans JS : on affiche tout (sécurité) */
-.category .forums .fs-panel{
-  display: flex;
-}
-
-/* Avec JS : on cache tout sauf l'actif */
-html.js .category .forums .fs-panel{
-  display: none;
-}
-html.js .category .forums .fs-panel.is-active,
-html.js .category .forums .fs-panel:only-child{
-  display: flex;
-}
-/* ===== TITRE FLOTTANT CATEGORIE (hors bloc) ===== */
-
-.cateFloatTitle{
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:22px;
-  margin:22px 0 14px;
-}
-
-.cateFloatLine{
-  flex:1;
-  max-width:520px;
-  height:2px;
-  border-radius:999px;
-  background:linear-gradient(90deg,var(--co-1),var(--co-3));
-  opacity:.9;
-}
-
-/* Le conteneur */
-.cateFloatText{
-  display:inline-flex;      /* important: évite que les blocs internes cassent la ligne */
-  align-items:center;
-  gap:10px;
-  white-space:nowrap;
-}
-
-/* Le "contenu réel" (que FA peut baliser en h2/a/etc.) */
+/* --- Titre de la catégorie --- */
+.cateFloatTitle { display: flex; align-items: center; justify-content: center; gap: 22px; margin: 34px 0 18px; }
+.cateFloatLine { flex: 1; max-width: 520px; height: 2px; border-radius: 999px; background: linear-gradient(90deg, var(--co-1), var(--co-3)); filter: drop-shadow(0 2px 10px rgba(0,0,0,.35)); }
+.cateFloatLine:last-child { transform: scaleX(-1); }
+.cateFloatMid { text-align: center; }
+.cateFloatText { display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; }
 .cateFloatText,
-.cateFloatText *{
-  font-family:'Grimoire', serif !important;
+.cateFloatText * {
+  margin: 0 !important;
+  padding: 0 !important;
+  font-family: 'Grimoire', serif !important;
   font-size: clamp(34px, 4.5vw, 54px) !important;
+  font-weight: normal !important;
   line-height: 1 !important;
   letter-spacing: 2px !important;
   text-transform: uppercase !important;
   color: #EBECF2 !important;
-  text-shadow: 0 0 10px rgba(160,120,255,.20);
+  text-shadow: 0 2px 12px rgba(0,0,0,.55), 0 0 22px rgba(0,0,0,.35);
 }
+.cateFloatOrne { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 8px; font-size: 13px; color: color-mix(in srgb, var(--co-1) 45%, white); text-shadow: 0 1px 6px #000; }
+.cateFloatOrne .cp:nth-child(2) { font-size: 22px; }
 
-/* Et on enlève les marges par défaut des titres si jamais il y en a */
-.cateFloatText h1,
-.cateFloatText h2,
-.cateFloatText h3{
-  margin:0 !important;
-  padding:0 !important;
-  font-weight: normal !important;
-}
-.cateFloatText,
-.cateFloatText *{
-  text-shadow:
-    0 2px 12px rgba(0,0,0,.55),
-    0 0 22px rgba(160,120,255,.35);
-}
+/* --- Le bloc en verre --- */
+.category.tableaux { display: block; padding: 0 24px 24px; background: var(--neutral); }
 
-.cateFloatLine{
-  opacity: 1; /* au lieu de .9 */
-  filter: drop-shadow(0 2px 10px rgba(0,0,0,.35));
-}
+/* --- La tringle et les fanions --- */
+.tableaux .cateNav { position: relative; z-index: 4; display: flex; flex-wrap: wrap; align-items: flex-start; column-gap: 14px; margin: 0 -8px; padding: 0 30px; background: linear-gradient(var(--co-1), color-mix(in srgb, var(--co-1) 55%, black)) 0 14px / 100% 5px no-repeat; }
+.tableaux .cateNav:empty { height: 24px; background: none; }
+.tableaux .cateBtn { position: relative; height: 48px; margin: 10px 0 0; padding: 0 18px 8px; border: 0; border-top: 5px solid var(--co-1); border-radius: 0; background: var(--fs-fanion); color: var(--fs-encre); font-size: 12px; font-weight: 600; line-height: 1; letter-spacing: 1.2px; text-transform: uppercase; white-space: nowrap; cursor: pointer; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 11px), 0 100%); transform-origin: top; transition: background .3s, color .3s, height .3s, margin .3s; }
+.tableaux .cateBtn:hover { background: var(--co-3); color: #fff; animation: fs-balance .9s ease; }
+.tableaux .cateBtn:focus-visible { outline: 2px solid #fff; outline-offset: -8px; }
+.tableaux .cateBtn[aria-pressed="true"] { z-index: 1; height: 66px; margin-bottom: -18px; padding-bottom: 12px; background: var(--co-3); color: #fff; }
+.tableaux .cateBtn[aria-pressed="true"]::after { content: ""; position: absolute; inset: 0 6px 7px; border: solid var(--co-1); border-width: 0 1px; }
+
+/* --- Un forum --- */
+.fs-forum { display: grid; grid-template-columns: minmax(0, 1fr) 284px; grid-template-areas: "cadre cadre" "desc side" "portes portes"; gap: 16px; }
+.cateSwitch.is-pret .fs-panel:not(.is-active) { display: none; }
+.cateSwitch.is-pret .fs-panel { animation: fs-revele .6s ease; }
+
+/* Le cadre en métal (::before) et le fond de secours si pas d'image (::after) */
+.fs-forum::before { content: ""; grid-area: cadre; margin-bottom: 36px; border-radius: 10px; background: var(--fs-metal); box-shadow: 0 10px 26px rgba(0,0,0,.42); filter: saturate(1.45); }
+.fs-forum::after { content: ""; grid-area: cadre; z-index: 1; margin: 13px 13px 49px; border-radius: 3px; background: var(--body) center / cover; }
+
+/* L'image et la description du panneau admin se placent seules dans la grille */
+.fs-descInner { display: contents; }
+.fs-descInner > br { display: none; }
+.fs-descInner .fo-img { grid-area: cadre; z-index: 2; position: relative; overflow: hidden; width: auto; height: auto; margin: 13px 13px 49px; border: 0; border-radius: 3px; background: none; }
+.fs-descInner .fo-img::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 0 2px rgba(0,0,0,.45), inset 0 0 26px rgba(0,0,0,.45); }
+.fs-descInner .fo-img br { display: none; }
+.fs-descInner .fo-img img,
+.fs-coverImg img { position: absolute; inset: 0; display: block; width: 100% !important; height: 100% !important; max-width: none !important; object-fit: cover; object-position: center; transition: transform 1.2s ease; }
+.fs-forum:has(.fs-cover:hover) .fo-img img { transform: scale(1.035); }
+
+/* Le lien posé sur tout le cadre */
+.fs-cover { grid-area: cadre; z-index: 3; position: relative; display: block; aspect-ratio: var(--fs-format); margin-bottom: 36px; }
+.fs-cover::before { content: ""; position: absolute; inset: 5px; border: 1px solid rgba(0,0,0,.35); border-radius: 6px; }
+.fs-coverImg { position: absolute; inset: 13px; overflow: hidden; border-radius: 3px; }
+.fs-coin { position: absolute; width: 62px; height: 62px; }
+.fs-coin.c1 { top: -5px; left: -5px; }
+.fs-coin.c2 { top: -5px; right: -5px; transform: scaleX(-1); }
+.fs-coin.c3 { bottom: -5px; left: -5px; transform: scaleY(-1); }
+.fs-coin.c4 { bottom: -5px; right: -5px; transform: scale(-1); }
+.coin-fond { fill: var(--co-3); stroke: var(--co-1); stroke-width: 2; }
+.coin-trait { fill: var(--co-1); }
+
+/* La plaque avec le nom du lieu */
+.fs-plaque { position: absolute; left: 50%; bottom: -27px; transform: translateX(-50%); min-width: 380px; width: max-content; max-width: 84%; padding: 10px 40px 11px; text-align: center; color: #fff; background: var(--co-3); border-radius: 6px; box-shadow: 0 0 0 2px var(--co-1), 0 0 0 6px var(--co-3), 0 0 0 7px var(--co-1), 0 10px 18px rgba(0,0,0,.45); }
+.fs-title { display: block; font-family: var(--font-3); font-size: 28px; font-weight: 400; line-height: 1.15; letter-spacing: 1px; text-transform: uppercase; }
+.fs-sub { font-size: var(--little-size); font-weight: 400; letter-spacing: .5px; }
+.fs-sub .cp { display: inline-block; margin-left: 5px; font-size: 11px; transition: transform .3s; }
+.fs-cover:hover .fs-sub .cp { transform: translateX(5px); }
+
+/* Description + colonne du hibou */
+.fs-descInner .desc,
+.fs-side { border-radius: 14px; background: var(--neutralDark); color: color-mix(in srgb, var(--fs-encre) 72%, var(--textColor)); }
+.fs-descInner .desc { --co-1: var(--fs-dore); grid-area: desc; height: 0; min-height: 100%; padding: 0 20px; border: solid transparent; border-width: 16px 0; overflow: auto; text-align: justify; line-height: 1.6; scrollbar-width: thin; scrollbar-color: var(--fs-dore) transparent; }
+.fs-side { grid-area: side; min-height: calc(var(--fs-desc-h) + 32px); display: flex; flex-direction: column; justify-content: space-between; gap: 10px; padding: 16px 20px; font-size: var(--little-size); }
+.fs-lastpost,
+.fs-vide { display: flex; align-items: center; gap: 14px; }
+.fs-lastpost { display: none; }
+.fs-side:has(.fs-lastTitle[href*="/t"]) .fs-lastpost { display: flex; }
+.fs-side:has(.fs-lastTitle[href*="/t"]) .fs-vide { display: none; }
+.fs-lastAvatar,
+.fs-hibou { flex: none; display: grid; place-items: center; width: 58px; height: 58px; overflow: hidden; border: 2px solid var(--co-1); border-radius: 50%; background: var(--co-3); color: var(--co-1); font-size: 27px; }
+.fs-lastAvatar img { width: 100%; height: 100%; object-fit: cover; }
+.fs-lastMeta { min-width: 0; }
+.fs-lastTitle { display: block; overflow: hidden; font-size: var(--normal-size); font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.fs-lastAuthor { line-height: 1.5; }
+.fs-vide strong { display: block; font-size: var(--normal-size); line-height: 1.35; color: var(--fs-encre); }
+.fs-stats { display: flex; justify-content: space-between; padding-top: 8px; border-top: 1px solid var(--co-1); }
+.fs-stats b { color: var(--fs-encre); }
+
+[data-color-scheme="dark"] .fs-descInner bg1 { color: #111; }
+
+/* Les sous-forums : plaques de porte avec leur clé */
+.fs-subLinks { grid-area: portes; display: flex; flex-wrap: wrap; margin: 0 -5px -10px; font-size: 0; }
+.fs-subLinks:not(:has(a)) { display: none; }
+.fs-forum:not(:has(.fs-subLinks a)) { margin-bottom: -16px; }
+.fs-subLinks a { flex: 1 1 30%; display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 46px; margin: 0 5px 10px !important; padding: 6px 16px !important; border: 1px solid var(--co-1); border-radius: 8px; background: var(--neutralDark); font-size: 13px; line-height: 1.3; text-align: center; transition: background .25s, color .25s; }
+.fs-subLinks a::before { content: '\eb41'; font-family: 'cappuccicons'; font-size: 16px; font-weight: 400; line-height: 1; color: var(--fs-dore); transition: transform .35s; }
+.fs-subLinks a:hover { background: var(--co-3); color: #fff !important; }
+.fs-subLinks a:hover::before { color: #fff; transform: rotate(-90deg); }
+
+@keyframes fs-revele { from { opacity: 0; } }
+@keyframes fs-balance { 25% { transform: rotate(2.5deg); } 60% { transform: rotate(-1.5deg); } }
+@media (prefers-reduced-motion: reduce) { .tableaux *, .tableaux *::before { animation: none !important; transition: none !important; } }
 
 /* ========================================
    PROFILS UTILISATEURS V5 - FINAL CLEAN
