@@ -2101,37 +2101,18 @@ text-align: center;
 padding: 25px;
 }
 
-/* DESCRIPTION DANS LES FO ET SOUS-FORUMS */
-#page-desc {
-    min-height: 124px;
-    margin-bottom: 20px !important;
-}
-
-.page-desc-content .desc {
-    max-height: 85px !important;
-}
-
-.page-desc-content .cate_links {
-    display: none;
-}
-
-.page-desc-content .fo-img {
-    position: relative;
-    float: right;
-    width: 85px;
-    height: 85px;
-    background: none;
-    margin-left: 10px;
-    padding: 0px;
-}
-
-.page-desc-content .fo-img img,
-.page-desc-content .fo-img::after {
-    width: 85px;
-    height: 85px;
-    top: 0;
-    left: 0;
-}
+/* HAUT D'UN FORUM : son image en bannière, son nom sur la plaque (template viewforum_body) */
+.lieu { --lieu-hauteur: 250px; position: relative; margin-bottom: 46px; }
+.lieu:has(.fo-img) { height: var(--lieu-hauteur); border-radius: 10px; background: var(--fs-metal); box-shadow: 0 10px 26px rgba(0,0,0,.42); }
+/* on ne garde que l'image : recadrée, jamais déformée. Dans 42%, plus petit = on voit plus le haut de l'image */
+.lieu-image { visibility: hidden; height: 0; overflow: hidden; }
+.lieu-image:has(.fo-img) { position: absolute; inset: 13px; height: auto; border-radius: 3px; }
+.lieu .lieu-image .fo-img { visibility: visible; position: absolute; inset: 0; width: auto; height: auto; margin: 0; padding: 0; border: 0; background: none; }
+.lieu .lieu-image .fo-img img { border-radius: 0; display: block; width: 100% !important; height: 100% !important; max-width: none !important; object-fit: cover; object-position: 50% 42%; }
+.lieu .lieu-image .fo-img::after, .lieu:not(:has(.fo-img)) .fs-coin { display: none; }
+.lieu .fs-plaque { z-index: 1; margin: 0; }
+.lieu:not(:has(.fo-img)) { margin: 7px 0 27px; text-align: center; }
+.lieu:not(:has(.fo-img)) .fs-plaque { position: static; display: inline-block; transform: none; }
 
 /*SMS MINIFIED*/
 .bubble #wrapper {width:550px; margin: 0 auto; background: var(--neutral); padding: 20px; border-radius: var(--radius); border: 2px solid var(--neutral) } .bubble #wrapper::before { content: ''; display: block; margin: -20px auto 5px; width: 150px; height: 20px; background: var(--neutral); border-radius: 0 0 30px 30px }
@@ -2312,7 +2293,7 @@ summary::marker {content: ""; display:none}
    ========================================================= */
 
 /* RÉGLAGES RAPIDES */
-.tableaux {
+.tableaux, .lieu {
   --fs-format: 1.88;      /* forme de l'image : plus petit = image plus haute */
   --fs-desc-h: 112px;     /* hauteur de la description sous l'image, avant défilement */
   --fs-pied-h: 112px;     /* hauteur du coin du hibou */
