@@ -239,7 +239,7 @@ abs {
 	font-weight: 600;
 }
 
-/*arbre Ã  mots ancolie*/
+/*arbre à  mots ancolie*/
 .parchment { color: #454545;}
 
 .left-side,
@@ -276,7 +276,7 @@ abs {
 	z-index: 1;
 }
 
-/* Contenu gÃ©nÃ©ral qui sert gÃ©nÃ©ralement de fond et/ou de contour*/
+/* Contenu général qui sert généralement de fond et/ou de contour*/
 .container {
 	background: var(--neutral);
 	padding: 20px;
@@ -299,7 +299,7 @@ abs {
 	border: 1px solid var(--neutralDarker);
 }
 
-/* Barre de sÃ©paration */
+/* Barre de séparation */
 .sep {
 	max-width: 470px;
 	margin: 0 auto;
@@ -307,7 +307,7 @@ abs {
 }
 
 .sep::after {
-	content: 'â”â”â”â” â˜½âŠ™â˜¾ â”â”â”â”';
+	content: '━━━━ ☽⊙☾ ━━━━';
 	text-align: center;
 	color: var(--contrast);
 }
@@ -333,7 +333,7 @@ abs {
 	clear: both;
 }
 
-/* Image/avatar rÃ©duit */
+/* Image/avatar réduit */
 .mini_img img {
 	width: 40px;
 	height: 40px;
@@ -344,7 +344,7 @@ abs {
 	background: var(--neutralDark);
 }
 
-/* Permet d'aligner un Ã©lÃ©ment Ã  droite ou Ã  gauche */
+/* Permet d'aligner un élément à  droite ou à  gauche */
 .right {
 	float: right;
 }
@@ -358,7 +358,7 @@ abs {
 }
 
 /* Barre de gestion 
-* Contient des boutons ou des liens spÃ©ciaux */
+* Contient des boutons ou des liens spéciaux */
 .links_bar {
 	padding: 10px;
 	border-bottom: 1px solid var(--neutral);
@@ -377,7 +377,7 @@ abs {
 	display: none;
 }
 
-/* Lien spÃ©cial mis en avant */
+/* Lien spécial mis en avant */
 .specials_links a,
 a.specials_links {
 	background: var(--neutralDark);
@@ -443,12 +443,12 @@ a.specials_links:empty {
 .message-edition {
 	display: flex;
 	flex-direction: row;
-	/* flex-direction: row-reverse; -- pour smileys Ã  droite */
+	/* flex-direction: row-reverse; -- pour smileys à  droite */
 	gap: 15px;
-	/*espace entre la zone de texte et la boÃ®te Ã  smileys*/
+	/*espace entre la zone de texte et la boîte à  smileys*/
 }
 
-/* PrÃ©visualisation d'un message */
+/* Prévisualisation d'un message */
 #preview {
 	display: flex;
 	justify-content: center;
@@ -494,7 +494,7 @@ a.specials_links:empty {
 	white-space: nowrap;
 }
 
-/* Onglet selectionnÃ© */
+/* Onglet selectionné */
 #tabs li.activetab {
 	background: var(--neutralDark);
 	border: var(--border);
@@ -508,7 +508,7 @@ a.specials_links:empty {
 	border: var(--border);
 }
 
-/* Suppression de l'onglet "amis et ignorÃ©s" */
+/* Suppression de l'onglet "amis et ignorés" */
 div#tabs li:nth-child(5) {
 	display: none;
 }
@@ -525,12 +525,12 @@ div#tabs li:nth-child(5) {
 /* EDITER SIGNATURE ---*/
 #parent_editor_simple > #smiley-box {
 	float: left;
-	/* float: right; -- pour smileys Ã  droite */
+	/* float: right; -- pour smileys à  droite */
 }
 
 #parent_editor_simple #message-box {
 	margin-left: 240px;
-	/* margin-right: XXXpx -- pour smileys Ã  droite */
+	/* margin-right: XXXpx -- pour smileys à  droite */
 }
 
 #parent_editor_simple #message-box > br {
@@ -572,11 +572,11 @@ div#tabs li:nth-child(5) {
 .systab .tab:last-child {
 	border-radius: 0 5px 0 0;
 }
-/* .systab .tab:hover => les onglets survolÃ©s */
+/* .systab .tab:hover => les onglets survolés */
 .systab .tab:hover {
 	background: var(--neutralDarker);
 }
-/* .systab .tab.selected => les onglets sÃ©lectionnÃ©s */
+/* .systab .tab.selected => les onglets sélectionnés */
 .systab .tab.selected {
 	background: var(--neutralDark);
 	border-bottom: 1px solid;
@@ -588,19 +588,19 @@ div#tabs li:nth-child(5) {
 	font-size: var(--small-size);
 	color: var(--contrast);
 }
-/* .systab .contents => les conteneurs des contenus associÃ©s aux onglets  */
+/* .systab .contents => les conteneurs des contenus associés aux onglets  */
 .systab .contents {
 	margin-top: -1px;
 	border: 1px solid var(--neutral);
 	border-radius: 0 0 5px 5px;
 }
-/* style des onglets si ils sont Ã  gauche ou Ã  droite */
+/* style des onglets si ils sont à  gauche ou à  droite */
 .systab.s_float .tab,
 .systab.s_float .tab {
 	display: block;
 	margin: 5px;
 }
-/* flottement des conteneurs si les onglets sont Ã  gauche oÃ¹ Ã  droite */
+/* flottement des conteneurs si les onglets sont à  gauche où à  droite */
 .systab.s_float .tabs,
 .systab.s_float .contents {
 	float: left;
@@ -1111,7 +1111,7 @@ button {
 .fa_like_others:focus .fa_like_tooltip,.fa_like_others:hover .fa_like_tooltip{display:block;visibility:visible}
 .fa_like_others a{color:#fff !important}
 
-/* Envoyer, prÃ©visualiser, sauvegarder, aller,... */
+/* Envoyer, prévisualiser, sauvegarder, aller,... */
 input[type='submit'],
 input[type='button'],
 input[type='hidden'],
@@ -1193,7 +1193,7 @@ textarea:focus {
 }
 
 /* RECHERCHE DE SUJET -----*/
-/* MÃªme CSS que la liste des sujets dans un forum */
+/* Même CSS que la liste des sujets dans un forum */
 
 /*** ------------------------------- ***/
 /*** PAGE DE CONNEXION ------------- ***/
@@ -1213,7 +1213,7 @@ form[name='form_login'] .content {
 /*** ------------------------------- ***/
 /*** ELEMENTS FLOTTANTS ------------ ***/
 
-/* FenÃªtre popup "recherche" */
+/* Fenêtre popup "recherche" */
 .overview {
 	background: var(--neutralDarker);
 	border-radius: 5px;
@@ -1239,7 +1239,7 @@ form[name='form_login'] .content {
 	float: right;
 }
 
-/* BoÃ®te "recherche un utilisateur" */
+/* Boîte "recherche un utilisateur" */
 #find_username {
 	display: none;
 	position: fixed;
@@ -1255,7 +1255,7 @@ form[name='form_login'] .content {
 }
 
 /*** ------------------------------- ***/
-/*** Ã‰DITEUR DE TEXTE ------------ ***/
+/*** ÉDITEUR DE TEXTE ------------ ***/
 div#quickreply_content .h3 + br {
 	display: none;
 }
@@ -1272,7 +1272,7 @@ div#quickreply_content .h3 + br {
 	border: none !important;
 }
 
-/* Barre d'outils de l'Ã©diteur de texte*/
+/* Barre d'outils de l'éditeur de texte*/
 div.sceditor-toolbar {
 	background: var(--neutralDarker) !important;
 	margin: 0 !important;
@@ -1300,7 +1300,7 @@ div.sceditor-toolbar {
 	min-height: 250px !important;
 }
 
-/*BoÃ®te Smiley*/
+/*Boîte Smiley*/
 body#sce_smilies_body {
 	background: transparent !important;
 }
@@ -1821,11 +1821,11 @@ div.award {
 }
 
 .dd_award + .award_more::before {
-	content: 'ï¿½025BC';
+	content: '\25BC';
 }
 
 .dd_award.open + .award_more::before {
-	content: 'ï¿½025B2';
+	content: '\25B2';
 }
 
 .awards_block::-webkit-scrollbar-track,
@@ -1861,7 +1861,7 @@ div.award {
 	padding-left: 40px;
 }
 
-/* LANCER DE DÃ‰ â€” apparence du + */
+/* LANCER DE DÉ — apparence du + */
 #dice_to_del a::before {
 	content:"+";
 }
@@ -1872,7 +1872,7 @@ div.award {
 /*** ------------------------------- ***/
 /*** PAGE DE PROFIL ---------------- ***/
 /* Suppression des cases vides de contact qui affichent " - " 
-* nth-child(n+4) supprime toutes les cases aprÃ¨s la quatriÃ¨me */
+* nth-child(n+4) supprime toutes les cases après la quatrième */
 .profile_contact form div:nth-child(n+4) {
 display: none
 }
@@ -1902,9 +1902,9 @@ margin: 10px 0 0;
 }
 
 /*** ------------------------------- ***/
-/*** PROFILS SIMPLIFIÃ‰S DES TAGS ---- ***/
+/*** PROFILS SIMPLIFIÉS DES TAGS ---- ***/
 
-/* Supression de la flÃ¨che peu esthÃ©tique*/
+/* Supression de la flèche peu esthétique*/
 .tooltipster-arrow {
 	display: none !important;
 }
@@ -2024,7 +2024,7 @@ padding: 10px;
 }
 
 /*** ------------------------------- ***/
-/*** AFFICHAGE D'UN MESSAGE PRIVÃ‰ -- ***/
+/*** AFFICHAGE D'UN MESSAGE PRIVÉ -- ***/
 
 .message {
 background: var(--neutral);
@@ -2327,144 +2327,6 @@ summary::marker {content: ""; display:none}
 /* Lien-tag des utilisateurs */
 .mentiontag {}
 
-/*MESSENGER*/
-#FAM {
-  left: 20px !important;
-  right: auto !important;
-}
-#FAM-toggle,
-.FAM-toggle {
-  left: 20px !important;
-  right: auto !important;
-  bottom: 20px !important;
-  position: fixed !important;
-}
-
-/* BOTTIN */
-.blockhov {transition: all 1s; opacity: 0; position: absolute; top: 0px;left: 0px; padding: 7px; background:var(--bg-gradient); width: 100%; height: 100px;}
-.postbody:hover .blockhov {opacity: 1;}
-.blockhov .adm-arche {border-radius: 100px; margin-right: 30px; height: 45px; width: 45px; border: 0px}
-pris, res {background-color: var(--base-2); font-size: 8px; padding: 3px 5px; letter-spacing: 2px; text-transform: uppercase; font-weight: bold; border-radius: var(--radius); width: 80px; text-align: center} res {background-color: var(--base-1);}
-[data-color-scheme="dark"] pris { filter: brightness(1.3) saturate(1.3); }
-faceclaim, bo-ps {text-transform: uppercase; font-weight: 600; text-decoration: none !important; color: var(--textColorAccent) !important; font-size: x-small} bo-ps {font-size:9px; text-transform: lowercase; letter-spacing: 2px;} 
-
-.bo-flex {display: grid; grid-template-columns: repeat(2, 1fr); margin: 0 20px -10px; gap: 10px}
-.bo-flex>div:first-child {width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 20px; background: var(--neutralDarker); padding: 5px 5px; border-radius: var(--radius); transition: .5s all}
-.bo-flex>div:first-child:hover { background: var(--base-2); padding-right: 15px; }
-.bo-flex>div:last-child {display: grid; grid-template-columns: 1fr auto auto; align-items: center}
-.bo-flex>div:last-child::before { content: ""; display: block; width: auto; border-bottom: 2px dotted; opacity: .2; }
-
-/*coven card*/
-.cards {position: relative; margin: 0 auto; display: grid; justify-items: center; align-items: center; height: 735px; border-radius: var(--radius); background: var(--co-gradient2); overflow: hidden} .cards > * {grid-row: 1; grid-column: 1;} 
-.cards>img {position: absolute; width: 100%; height: 100%; border-radius: var(--radius); object-fit: cover; mix-blend-mode: plus-lighter; filter: grayscale(1)} 
-.cards>span {text-align: center; color: white; text-shadow: 0 0 5px white; z-index: 1}
-.cards>span>t1 {font-size: var(--xl-size); line-height: 60px}
-.cards>span>t2 {font-size: var(--large-size); line-height: 60px}
-.cards .block {width: calc(100% - 40px); height: calc(100% - 40px); z-index: 2; background: var(--neutralDarker); opacity: 0; transition: opacity .5s}
-.postbody:hover .cards .block {opacity: 1}
-
-/* BALISES DE MESSAGE : spoiler, code, quote... */
-
-/* Balise code, spoiler et hide*/
-.codebox {
-position: relative;
-word-wrap: break-word;
-display: block;
-max-width: 570px;
-margin: 0 auto;
-background: var(--neutral);
-border-radius: 5px;
-}
-
-.codebox.spoiler {padding: 12px}
-.codebox.spoiler dt {text-transform: uppercase; letter-spacing: 1px; font-size: var(--small-size); font-weight: 600; color: var(--co-2)}
-
-/* Contenu code, spoiler et hide*/
-.codebox dd:not(.codebox.spoiler dd, .codebox.hidecode dd) {border: none; margin: 12px; padding: 0 50px 0 15px; overflow: auto; max-height: 250px; border-bottom: 10px solid transparent}
-
-/* Nom de balise "code, spoiler" */
-.codebox dt:not(.codebox.spoiler dt, .codebox.hidecode dt) {font-size: 0; height: 20px;}
-
-/* bouton "copier le code" */
-.copyCode {
-font-size: 12px;
-font-weight: normal;
-position: absolute;
-top: 5px;
-right: 13px;
-font-family: monospace;
-text-transform: uppercase;
-color: var(--co-1);
-cursor: pointer;
-}
-
-/* mention "copié" */
-.copiedCode {}
-
-textarea {border-radius: var(--radius)}
-
-/* Spoiler */
-.hidecode.spoiler {}
-
-/* spoiler fermé */
-.spoiler_content {
-display: none;
-}
-
-/* spoiler ouvert */
-.spoiler_content.hidden {
-display: block;
-}
-
-/* Citation contenu */
-.block {margin-bottom: 0 !important}
-blockquote2 {display: block; margin: 0 20px}
-blockquote3 {display: block; margin: 0 40px; border-left: 1px solid var(--co-2); padding-left: 20px}
-.block blockquote:not(blockquote.FAM-codebox) {border-left: 1px solid var(--co-2);padding-left: 20px;font-family:courier new;}
-
-blockquote div {
-padding: 10px 0 0 20px;
-}
-
-/* Citation mention "... a écrit" */
-blockquote:has(cite) { position: relative; margin-top: 40px; }
-
-blockquote:has(cite) cite { position: absolute; top: -35px; padding-top: 2px; }
-
-blockquote cite {
-display: block;
-font-weight: 600; color: var(--co-1); font-family: var(--font-3);
-font-style: normal;
-}
-
-blockquote:has(cite) cite::before { content: '“'; position: absolute; top: 0; left: -52px; display: flex; justify-content: center; font-size: var(--xl-size); background: var(--co-gradient); width: 25px; height: 25px; border-radius: 50%; line-height: 120%; font-family: georgia; color: var(--co-2); }
-
-/* Citation pseudo */
-blockquote cite a {
-text-decoration: none !important
-}
-
-list::before { content: '\0022B1'; position: absolute; left: -20px; color:var(--co-2)}
-list {position: relative; display:block; margin-left: 40px; font-family: var(--font-3); font-size: var(--large-size); color: var(--co-1)}
-.flex>list { width: 130px; flex-shrink: 0; text-align: left}
-.flex>blockquote {margin:0 40px 0 0}
-
-/* Hide */
-.codebox.hidecode dd {
-background: transparent;
-opacity: 0.8;
-}
-
-/*details*/
-summary {display: flex; align-items: center; gap: 10px; text-transform: uppercase; margin-bottom: 5px; padding: 5px; font-size: var(--small-size); letter-spacing: 3px; border-radius: var(--radius); border: 1px solid transparent; background: linear-gradient(var(--neutralDark),var(--neutralDark)) padding-box, linear-gradient(to right, var(--co-1), var(--co-2)) border-box; cursor: pointer; color: var(--contrast)}
-summary::before {content:"\e9e4"; font-family:var(--font-ic); display:flex; gap:8px; justify-content: center; align-items: center; background: var(--co-gradient); border-radius: 50%; color: white; float: left; font-size: var(--small-size); letter-spacing: 0; font-weight: bold; text-align: center; width: 18px; height: 18px}
-details[open]>summary::before {content:"\e9e2";display:flex;justify-content:center}
-details {text-align:justify}
-summary::marker {content: ""; display:none}
-
-/* Lien-tag des utilisateurs */
-.mentiontag {}
-
 /* =========================================================
    CATÉGORIES DE L'INDEX : LE TABLEAU ENCHANTÉ
    Template : index_box / JavaScript : "Switch forums catégories"
@@ -2608,9 +2470,9 @@ summary::marker {content: ""; display:none}
 
 /* ========================================
    PROFILS - FORBIDDEN CHARMS
-   Réglages : largeur de la colonne de gauche dans .pf-etage1, hauteur des longs textes dans .pf-texte, taille de la photo dans .pf-liens
+   Réglages : --pf-hauteur (patronus et charte), largeur de la colonne de gauche dans .pf-etage1, hauteur des longs textes dans .pf-texte, taille de la photo dans .pf-liens
    ======================================== */
-.new-profile-container { --pf-accent: var(--co-3); display: grid; gap: 16px; color: var(--textColor); }
+.new-profile-container { --pf-accent: var(--co-3); --pf-hauteur: 260px; display: grid; gap: 16px; color: var(--textColor); }
 [data-color-scheme="dark"] .new-profile-container { --pf-accent: var(--co-1); --textColor: #c3c2c8; }
 .new-profile-container .pf-cache { display: none; }
 
@@ -2637,13 +2499,18 @@ summary::marker {content: ""; display:none}
 .pf-actions a:hover { transform: translateY(-3px); }
 .pf-actions .cp { font-size: 13px; }
 
-/* --- Étage 1 : à gauche avatar, liens et patronus ; à droite parchemin et charte astrale --- */
+/* --- Étage 1 : avatar en face du parchemin, patronus en face de la charte astrale --- */
 .pf-etage1 { display: grid; grid-template-columns: 304px minmax(0, 1fr); gap: 16px; }
-.pf-gauche { display: flex; flex-direction: column; gap: 16px; }
-.pf-droite { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
-.pf-avatar { flex: 1 0 auto; align-items: center; justify-content: center; padding: 15px; }
+.pf-gauche, .pf-droite { display: contents; }
+.pf-avatar { grid-area: 1 / 1; align-items: center; justify-content: center; padding: 15px; }
+.pf-parchemin { grid-area: 1 / 2; }
+.pf-patronus { grid-area: 2 / 1; min-height: var(--pf-hauteur); }
+.pf-charte { grid-area: 2 / 2; min-height: var(--pf-hauteur); }
+.pf-etage1:has(.pf-patronus.pf-cache) .pf-charte { grid-column: 1 / -1; }
+.pf-etage1:has(.pf-charte.pf-cache) .pf-parchemin { grid-row: 1 / span 2; }
 .pf-arche { position: relative; flex: none; width: 270px; height: 428px; padding: 3px; background: var(--co-gradient); border-radius: 20px 20px 135px 135px; }
-.pf-arche img { position: absolute; inset: 3px; display: block; width: calc(100% - 6px); height: calc(100% - 6px); object-fit: cover; border-radius: 17px 17px 132px 132px; }
+/* !important : Forumactif limite les avatars à 200px de large */
+.pf-arche img { position: absolute; inset: 3px; display: block; width: calc(100% - 6px) !important; height: calc(100% - 6px) !important; max-width: none !important; max-height: none !important; margin: 0 !important; object-fit: cover !important; border-radius: 17px 17px 132px 132px; }
 .pf-trait { display: flex; align-items: center; gap: 5px; width: 100%; margin: 12px 0; font-size: 11px; color: var(--pf-accent); }
 .pf-trait::before, .pf-trait::after { content: ""; flex: 1; height: 1px; background: var(--co-gradient); opacity: .5; }
 .pf-rang { width: 270px; padding: 10px 14px; background: var(--neutral); border: 1px solid var(--co-1); border-radius: var(--xs-radius); font-size: 10.5px; font-weight: 600; letter-spacing: 1px; text-align: center; text-transform: uppercase; color: var(--contrast); }
@@ -2653,29 +2520,27 @@ summary::marker {content: ""; display:none}
 .pf-contacts a:hover { background: var(--qeel-plein); color: #fff !important; transform: scale(1.1); }
 
 /* --- Patronus : l'image remplit le bloc, le nom est posé dessus --- */
-.pf-patronus { flex: 100 0 auto; max-height: 440px; }
 .pf-tableau { position: relative; flex: 1; min-height: 190px; background: var(--qeel-plein); border-radius: 0 0 29px 9px; }
 .pf-miroir { position: absolute; inset: 0; }
 .pf-tableau::after { content: ""; position: absolute; inset: 40% 0 0; background: linear-gradient(transparent, rgba(0,0,0,.82)); border-radius: 0 0 29px 9px; pointer-events: none; }
 .pf-tableau::before { content: ""; position: absolute; z-index: 2; inset: 9px; border: 1px solid var(--co-1); border-radius: 6px 2px 20px 3px; opacity: .85; pointer-events: none; }
 .pf-animal { position: absolute; z-index: 3; left: 18px; right: 18px; bottom: 26px; text-align: center; }
 .new-profile-container .pf-animal .pf-champ > .field_uneditable:not(.invisible), .new-profile-container .pf-animal .field_uneditable * { font: 400 29px/1.05 'Daisy', cursive; color: #fff; text-shadow: 0 2px 6px #000; }
-
 .new-profile-container .pf-animal .field_editable textarea { min-height: 60px; height: 60px; }
 
 /* --- Charte astrale : trois cartes, le Soleil au centre --- */
-.pf-charte { flex: 1; }
-.pf-ciel { display: flex; gap: 10px; }
+.pf-ciel { display: flex; gap: 10px; padding-block: 12px; }
 .pf-astre { flex: 1; min-width: 0; background: var(--neutralDark); border-radius: 10px; }
 .pf-astre.pf-soleil { flex: 1.25; }
-.pf-astre .pf-champ { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; padding: 22px 12px 18px; text-align: center; }
-.pf-glyphe { display: grid; place-items: center; width: 64px; height: 64px; margin-bottom: 14px; background: var(--qeel-plein); border: 2px solid var(--co-1); border-radius: 50%; box-shadow: 0 0 0 5px color-mix(in srgb, var(--co-1), transparent 78%); font-size: 31px; line-height: 1; color: #fff; }
-.pf-soleil .pf-glyphe { width: 84px; height: 84px; margin-bottom: 18px; box-shadow: 0 0 0 6px color-mix(in srgb, var(--co-1), transparent 70%), 0 0 0 13px color-mix(in srgb, var(--co-1), transparent 86%); font-size: 43px; }
+.pf-astre .pf-champ { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; padding: 8px 12px; text-align: center; }
+.pf-soleil .pf-champ { padding: 18px 12px 12px; }
+.pf-glyphe { display: grid; place-items: center; width: 58px; height: 58px; margin-bottom: 12px; background: var(--qeel-plein); border: 2px solid var(--co-1); border-radius: 50%; box-shadow: 0 0 0 5px color-mix(in srgb, var(--co-1), transparent 78%); font-size: 28px; line-height: 1; color: #fff; }
+.pf-soleil .pf-glyphe { width: 70px; height: 70px; margin-bottom: 15px; box-shadow: 0 0 0 5px color-mix(in srgb, var(--co-1), transparent 70%), 0 0 0 10px color-mix(in srgb, var(--co-1), transparent 86%); font-size: 36px; }
 .new-profile-container .pf-astre .pf-champ > .pf-titre { margin: 0; letter-spacing: 1.5px; }
-.new-profile-container .pf-astre .pf-champ > .field_uneditable:not(.invisible), .new-profile-container .pf-astre .field_uneditable * { font: 400 25px/1.15 'Grimoire', serif; }
+.new-profile-container .pf-astre .pf-champ > .field_uneditable:not(.invisible), .new-profile-container .pf-astre .field_uneditable * { color: var(--textColorAccent); font: 400 25px/1.15 'Grimoire', serif; }
 .new-profile-container .pf-soleil .pf-champ > .field_uneditable:not(.invisible), .new-profile-container .pf-soleil .field_uneditable * { font-size: 32px; }
 /* Petit ornement : étincelles, vif d'or, étincelles */
-.pf-astre .pf-champ::after { content: '\eca0\2002\eb16\2002\eca0'; margin-top: 10px; font: 400 15px/1 var(--font-ic); color: var(--co-1); }
+.pf-astre .pf-champ::after { content: '\eca0\2002\eb16\2002\eca0'; margin-top: 7px; font: 400 15px/1 var(--font-ic); color: var(--co-1); }
 .pf-soleil .pf-champ::after { font-size: 19px; }
 
 /* --- Les cases --- */
@@ -2687,19 +2552,19 @@ summary::marker {content: ""; display:none}
 .new-profile-container .pf-champ { position: relative; }
 .new-profile-container .pf-champ > .pf-titre { display: block; margin: 0 20px 0 0; font-size: 10px; font-weight: 600; letter-spacing: 1px; line-height: 1.5; text-transform: uppercase; color: var(--pf-accent) !important; }
 .new-profile-container .pf-champ > .pf-sans-titre { display: none; }
-.new-profile-container .pf-champ > .field_uneditable:not(.invisible) { display: block; color: var(--textColorAccent); font: italic 13px/1.55 var(--font-4), serif; overflow-wrap: anywhere; }
+/* Le même texte partout ; gras, italique et souligné seulement avec les balises du joueur */
+.new-profile-container .pf-champ > .field_uneditable:not(.invisible) { display: block; color: var(--textColor); font: 400 13px/1.65 var(--font), sans-serif; overflow-wrap: anywhere; }
 .new-profile-container :is(.pf-cases, .pf-longs) .pf-champ > .field_uneditable:not(.invisible) { margin-top: 4px; }
 .new-profile-container :is(.pf-cases, .pf-longs) .field_uneditable [style*="justify"] { text-align: inherit !important; }
-.new-profile-container .field_uneditable :is(i, em) { color: var(--textColorAccent); }
-.new-profile-container :is(.pf-cases, .pf-astre, .pf-longs) .field_uneditable :is(i, em) { font: inherit; color: inherit; }
+.new-profile-container .field_uneditable :is(i, em) { color: var(--textColorAccent); font-family: var(--font-4), serif; font-style: italic; }
 .new-profile-container .field_uneditable :is(b, strong) { background: none; -webkit-text-fill-color: currentColor; color: var(--pf-accent); }
 
 /* Longs textes : la case grandit, puis défile */
 .new-profile-container .pf-texte .pf-champ > .field_uneditable:not(.invisible),
-.new-profile-container .pf-mot .pf-champ > .field_uneditable:not(.invisible) { max-height: 170px; padding-right: 6px; overflow-y: auto; font: 400 13px/1.65 var(--font), sans-serif; color: var(--textColor); }
+.new-profile-container .pf-mot .pf-champ > .field_uneditable:not(.invisible) { max-height: 170px; padding-right: 6px; overflow-y: auto; }
 .new-profile-container .pf-grand .pf-champ > .field_uneditable:not(.invisible) { max-height: 300px; }
-.pf-parchemin .pf-cases { flex: none; padding-bottom: 10px; }
-.pf-longs { display: flex; flex-direction: column; gap: 10px; padding-top: 0; }
+.pf-parchemin .pf-cases { flex: 2 0 auto; align-content: stretch; padding-bottom: 10px; }
+.pf-longs { flex: 1 0 auto; display: flex; flex-direction: column; gap: 10px; padding-top: 0; }
 .pf-longs .pf-case { flex: 1 0 auto; }
 .pf-longs .pf-grand { flex-grow: 2; }
 
@@ -2726,9 +2591,13 @@ summary::marker {content: ""; display:none}
 .pf-image .pf-champ { width: 100%; height: 100%; }
 .new-profile-container .pf-image .pf-champ > .field_uneditable, .new-profile-container .pf-image .pf-champ > .field_uneditable.invisible { display: block !important; visibility: visible !important; width: 100%; height: 100%; overflow: hidden; background: var(--neutralDarker); border: 2px solid var(--co-1); border-radius: 14px; font-size: 0; }
 .new-profile-container .pf-image .field_uneditable :not(img) { display: contents; }
-.new-profile-container .pf-image .field_uneditable img { display: block; width: 100% !important; height: 100% !important; max-width: none !important; margin: 0 !important; padding: 0; object-fit: cover !important; border-radius: 0 !important; }
+.new-profile-container .pf-image .field_uneditable img { display: block; width: 100% !important; height: 100% !important; max-width: none !important; max-height: none !important; margin: 0 !important; padding: 0; object-fit: cover !important; border-radius: 0 !important; }
 .new-profile-container .pf-gif .pf-champ > .field_uneditable.field_uneditable { border-radius: 22px; }
 .new-profile-container .pf-miroir .pf-champ > .field_uneditable.field_uneditable { border: 0; border-radius: 0 0 29px 9px; }
+/* Image lente ou introuvable : un message, visible seulement par qui peut modifier */
+.pf-image[data-etat] img { opacity: 0; }
+.pf-image[data-etat]:not(.pf-miroir) { position: relative; }
+.pf-image[data-etat]:has(.pf-modifiable)::after { content: attr(data-etat); position: absolute; inset: 0; display: grid; place-items: center; padding: 14px; font: italic 11px/1.4 var(--font), sans-serif; text-align: center; color: var(--textColor); pointer-events: none; }
 
 /* --- Cases vides : cachées aux visiteurs, à remplir pour le propriétaire --- */
 .pf-vide:not(:has(.pf-modifiable)) { display: none; }
@@ -2753,50 +2622,6 @@ summary::marker {content: ""; display:none}
 .new-profile-container .pf-image .field_editable:not(.invisible) { position: absolute; z-index: 30; top: calc(100% + 8px); left: 0; width: 290px; margin: 0; padding: 12px; background: var(--neutralDarker); border: 1px solid var(--co-1); border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,.45); }
 .form-error { margin: 4px 0; color: #d9534f; font-size: 11px; }
 
-/*** EDITION DE PROFIL ------------- ***/
-
-/* Onglets dans la modification de profil */
-#tabs ul {
-	display: flex;
-	justify-content: space-between;
-	margin: 20px 0 10px;
-}
-
-/*onglet*/
-#tabs li {
-	padding: 5px 10px;
-	border: 1px solid transparent;
-	font-size: var(--little-size);
-	white-space: nowrap;
-}
-
-/* Onglet selectionnÃ© */
-#tabs li.activetab {
-	background: var(--neutralDark);
-	border: var(--border);
-	border-radius: 5px;
-}
-
-/* onglet au survol */
-#tabs li:hover {
-	background: var(--neutralDark);
-	border-radius: 5px;
-	border: var(--border);
-}
-
-/* Suppression de l'onglet "amis et ignorÃ©s" */
-div#tabs li:nth-child(5) {
-	display: none;
-}
-
-.profil_preferences dl,
-.profil_editavatar dl {
-	grid-template-columns: 40% auto;
-}
-
-.profil_preferences .italic {
-	font-size: var(--little-size);
-}
 /* ========================================
    CONSOMMATIONS - SYSTÈME D'ONGLETS & CARTES
    ======================================== */
@@ -3265,15 +3090,6 @@ div#tabs li:nth-child(5) {
   font-size: 11px;
 }
 
-@keyframes pulse {
-  0%, 100% {
-    transform: scale(1);
-  }
-  50% {
-    transform: scale(1.05);
-  }
-}
-
 /* INGRÉDIENTS */
 .menu-item-ingredients {
   font-size: var(--small-size);
@@ -3466,17 +3282,6 @@ div#tabs li:nth-child(5) {
 
 .tabac-tab-content.active {
   display: block;
-}
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
 }
 
 /* ========================================
@@ -3684,15 +3489,6 @@ div#tabs li:nth-child(5) {
   }
 }
 
-@keyframes glow {
-  0%, 100% {
-    box-shadow: 0 0 5px rgba(224, 56, 174, 0.3);
-  }
-  50% {
-    box-shadow: 0 0 20px rgba(224, 56, 174, 0.6), 0 0 30px rgba(73, 99, 252, 0.4);
-  }
-}
-
 /* ========================================
    RESPONSIVE
    ======================================== */
@@ -3721,19 +3517,18 @@ body#phpbb{margin-top:0!important}
 /* Messenger : caché visuellement mais cliquable par JS */
 #FAM-button-open{position:fixed!important;left:-9999px!important;opacity:0!important;pointer-events:none!important}
 
-/* BARRE LATÉRALE */
-.fsb-sidebar{position:fixed;left:0;top:0;width:58px;height:100vh;z-index:998;display:flex;flex-direction:column;align-items:center;padding:50px 0 20px;background:var(--neutral);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-right:1px solid var(--neutral);box-shadow:4px 0 20px rgba(0,0,0,.2);transition:all .3s;animation:fsb-bar .5s cubic-bezier(.4,0,.2,1) both}
-.fsb-sidebar::before{content:"";position:absolute;top:0;left:0;width:100%;height:2px;background:var(--co-gradient)}
+/* BARRE LATÉRALE — pastille flottante au milieu du bord gauche */
+.fsb-sidebar{position:fixed;left:10px;top:0;bottom:0;width:44px;height:fit-content;margin:auto 0;z-index:998;display:flex;flex-direction:column;align-items:center;padding:5px 0 6px;background:var(--neutralDarker);border:1px solid var(--co-1);border-radius:22px;box-shadow:0 4px 16px rgba(0,0,0,.35);transition:all .3s;animation:fsb-bar .5s cubic-bezier(.4,0,.2,1) both}
 @keyframes fsb-bar{from{transform:translateX(-100%);opacity:0}to{transform:translateX(0);opacity:1}}
 .fsb-sidebar>*{animation:fsb-fade .4s ease both}
 .fsb-sidebar>*:nth-child(1){animation-delay:.15s}.fsb-sidebar>*:nth-child(2){animation-delay:.2s}.fsb-sidebar>*:nth-child(3){animation-delay:.25s}.fsb-sidebar>*:nth-child(4){animation-delay:.3s}.fsb-sidebar>*:nth-child(5){animation-delay:.35s}.fsb-sidebar>*:nth-child(6){animation-delay:.4s}.fsb-sidebar>*:nth-child(7){animation-delay:.45s}.fsb-sidebar>*:nth-child(8){animation-delay:.5s}.fsb-sidebar>*:nth-child(9){animation-delay:.55s}.fsb-sidebar>*:nth-child(10){animation-delay:.6s}
 @keyframes fsb-fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 
-/* AVATAR — contenu dans la barre, pas de débordement */
-.fsb-avatar{position:relative;width:42px;height:42px;margin-bottom:6px;cursor:pointer;flex-shrink:0;overflow:visible}
-.fsb-avatar img{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid transparent;background:var(--neutralDark);transition:all .3s}
+/* AVATAR */
+.fsb-avatar{position:relative;width:32px;height:32px;margin-bottom:2px;cursor:pointer;flex-shrink:0;overflow:visible}
+.fsb-avatar img{width:32px;height:32px;border-radius:50%;object-fit:cover;border:2px solid transparent;background:var(--neutralDark);transition:all .3s}
 .fsb-avatar:hover img{border-color:var(--co-1);box-shadow:0 0 12px color-mix(in srgb,var(--co-1),transparent 50%)}
-.fsb-avatar::before{content:"";position:absolute;inset:-3px;border-radius:50%;padding:2px;background:var(--co-gradient);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.7;transition:opacity .3s}
+.fsb-avatar::before{content:"";position:absolute;inset:-1px;border-radius:50%;padding:1px;background:var(--co-gradient);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.7;transition:opacity .3s}
 .fsb-avatar:hover::before{opacity:1}
 
 /* TOOLTIPS */
@@ -3742,31 +3537,26 @@ body#phpbb{margin-top:0!important}
 .fsb-avatar:hover .fsb-tip,.fsb-btn:hover .fsb-tip{opacity:1;transform:translateY(-50%) scale(1)}
 
 /* SÉPARATEUR */
-.fsb-sep{width:22px;height:1px;background:var(--co-gradient);margin:8px 0;flex-shrink:0;opacity:.6}
+.fsb-sep{width:18px;height:1px;background:var(--co-gradient);margin:5px 0;flex-shrink:0;opacity:.6}
 
-/* BOUTONS — icônes en co-1 par défaut, co-3 au hover */
-.fsb-btn{position:relative;width:36px;height:36px;border-radius:50%;border:none;background:0 0;color:var(--co-1);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:15px;transition:all .25s;flex-shrink:0;margin:2px 0}
-.fsb-btn:hover{background:var(--neutral);color:var(--co-3);transform:scale(1.08)}
-.fsb-btn.is-active{background:var(--co-gradient);color:white;border-radius:10px}
-.fsb-spacer{flex:1}
-.fsb-btn-msg{color:var(--co-1)}
-.fsb-btn-msg:hover{background:var(--co-3);color:white}
+/* BOUTONS — icônes co-3 le jour, co-1 la nuit */
+.fsb-btn,a.fsb-btn{position:relative;width:34px;height:32px;border-radius:50%;border:none;background:0 0;color:var(--co-3)!important;font-weight:normal!important;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:15px;transition:all .25s;flex-shrink:0;margin:1px 0}
+[data-color-scheme="dark"] .fsb-btn{color:var(--co-1)!important}
+.fsb-btn:hover{background:var(--co-3);color:white!important;transform:scale(1.08)}
+.fsb-btn.is-active{background:var(--co-gradient);color:white!important;border-radius:10px}
+.fsb-spacer,.fsb-username{display:none}
 
 /* Forcer les icônes cappuccicons et bootstrap-icons dans TOUS les éléments de la sidebar */
 .fsb-sidebar .cp,.fsb-pop .cp{font-family:'cappuccicons'!important;font-style:normal;font-weight:normal;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 .fsb-sidebar .bi,.fsb-pop .bi{font-family:'bootstrap-icons'!important;font-style:normal;font-weight:normal;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
-
-/* Forcer les liens .fsb-btn à hériter la couleur et pas la couleur globale des <a> */
-a.fsb-btn{color:var(--co-1)!important;font-weight:normal!important}
-a.fsb-btn:hover{color:var(--co-3)!important}
 
 /* BADGE NOTIF */
 .fsb-notif-badge{position:absolute;top:2px;right:2px;min-width:14px;height:14px;border-radius:50%;background:var(--co-1);color:white;font-size:8px;font-weight:700;display:none;align-items:center;justify-content:center;padding:0 3px;box-shadow:0 0 6px color-mix(in srgb,var(--co-1),transparent 40%);animation:fsb-pulse 2s infinite;font-family:var(--font)}
 .fsb-notif-badge:not(:empty){display:flex}
 @keyframes fsb-pulse{0%,100%{box-shadow:0 0 6px color-mix(in srgb,var(--co-1),transparent 40%)}50%{box-shadow:0 0 14px color-mix(in srgb,var(--co-1),transparent 10%)}}
 
-/* PANNEAUX — base commune */
-.fsb-pop{position:fixed;left:62px;width:340px;max-height:450px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--neutral);border-radius:0 16px 16px 0;box-shadow:4px 4px 20px rgba(0,0,0,.25);overflow:hidden;opacity:0;transform:translateX(-10px) scale(.98);pointer-events:none;transition:all .25s cubic-bezier(.4,0,.2,1);z-index:999;display:flex;flex-direction:column}
+/* PANNEAUX — ouverts à côté de la pastille, au milieu de l'écran */
+.fsb-pop{position:fixed;left:64px;top:50%!important;bottom:auto!important;translate:0 -50%;width:340px;max-height:450px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--neutral);border-radius:16px;box-shadow:4px 4px 20px rgba(0,0,0,.25);overflow:hidden;opacity:0;transform:translateX(-10px) scale(.98);pointer-events:none;transition:all .25s cubic-bezier(.4,0,.2,1);z-index:999;display:flex;flex-direction:column}
 .fsb-pop.is-open{opacity:1;transform:translateX(0) scale(1);pointer-events:auto}
 
 /* Header des panneaux — fond neutralDark distinct */
@@ -3800,11 +3590,6 @@ a.fsb-btn:hover{color:var(--co-3)!important}
 .fsb-pop-qm.is-open .fsb-qm-link:nth-child(1){animation-delay:.06s}.fsb-pop-qm.is-open .fsb-qm-link:nth-child(2){animation-delay:.1s}.fsb-pop-qm.is-open .fsb-qm-link:nth-child(3){animation-delay:.14s}.fsb-pop-qm.is-open .fsb-qm-link:nth-child(4){animation-delay:.18s}.fsb-pop-qm.is-open .fsb-qm-link:nth-child(5){animation-delay:.22s}.fsb-pop-qm.is-open .fsb-qm-link:nth-child(6){animation-delay:.26s}
 @keyframes fsb-slide{from{opacity:0;transform:translateX(-12px)}to{opacity:1;transform:translateX(0)}}
 .fsb-pop-qm:not(.is-open) .fsb-qm-link{animation:none;opacity:0}
-
-/* PSEUDO VERTICAL — tourné vers l'intérieur du forum */
-.fsb-username{writing-mode:vertical-lr;text-orientation:mixed;font-family:'Glamour';font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--textColorAccent)!important;font-weight:600!important;white-space:nowrap;max-height:none;margin:4px 0;opacity:.8;transition:opacity .3s,color .3s}
-.fsb-username:hover{opacity:1;color:var(--co-3)!important}
-
 
 /* ====================================== */
 /* PA VAL ASTRA — VERSION FEERIQUE (v3)   */
@@ -5907,29 +5692,3 @@ a.fsb-btn:hover{color:var(--co-3)!important}
 @keyframes gz-remplit { from { height: 0; } }
 @keyframes gz-flotte { 50% { transform: translateY(-4px); } }
 @media (prefers-reduced-motion: reduce) { .gz-pret * { animation: none !important; transition: none !important; } }
-
-/* --- PROFILS : avatar en pleine taille + message si une image ne s'affiche pas --- */
-.new-profile-container .pf-arche img { width: calc(100% - 6px) !important; height: calc(100% - 6px) !important; max-width: none !important; max-height: none !important; margin: 0 !important; object-fit: cover !important; }
-.new-profile-container .pf-image .field_uneditable img { max-height: none !important; }
-.pf-image[data-etat] img { opacity: 0; }
-.pf-image[data-etat]:has(.pf-modifiable) { position: relative; }
-.pf-miroir.pf-image[data-etat]:has(.pf-modifiable) { position: absolute; }
-.pf-image[data-etat]:has(.pf-modifiable)::after { content: attr(data-etat); position: absolute; inset: 0; display: grid; place-items: center; padding: 14px; font: italic 11px/1.4 var(--font), sans-serif; text-align: center; color: var(--textColor); pointer-events: none; }
-
-/* --- PROFILS : avatar en face du parchemin, patronus en face de la charte, toujours à la même hauteur --- */
-.new-profile-container { --pf-hauteur: 260px; } /* hauteur du patronus et de la charte, identique sur tous les profils */
-.pf-etage1 > .pf-gauche, .pf-etage1 > .pf-droite { display: contents; }
-.pf-etage1 .pf-avatar { grid-column: 1; grid-row: 1; }
-.pf-etage1 .pf-parchemin { grid-column: 2; grid-row: 1; }
-.pf-etage1 .pf-patronus { grid-column: 1; grid-row: 2; min-height: var(--pf-hauteur); max-height: none; }
-.pf-etage1 .pf-charte { grid-column: 2; grid-row: 2; min-height: var(--pf-hauteur); }
-.pf-etage1:has(.pf-patronus.pf-cache) .pf-charte { grid-column: 1 / -1; }
-.pf-etage1:has(.pf-charte.pf-cache) .pf-parchemin { grid-row: 1 / span 2; }
-.pf-parchemin .pf-cases { flex: 2 0 auto; align-content: stretch; }
-.pf-parchemin .pf-longs { flex: 1 0 auto; }
-.pf-charte .pf-ciel { flex: 1; padding-block: 12px; }
-.pf-astre .pf-champ { padding: 8px 12px; }
-.pf-soleil .pf-champ { padding-top: 18px; padding-bottom: 12px; }
-.pf-glyphe { width: 58px; height: 58px; margin-bottom: 12px; font-size: 28px; }
-.pf-soleil .pf-glyphe { width: 70px; height: 70px; margin-bottom: 15px; box-shadow: 0 0 0 5px color-mix(in srgb, var(--co-1), transparent 70%), 0 0 0 10px color-mix(in srgb, var(--co-1), transparent 86%); font-size: 36px; }
-.pf-astre .pf-champ::after { margin-top: 7px; }
