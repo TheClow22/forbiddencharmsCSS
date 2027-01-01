@@ -391,6 +391,21 @@ a.specials_links:empty {
 	display: none;
 }
 
+/* FOND DU CONTENU : du trait sous l'en-tête jusqu'en bas. Pour l'éclaircir ou le foncer : les 2 derniers chiffres de chaque couleur (00 = invisible, ff = plein) */
+:root { --fond-haut: #4a1a16c7; --fond-bas: #3b1411d1; }
+[data-color-scheme="dark"] { --fond-haut: #0d2019c9; --fond-bas: #0c1e18d6; }
+.main_forum { border-image: linear-gradient(var(--menu-trait) 1px, var(--fond-haut) 1px, var(--fond-bas) 340px) 0 fill / 0 / 0 100vw; }
+.main_forum::after, .pied::before { content: "✦"; position: absolute; top: -16px; left: calc(50% - 16px); display: grid; place-items: center; width: 32px; height: 32px; border: 1px solid var(--menu-trait); border-radius: 50%; background: var(--qeel-plein); color: var(--menu-trait); font-size: 13px; line-height: 1; }
+
+/* Textes posés directement sur ce fond (pagination, liens, « Sauter vers »...) */
+#main-content > :is(.links_bar, .navigation_links),
+#main-content :is(.jumpbox, .vf_jumpbox, .quickmod) label { color: var(--menu-texte); }
+#main-content > a,
+#main-content > :is(.links_bar, .navigation_links) a:not(.buttons, .specials_links, .specials_links a) { color: var(--menu-texte) !important; }
+#main-content > a:hover,
+#main-content > :is(.links_bar, .navigation_links) a:not(.buttons, .specials_links, .specials_links a):hover { color: var(--menu-trait) !important; }
+.pagination span strong { color: var(--contrast); }
+
 /* Petits liens de l'accueil : au-dessus et au-dessous des catégories */
 .links_bar:has(#mark_read),
 .links_bar--bottom { display: flex; align-items: center; margin: 26px 0; padding: 0 4px 11px; border-bottom: 1px solid var(--menu-trait); font-size: 0; text-transform: none; }
@@ -405,9 +420,8 @@ a.specials_links:empty {
 .links_bar--bottom .specials_links::after { content: "Supprimer les cookies"; }
 
 /* PIED DE PAGE (template overall_footer_begin). Le fond prend toute la largeur de l'écran */
-.pied { --pied-haut: #2a0d0bd9; --pied-bas: #170706f2; position: relative; margin: 60px 0 -20px; padding: 42px 0 20px; border-image: linear-gradient(var(--menu-trait) 1px, var(--pied-haut) 1px, var(--pied-bas)) 0 fill / 0 / 0 100vw; color: #e9dfc8; text-align: center; }
+.pied { --pied-haut: #2a0d0bd9; --pied-bas: #170706f2; position: relative; margin-top: 60px; padding: 42px 0 20px; border-image: linear-gradient(var(--menu-trait) 1px, var(--pied-haut) 1px, var(--pied-bas)) 0 fill / 0 / 0 100vw; color: #e9dfc8; text-align: center; }
 [data-color-scheme="dark"] .pied { --pied-haut: #06110de0; --pied-bas: #040a08f5; color: #dfe9e4; }
-.pied::before { content: "✦"; position: absolute; top: -16px; left: calc(50% - 16px); display: grid; place-items: center; width: 32px; height: 32px; border: 1px solid var(--menu-trait); border-radius: 50%; background: var(--qeel-plein); color: var(--menu-trait); font-size: 13px; }
 .pied a { color: inherit !important; }
 .pied a:hover { color: var(--menu-trait) !important; }
 .pied-titre { color: #fff; font: 400 36px/1.1 'Grimoire'; }
@@ -2332,6 +2346,7 @@ summary::marker {content: ""; display:none}
 
 /* --- Le bloc en verre --- */
 .category.tableaux { display: block; padding: 0 22px 22px; background: var(--neutral); }
+[data-color-scheme="dark"] .category.tableaux { box-shadow: inset 0 0 0 1px #ced9d333; }
 
 /* --- La tringle et les fanions --- */
 .tableaux .cateNav { position: relative; z-index: 4; display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: center; column-gap: 12px; margin: 0 -8px; padding: 0 20px; background: linear-gradient(var(--co-1), color-mix(in srgb, var(--co-1) 55%, black)) 0 14px / 100% 5px no-repeat; }
@@ -3575,7 +3590,7 @@ body#phpbb{margin-top:0!important}
 /* ====================================== */
 
 /* Couleurs propres à la PA : jour, puis nuit */
-.pa, .pa-liane {
+.pa {
   --pa-metal: linear-gradient(135deg, #f2e2a8, #a98d44 28%, #f5e6b0 52%, #8f7633 78%, #e9d695);
   --pa-accent: #801914;
   --pa-lueur: #ffdf8e;
@@ -3584,7 +3599,7 @@ body#phpbb{margin-top:0!important}
   --pa-lumos: #a5341f;
   --pa-lunes: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-10 -10 144 144'%3E%3Cpath d='M74 1A61 61 0 0 1 123 50M123 74A61 61 0 0 1 74 123M50 123A61 61 0 0 1 1 74M1 50A61 61 0 0 1 50 1' fill='none' stroke='%23801914' stroke-width='1.5'/%3E%3Cg fill='%23ffdf8e' stroke='%236b4a10' stroke-opacity='.55' stroke-width='.6'%3E%3Cpath transform='translate(62 0)' d='M0-8A8 8 0 1 0 8 0 6.5 6.5 0 0 1 0-8Z'/%3E%3Cpath transform='translate(124 62)' d='M0-8A8 8 0 1 0 8 0 6.5 6.5 0 0 1 0-8Z'/%3E%3Cpath transform='translate(62 124)' d='M0-8A8 8 0 1 0 8 0 6.5 6.5 0 0 1 0-8Z'/%3E%3Cpath transform='translate(0 62)' d='M0-8A8 8 0 1 0 8 0 6.5 6.5 0 0 1 0-8Z'/%3E%3C/g%3E%3C/svg%3E");
 }
-[data-color-scheme="dark"] :is(.pa, .pa-liane) {
+[data-color-scheme="dark"] .pa {
   --pa-metal: linear-gradient(135deg, #f1f6f3, #82918a 28%, #eef4f0 52%, #6d7c75 78%, #dfe6e2);
   --pa-accent: #ced9d3;
   --pa-lueur: #bff5de;
@@ -3595,16 +3610,6 @@ body#phpbb{margin-top:0!important}
 }
 
 .flex.pa_links { display: none !important; }
-
-/* LIANE ET SES ÉTOILES */
-.pa-liane { position: relative; height: 40px; margin-bottom: 26px; filter: drop-shadow(0 0 7px var(--co-1)); }
-.pa-liane::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--co-1), var(--co-3), var(--co-1)); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 940 40' preserveAspectRatio='none'%3E%3Cpath d='M0 20C150 7 200 33 350 20 500 7 550 33 700 20 800 11 850 29 940 20' fill='none' stroke='%23000' stroke-width='2.4'/%3E%3C/svg%3E") center / 100% 100%; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 940 40' preserveAspectRatio='none'%3E%3Cpath d='M0 20C150 7 200 33 350 20 500 7 550 33 700 20 800 11 850 29 940 20' fill='none' stroke='%23000' stroke-width='2.4'/%3E%3C/svg%3E") center / 100% 100%; }
-.pa-liane span { position: absolute; left: 15%; top: -6px; font: 26px/1 var(--font); color: var(--pa-lueur); text-shadow: 0 0 9px var(--pa-lueur); animation: pa-scintille 2.6s ease-in-out infinite; }
-.pa-liane span::before { content: "✦"; }
-.pa-liane span:nth-child(2) { left: 37%; top: 20px; font-size: 18px; animation-delay: -.6s; }
-.pa-liane span:nth-child(3) { left: 58%; top: -8px; animation-delay: -1.2s; }
-.pa-liane span:nth-child(4) { left: 82%; top: 18px; font-size: 18px; animation-delay: -1.9s; }
-@keyframes pa-scintille { 0%, 100% { transform: scale(.6); opacity: .5; } 50% { transform: scale(1.15) rotate(90deg); opacity: 1; } }
 
 /* LE PANNEAU */
 .pa { position: relative; display: grid; grid-template-columns: 232px minmax(0, 1fr) 290px; gap: 20px 22px; margin-bottom: 30px; padding: 26px 24px 22px; background: var(--neutral); border: 1px solid color-mix(in srgb, var(--co-1), transparent 45%); border-radius: 44px 14px 44px 14px; box-shadow: var(--shadowBox); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); color: var(--contrast); font-size: 12px; line-height: 1.5; text-align: left; }
@@ -3626,6 +3631,7 @@ body#phpbb{margin-top:0!important}
 .pa-carte:hover .pa-carte-dedans { transform: rotateY(180deg); }
 .pa-recto, .pa-verso { position: absolute; inset: 0; -webkit-backface-visibility: hidden; backface-visibility: hidden; filter: drop-shadow(0 8px 12px rgba(0,0,0,.45)); }
 .pa-verso { transform: rotateY(180deg); }
+@keyframes pa-scintille { 0%, 100% { transform: scale(.6); opacity: .5; } 50% { transform: scale(1.15) rotate(90deg); opacity: 1; } }
 @keyframes pa-flotte { 50% { transform: translateY(-9px) rotate(-1.2deg); } }
 @keyframes pa-halo { 50% { opacity: .9; transform: scale(1.07); } }
 
@@ -3678,15 +3684,13 @@ body#phpbb{margin-top:0!important}
 .pa-meteo { display: grid; grid-template-columns: 74px 1fr; align-items: center; gap: 16px; padding: 13px 20px 13px 16px; }
 .pa-meteo h4, .pa-radio h4 { color: var(--pa-accent); font: 400 14px/1.4 var(--font-3); letter-spacing: .6px; text-transform: uppercase; white-space: nowrap; }
 
-/* la boule : automne, hiver, printemps ou ete (à changer dans le message) */
-.pa-boule { --pa-flocon: "\eb7a"; --pa-ciel: #f3c983, #a9593a 45%, #3d1a24; position: relative; width: 74px; height: 74px; overflow: hidden; border: 3px solid var(--co-1); border-radius: 50%; background: radial-gradient(circle at 65% 30%, var(--pa-ciel)); box-shadow: 0 0 0 2px var(--qeel-plein), 0 0 16px color-mix(in srgb, var(--pa-lueur), transparent 40%); }
-.pa-boule.hiver { --pa-flocon: "\ec88"; --pa-ciel: #e3eef8, #7f9dbd 45%, #26364f; }
-.pa-boule.printemps { --pa-flocon: "\eab7"; --pa-ciel: #fbe3ea, #c98aa0 45%, #4b2540; }
-.pa-boule.ete { --pa-flocon: "\eca7"; --pa-ciel: #fff0b8, #e0a63c 45%, #7a3d12; }
+/* la boule : sa couleur suit la saison (automne, hiver, printemps, ete), son icône se choisit dans le message */
+.pa-boule { --pa-ciel: #f3c983, #a9593a 45%, #3d1a24; display: grid; place-items: center; width: 74px; height: 74px; border: 3px solid var(--co-1); border-radius: 50%; background: radial-gradient(circle at 65% 30%, var(--pa-ciel)); box-shadow: 0 0 0 2px var(--qeel-plein), 0 0 16px color-mix(in srgb, var(--pa-lueur), transparent 40%); }
+.pa-boule.hiver { --pa-ciel: #e3eef8, #7f9dbd 45%, #26364f; }
+.pa-boule.printemps { --pa-ciel: #fbe3ea, #c98aa0 45%, #4b2540; }
+.pa-boule.ete { --pa-ciel: #fff0b8, #e0a63c 45%, #7a3d12; }
 [data-color-scheme="dark"] .pa-boule { --pa-ciel: #9fc3b5, #2a5a4a 40%, #071510; }
-.pa-boule::before, .pa-boule::after { content: var(--pa-flocon); position: absolute; top: -100px; left: 10px; color: #fff0cf; font: 14px/1 var(--font-ic); text-shadow: 28px 48px, 0 96px, 28px 144px; animation: pa-chute 5s linear infinite; --chute: 96px; }
-.pa-boule::after { --chute: 120px; top: -84px; left: 42px; font-size: 11px; text-shadow: -20px 60px, 0 120px, -20px 180px; animation-duration: 8s; }
-@keyframes pa-chute { to { transform: translateY(var(--chute)); } }
+.pa-boule span { color: #fff0cf; font-size: 34px; line-height: 1; text-shadow: 0 0 12px var(--pa-lueur); }
 
 /* la radio et ses ondes */
 .pa-radio h4 { display: flex; align-items: center; justify-content: center; gap: 11px; margin-bottom: 8px; font-size: 17px; letter-spacing: 1.2px; }
@@ -3705,7 +3709,7 @@ body#phpbb{margin-top:0!important}
 @keyframes pa-mots { 0%, 18%, 100% { text-shadow: none; } 40%, 78% { color: var(--pa-lumos); text-shadow: 0 0 5px var(--pa-lueur), 0 0 14px var(--pa-lueur); } }
 
 /* Pour les membres qui ont désactivé les animations sur leur ordinateur */
-@media (prefers-reduced-motion: reduce) { .pa *, .pa *::before, .pa *::after, .pa-liane span { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .pa *, .pa *::before, .pa *::after { animation: none !important; } }
 
 /* FICHE DE PRÉSENTATION — ZODIAC GARDEN — --fiche-gradient3 est sur .fiche-zg (pas :root) : si la fiche est dans une classe qui redéfinit --co-1/-2 (ex: .test), le dégradé suit ces couleurs locales. */
 
