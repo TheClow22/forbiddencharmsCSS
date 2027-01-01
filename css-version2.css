@@ -3544,25 +3544,25 @@ body#phpbb{margin-top:0!important}
 [data-color-scheme="dark"] .fsb-btn{color:var(--co-1)!important}
 .fsb-btn:hover{background:var(--co-3);color:white!important;transform:scale(1.08)}
 .fsb-btn.is-active{background:var(--co-gradient);color:white!important;border-radius:10px}
-.fsb-spacer,.fsb-username{display:none}
 
 /* Forcer les icônes cappuccicons et bootstrap-icons dans TOUS les éléments de la sidebar */
 .fsb-sidebar .cp,.fsb-pop .cp{font-family:'cappuccicons'!important;font-style:normal;font-weight:normal;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 .fsb-sidebar .bi,.fsb-pop .bi{font-family:'bootstrap-icons'!important;font-style:normal;font-weight:normal;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 
 /* BADGE NOTIF */
-.fsb-notif-badge{position:absolute;top:2px;right:2px;min-width:14px;height:14px;border-radius:50%;background:var(--co-1);color:white;font-size:8px;font-weight:700;display:none;align-items:center;justify-content:center;padding:0 3px;box-shadow:0 0 6px color-mix(in srgb,var(--co-1),transparent 40%);animation:fsb-pulse 2s infinite;font-family:var(--font)}
+.fsb-notif-badge{position:absolute;top:-2px;right:-3px;min-width:16px;height:16px;border:1px solid var(--neutralDarker);border-radius:8px;background:var(--co-3);color:white;font:700 9px/1 var(--font);display:none;align-items:center;justify-content:center;padding:0 4px;animation:fsb-pulse 2s infinite}
 .fsb-notif-badge:not(:empty){display:flex}
-@keyframes fsb-pulse{0%,100%{box-shadow:0 0 6px color-mix(in srgb,var(--co-1),transparent 40%)}50%{box-shadow:0 0 14px color-mix(in srgb,var(--co-1),transparent 10%)}}
+@keyframes fsb-pulse{0%,100%{box-shadow:0 0 4px color-mix(in srgb,var(--co-3),transparent 40%)}50%{box-shadow:0 0 12px var(--co-3)}}
 
 /* PANNEAUX — ouverts à côté de la pastille, au milieu de l'écran */
-.fsb-pop{position:fixed;left:64px;top:50%!important;bottom:auto!important;translate:0 -50%;width:340px;max-height:450px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--neutral);border-radius:16px;box-shadow:4px 4px 20px rgba(0,0,0,.25);overflow:hidden;opacity:0;transform:translateX(-10px) scale(.98);pointer-events:none;transition:all .25s cubic-bezier(.4,0,.2,1);z-index:999;display:flex;flex-direction:column}
+.fsb-pop{position:fixed;left:64px;top:50%;translate:0 -50%;width:340px;max-height:450px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--neutral);border-radius:16px;box-shadow:4px 4px 20px rgba(0,0,0,.25);overflow:hidden;opacity:0;transform:translateX(-10px) scale(.98);pointer-events:none;transition:all .25s cubic-bezier(.4,0,.2,1);z-index:999;display:flex;flex-direction:column}
 .fsb-pop.is-open{opacity:1;transform:translateX(0) scale(1);pointer-events:auto}
 
 /* Header des panneaux — fond neutralDark distinct */
 .fsb-pop-header{background:var(--neutralDark);padding:12px 16px 8px;font-family:'Glamour',var(--font-3);font-size:var(--little-size);text-transform:uppercase;letter-spacing:2px;font-weight:bold;border-bottom:1px solid transparent;border-image:var(--co-gradient) 1;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;gap:8px;white-space:nowrap}
 .fsb-pop-header-text{background:var(--co-gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.fsb-notif-count{background:var(--co-1);color:white;font-size:9px;padding:2px 8px;border-radius:10px;font-family:var(--font);-webkit-text-fill-color:white}
+.fsb-notif-count{background:var(--co-3);color:white;font-size:9px;padding:2px 8px;border-radius:10px;font-family:var(--font);-webkit-text-fill-color:white}
+.fsb-notif-count:empty{display:none}
 
 /* PANNEAU NOTIFICATIONS — fond neutral */
 .fsb-pop-notif{background:var(--neutralDark)}
@@ -3572,7 +3572,8 @@ body#phpbb{margin-top:0!important}
 .fsb-notif-content #notif_list{display:flex!important;flex-direction:column-reverse;width:100%;padding:0;position:static;background:0 0;border-radius:0}
 .fsb-notif-content #notif_list li{padding:10px 12px;border-radius:10px;font-size:var(--little-size);line-height:1.5;transition:background .2s;border-top:none}
 .fsb-notif-content #notif_list li:hover{background:var(--neutralDark)}
-.fsb-notif-content #notif_list li.unread{background:var(--neutralDark)}
+.fsb-notif-content #notif_list :is(li.unread,li.fsb-nouvelle){background:var(--neutralDark)}
+.fsb-notif-content #notif_list li.fsb-nouvelle{box-shadow:inset 3px 0 0 var(--co-3)}
 .fsb-notif-content #notif_list .see_all{background:0 0;border-radius:var(--radius);text-align:center;padding:10px;border-top:1px solid var(--neutralDark);order:-1;font-size:var(--small-size);text-transform:uppercase;letter-spacing:1px}
 .fsb-notif-content #notif_list li a.delete:before{content:"\f12a";font-family:"Ionicons";color:#FF4F42}
 
