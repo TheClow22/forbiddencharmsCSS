@@ -2607,816 +2607,145 @@ summary::marker {content: ""; display:none}
 @media (prefers-reduced-motion: reduce) { .tableaux *, .tableaux *::before { animation: none !important; transition: none !important; } }
 
 /* ========================================
-   PROFILS UTILISATEURS V5 - FINAL CLEAN
+   PROFILS - FORBIDDEN CHARMS
+   Réglages : largeurs dans .pf-etage1 et .pf-etage3, hauteur des longs textes dans .pf-texte
    ======================================== */
-
-.new-profile-container {
-  width: 100%;
-  margin: 0 auto;
-}
-
-/* ==================== BANDEAU HEADER ==================== */
-.profile-header {
-  position: relative;
-  background: var(--lighter);
-  border: var(--border);
-  border-radius: 30px 10px 30px 10px;
-  padding: 15px 20px;
-  margin-bottom: 20px;
-  overflow: visible;
-}
-
-.profile-header::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 3px;
-  background: var(--co-gradient);
-}
-
-.profile-header-inner {
-  background: var(--neutral);
-  border-radius: 26px 8px 26px 8px;
-  padding: 15px 20px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-}
-
-.header-top-row {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  justify-content: center;
-}
-
-.header-gif-circle {
-  width: 100px;
-  height: 100px;
-  border-radius: 20%;
-  overflow: hidden;
-  border: 3px solid transparent;
-  background: var(--neutral);
-  padding: 3px;
-  flex-shrink: 0;
-}
-
-.header-gif-circle img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 20%;
-  background: var(--neutralDarker);
-}
-
-.profile-username {
-  font-family: 'Grimoire', var(--font-3);
-  font-size: 48px;
-  font-weight: 400 !important;
-  line-height: 1;
-  margin: 0;
-  background: var(--co-gradient);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  text-shadow: none;
-}
-
-.profile-username strong {
-  font-weight: 400 !important;
-}
-
-.header-stats {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-  justify-content: center;
-}
-
-.stat-badge {
-  background: var(--neutralDark);
-  padding: 4px 12px;
-  border-radius: 12px;
-  font-size: 10px;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  color: var(--textColor);
-}
-
-.stat-badge.online-status {
-  background: var(--co-3);
-  color: white;
-  font-weight: 600;
-}
-
-.header-actions {
-  display: flex;
-  gap: 8px;
-}
-
-.action-btn {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  background: var(--co-gradient);
-  color: white !important;
-  padding: 6px 14px;
-  border-radius: 12px;
-  font-size: 10px;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  font-weight: 600;
-  transition: all .3s;
-}
-
-.action-btn:hover {
-  background: var(--neutralDarker);
-  transform: translateY(-2px);
-}
-
-.action-btn .cp {
-  font-size: 12px;
-}
-
-/* ==================== LAYOUT 3 COLONNES ==================== */
-.profile-grid {
-  display: grid;
-  grid-template-columns: 250px 1fr 290px;  /* ← MODIFIÉ : 230→250 et 310→290 */
-  gap: 15px;
-  align-items: start;
-}
-
-/* ==================== COLONNE GAUCHE - AVATAR ==================== */
-.profile-left {
-  display: flex;
-  flex-direction: column;
-  gap: 15px;
-}
-
-.profile-avatar-block {
-  background: var(--neutral);
-  border: var(--border);
-  border-radius: 30px 10px 30px 10px;
-  padding: 15px;
-  box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.avatar-border-rect {
-  padding: 3px;
-  background: var(--co-gradient);
-  border-radius: 20px 20px 150px 150px;
-  margin-bottom: 10px;
-  box-sizing: border-box;
-  overflow: hidden;
-  display: inline-block;
-  width: fit-content;
-}
-
-.avatar-wrapper-rect {
-  background: var(--neutralDarker);
-  border-radius: 17px 17px 147px 147px;
-  overflow: hidden;
-  width: 200px;
-  height: 320px;
-  display: block;
-  position: relative;
-}
-
-.avatar-wrapper-rect img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  display: block;
-}
-
-.profile-rank {
-  background: var(--neutral);
-  border: 1px solid var(--co-1);
-  padding: 6px 10px;
-  border-radius: var(--xs-radius);
-  font-size: 9px;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  font-weight: 600;
-  color: var(--contrast);
-  display: inline-block;
-  width: 200px;
-  box-sizing: border-box;
-  text-align: center;
-}
-.avatar-divider {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  width: 100%;
-  margin: 2px 0 10px;
-}
-
-.avatar-divider .trait {
-  flex: 1;
-  height: 1px;
-  background: var(--co-gradient);
-  opacity: 0.5;
-}
-
-.avatar-divider .centre {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  font-size: 11px;
-}
-
-.avatar-divider .centre span {
-  background: var(--co-gradient);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  display: inline-block;
-}
-
-/* Contacts */
-.profile-contacts {
-  background: var(--lighter);
-  border: var(--border);
-  border-radius: 10px 30px 10px 30px;
-  padding: 12px;
-}
-
-.profile-contacts-inner {
-  background: var(--neutral);
-  border-radius: 8px 24px 8px 24px;
-  padding: 10px;
-  display: flex;
-  justify-content: space-around;
-  gap: 8px;
-  width: 100%;
-}
-
-.contact-item-new {
-  flex: 1;
-  display: flex;
-  justify-content: center;
-}
-
-.contact-item-new a {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 36px;
-  height: 36px;
-  background: var(--neutralDark);
-  border-radius: 50%;
-  font-size: 16px;
-  color: var(--co-3) !important;
-  transition: all .3s;
-}
-
-.contact-item-new a:hover {
-  background: var(--co-gradient);
-  color: white !important;
-  transform: scale(1.1);
-}
-
-/* Charte astrale */
-.astro-module {
-  background: var(--lighter);
-  border: var(--border);
-  border-radius: 10px 30px 10px 30px;
-  overflow: hidden;
-}
-
-.astro-module-inner {
-  background: var(--neutral);
-  border-radius: 8px 22px 8px 22px;
-  margin: 0;
-}
-
-.astro-content {
-  padding: 12px;
-  display: grid;
-  grid-template-columns: 60px 1fr;
-  gap: 10px;
-  align-items: center;
-  background: var(--neutral);
-}
-
-.astro-image {
-  width: 60px;
-  height: 60px;
-  border-radius: 50%;
-  overflow: hidden;
-  border: 2px solid var(--co-3);
-  background: var(--neutralDarker);
-}
-
-.astro-image img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.astro-signs {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
-
-.astro-sign {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  font-size: 12px;
-  color: var(--textColor);
-  line-height: 1.3;
-}
-
-.astro-sign .symbol {
-  color: var(--co-2);
-  font-weight: 600;
-  font-size: 10px;
-  flex-shrink: 0;
-}
-
-.astro-sign .name {
-  color: var(--textColorAccent);
-  font-style: italic;
-  font-family: var(--font-4);
-}
-
-/* ==================== COLONNE CENTRALE ==================== */
-.profile-center {
-  display: flex;
-  flex-direction: column;
-  gap: 15px;
-}
-
-.info-module,
-.aes-module {
-  background: var(--lighter);
-  border: var(--border);
-  overflow: hidden;
-}
-
-.info-module {
-  border-radius: 30px 10px 30px 10px;
-}
-
-.aes-module {
-  border-radius: 10px 30px 10px 30px;
-}
-
-.module-header {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  background: var(--co-gradient);
-  padding: 10px 15px;
-  color: white !important;
-}
-
-.module-header .cp,
-.module-header .th,
-.module-header .sf {
-  font-size: 20px;
-  color: white !important;
-}
-
-.module-header h2 {
-  font-family: 'Historical';
-  font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  margin: 0;
-  color: white !important;
-  font-weight: 600;
-}
-
-.module-content {
-  padding: 15px;
-  background: var(--neutral);
-}
-
-/* Info */
-.info-module .module-content {
-  height: 320px;
-  overflow-y: auto;
-  background: var(--neutral);
-}
-
-.new-profile-container #basic-info-target .user_field {
-  display: grid;
-  grid-template-columns: 130px 1fr;
-  gap: 8px;
-  padding: 8px 10px;
-  margin-bottom: 5px;
-  background: var(--neutralDark);
-  border-radius: 5px;
-}
-
-.new-profile-container #basic-info-target .field_label {
-  font-size: 9px;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  font-weight: 600;
-  color: var(--co-2) !important;
-}
-
-.new-profile-container #basic-info-target .field_uneditable {
-  color: var(--textColor);
-  font-size: 12px;
-  text-align: justify;
-}
-
-/* Balises stylisées */
-.new-profile-container b,
-.new-profile-container strong {
-	background: var(--co-gradient); 
-	-webkit-background-clip: text; 
-	-webkit-text-fill-color: transparent; 
-	 text-shadow: 0px 0px transparent;
-}
-
-.new-profile-container i,
-.new-profile-container em {
-  color: var(--textColorAccent);
-  font-family: var(--font-4);
-  font-style: italic;
-}
-
-.new-profile-container h2 {
-  font-family: var(--font-3);
-  font-size: 16px;
-  text-transform: uppercase;
-  color: var(--contrast);
-  margin: 10px 0;
-}
-
-.new-profile-container h3 {
-  font-family: var(--font-3);
-  font-size: 14px;
-  text-transform: uppercase;
-  color: var(--co-1);
-  margin: 8px 0;
-}
-
-.new-profile-container h4 {
-  font-family: var(--font-3);
-  font-size: 12px;
-  text-transform: uppercase;
-  color: var(--co-2);
-  margin: 6px 0;
-}
-
-/* ==================== COLONNE DROITE ==================== */
-.profile-right {
-  display: flex;
-  flex-direction: column;
-  gap: 15px;
-}
-
-/* Relationship */
-.relationship-module {
-  background: var(--lighter);
-  border: var(--border);
-  border-radius: 30px 10px 30px 10px;
-  overflow: hidden;
-  position: relative;
-}
-
-.relationship-content {
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  height: 430px;
-  background: var(--neutral);
-}
-
-.relationship-scroll-area {
-  flex: 1;
-  overflow-y: auto;
-  padding: 15px;
-  background: var(--neutral);
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  align-items: center;
-}
-
-.relationship-image {
-  width: 220px;  /* ← RÉDUIT de 200 à 180 */
-  height: 155px;  /* ← RÉDUIT de 200 à 180 */
-  border-radius: var(--radius);
-  overflow: hidden;
-  border: 3px solid transparent;
-  background: var(--co-gradient);
-  padding: 3px;
-  flex-shrink: 0;
-}
-
-.relationship-image img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: var(--xs-radius);
-  background: var(--neutralDarker);
-}
-
-.relationship-text {
-  width: 100%;
-  min-height: 195px;
-  max-height: 280px; /* ← Limite la hauteur max */
-  overflow-y: auto; /* ← Scroll interne si le texte dépasse */
-  text-align: justify;
-  color: var(--textColor);
-  line-height: 1.2;
-  font-size: 11px;
-  padding: 12px;
-  background: var(--neutralDark);
-  border-radius: 8px;
-  overflow-wrap: break-word;
-  word-break: break-word;
-  white-space: normal;
-  box-sizing: border-box;
-}
-
-.relationship-status-sticky {
-  width: 100%;
-  background: var(--co-gradient);
-  padding: 10px;
-  text-align: center;
-  color: white !important;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  font-size: 10px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  flex-shrink: 0;
-  position: sticky;
-  bottom: 0;
-  z-index: 10;
-}
-
-.relationship-status-sticky .cp {
-  font-size: 12px;
-  color: white !important;
-}
-
-/* ==================== IDENTITY BLOCK - GAMING UI (V2 CORRIGÉE) ==================== */
-
-.identity-module {
-  background: var(--lighter);
-  border: var(--border);
-  border-radius: 10px 30px 10px 30px;
-  padding: 8px;
-  overflow: visible;
-  position: relative;
-}
-
-.identity-frame {
-  position: relative;
-  background: var(--neutral);
-  border-radius: 2px 22px 2px 22px;
-  overflow: hidden;
-  box-shadow: 
-    0 0 0 2px var(--neutralDark),
-    0 4px 12px rgba(0,0,0,0.3);
-  animation: identityGlowPulse 4s ease-in-out infinite;
-}
-
-@keyframes identityGlowPulse {
-  0%, 100% { box-shadow: 0 0 0 2px var(--neutralDark), 0 0 14px rgba(0,0,0,0.15), 0 0 10px var(--co-1); }
-  50% { box-shadow: 0 0 0 2px var(--neutralDark), 0 0 18px rgba(0,0,0,0.15), 0 0 18px var(--co-3); }
-}
-
-/* Header gaming */
-.identity-header {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  background: var(--co-gradient);
-  padding: 6px 12px;
-  color: white !important;
-  position: relative;
-  overflow: hidden;
-}
-
-.identity-header .cp {
-  font-size: 14px;
-  color: white !important;
-  filter: drop-shadow(0 0 4px rgba(255,255,255,0.6));
-  display: inline-block;
-  transform-origin: center bottom;
-  animation: crownSway 3s ease-in-out infinite;
-}
-
-.identity-header .cp:last-child {
-  animation-delay: 1.5s;
-}
-
-@keyframes crownSway {
-  0%, 100% { transform: rotate(-6deg); }
-  50% { transform: rotate(6deg); }
-}
-
-.identity-header h2 {
-  font-family: 'Historical';
-  font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  margin: 0;
-  color: white !important;
-  font-weight: 700;
-}
-
-/* Conteneur principal - TAILLE RÉDUITE */
-.identity-content {
-  padding: 10px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  background: var(--neutralDark);
-  position: relative;
-}
-
-/* Zone image - TAILLE RÉDUITE */
-.identity-screen {
-  width: 100%;
-  height: 117px;
-  border-radius: 45px 45px 8px 8px;
-  overflow: hidden;
-  background: var(--neutralDarker);
-  border: 1.5px solid var(--co-1);
-  box-shadow: 
-    inset 0 2px 8px rgba(0,0,0,0.4),
-    0 0 14px var(--co-1);
-  position: relative;
-}
-
-.identity-mirror-wrap {
-  position: relative;
-  padding: 13px;
-}
-
-.identity-mirror-wrap::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border: 1.5px solid var(--co-1);
-  border-radius: 61px 61px 17px 17px;
-  opacity: 0.5;
-  pointer-events: none;
-  animation: mirrorRingGlow 4s ease-in-out infinite;
-}
-
-@keyframes mirrorRingGlow {
-  0%, 100% { opacity: 0.35; box-shadow: 0 0 6px var(--co-1); }
-  50% { opacity: 0.75; box-shadow: 0 0 16px var(--co-3); }
-}
-
-.identity-screen img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  filter: saturate(0.8) brightness(1.08) contrast(0.92);
-}
-
-/* Zone texte - TAILLE RÉDUITE */
-.identity-log {
-  min-height: 42px;
-  max-height: 52px;
-  overflow-y: auto;
-  background: transparent;
-  border: none;
-  box-shadow: none;
-  padding: 8px 6px;
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-  position: relative;
-}
-.identity-log .field_editable {
-  width: 100%;
-}
-
-.identity-log textarea.inputbox {
-  display: block;
-  width: 100%;
-  max-height: 48px;
-  overflow-y: auto;
-  resize: none;
-}
-
-.identity-log::before {
-  content: "✦";
-  flex-shrink: 0;
-  font-size: 15px;
-  color: var(--co-1);
-  filter: drop-shadow(0 0 5px var(--co-1));
-  animation: identityStarBlink 2.4s ease-in-out infinite;
-}
-
-@keyframes identityStarBlink {
-  0%, 100% { opacity: 0.4; transform: scale(0.85); }
-  50% { opacity: 1; transform: scale(1.1); }
-}
-
-.identity-log .field_uneditable {
-  margin-left: 0;
-  font-family: 'Daisy';
-  font-size: 20px;
-  color: var(--textColorAccent);
-}
-
-/* Bottom-left */
-.ui-bl {
-  bottom: -2px;
-  left: -2px;
-}
-.ui-bl::before {
-  bottom: 0;
-  left: 0;
-  width: 14px;
-  height: 2px;
-}
-.ui-bl::after {
-  bottom: 0;
-  left: 0;
-  width: 2px;
-  height: 14px;
-}
-
-/* Bottom-right */
-.ui-br {
-  bottom: -2px;
-  right: -2px;
-}
-.ui-br::before {
-  bottom: 0;
-  right: 0;
-  width: 14px;
-  height: 2px;
-}
-.ui-br::after {
-  bottom: 0;
-  right: 0;
-  width: 2px;
-  height: 14px;
-}
-
-/* ÉDITION - Superposer le champ sur l'image (MÉTHODE APPARENCE) */
-.identity-screen {
-  position: relative !important;
-}
-
-.identity-screen .profile_field {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 5;
-}
-
-.identity-screen .field_uneditable {
-  opacity: 0;
-}
-
-.identity-screen .ajax-profil_edit {
-  top: 5px !important;
-  right: 5px !important;
-  left: auto !important;
-  bottom: auto !important;
-  background: rgba(0, 0, 0, 0.6) !important;
-  padding: 4px !important;
-  border-radius: 4px !important;
-}
-
-
-/* ==================== RESPONSIVE ==================== */
-@media (max-width: 1200px) {
-  .profile-grid {
-    grid-template-columns: 1fr;
-    gap: 15px;
-  }
-  
-  .profile-left,
-  .profile-right {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 15px;
-  }
-}
+.new-profile-container { --pf-accent: var(--co-3); display: grid; gap: 16px; color: var(--textColor); }
+[data-color-scheme="dark"] .new-profile-container { --pf-accent: var(--co-1); --textColor: #c3c2c8; }
+.new-profile-container .pf-cache { display: none; }
+
+/* --- Blocs et bandeaux --- */
+.pf-module { display: flex; flex-direction: column; min-width: 0; background: var(--neutral); border: var(--border); border-radius: 30px 10px 30px 10px; }
+.pf-module:has(.field_editable:not(.invisible)) { position: relative; z-index: 20; }
+.pf-bandeau { display: flex; align-items: center; gap: 10px; height: 50px; padding: 0 20px; background: var(--qeel-plein); border-bottom: 1px solid var(--co-1); border-radius: 29px 9px 0 0; color: #fff; }
+.pf-bandeau .cp { font-size: 20px; }
+.new-profile-container .pf-bandeau h2 { margin: 0; font: 400 19px/1.1 'Historical', 'aesthetic', serif; letter-spacing: 1px; text-transform: uppercase; color: #fff; }
+.pf-corps { flex: 1; padding: 16px; }
+
+/* --- Haut du profil --- */
+.pf-haut { flex-direction: row; align-items: center; gap: 22px; padding: 18px 22px; border-top: 2px solid var(--co-1); }
+.pf-gif { flex: none; width: 110px; height: 110px; }
+.pf-identite { flex: 1; min-width: 0; }
+.new-profile-container .pf-pseudo, .new-profile-container .pf-pseudo * { margin: 0; background: none; -webkit-text-fill-color: currentColor; font: 400 52px/1.05 'Grimoire', serif; text-align: left; text-transform: none; }
+.new-profile-container .pf-pseudo { color: var(--textColorAccent); }
+.pf-infos, .pf-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.pf-infos { margin-top: 12px; }
+.pf-infos span { padding: 4px 12px; background: var(--neutralDark); border-radius: 12px; font-size: 10px; letter-spacing: 1px; text-transform: uppercase; }
+.pf-infos .pf-statut { background: var(--qeel-plein); color: #fff; font-weight: 600; }
+.pf-actions { flex-direction: column; }
+.pf-actions a { display: flex; align-items: center; gap: 8px; padding: 7px 16px; background: var(--qeel-plein); border: 1px solid var(--co-1); border-radius: 12px; font-size: 10px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: #fff !important; transition: transform .3s; }
+.pf-actions a:hover { transform: translateX(-3px); }
+.pf-actions .cp { font-size: 13px; }
+
+/* --- Étage 1 : avatar, liens, charte, parchemin --- */
+.pf-etage1 { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 16px; }
+.pf-gauche { display: flex; flex-direction: column; gap: 16px; }
+.pf-avatar { align-items: center; padding: 15px; }
+.pf-arche { width: 206px; height: 326px; padding: 3px; background: var(--co-gradient); border-radius: 20px 20px 150px 150px; }
+.pf-arche img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 17px 17px 147px 147px; }
+.pf-trait { display: flex; align-items: center; gap: 5px; width: 100%; margin: 12px 0; font-size: 11px; color: var(--pf-accent); }
+.pf-trait::before, .pf-trait::after { content: ""; flex: 1; height: 1px; background: var(--co-gradient); opacity: .5; }
+.pf-rang { width: 206px; padding: 7px 10px; background: var(--neutral); border: 1px solid var(--co-1); border-radius: var(--xs-radius); font-size: 9px; font-weight: 600; letter-spacing: 1px; text-align: center; text-transform: uppercase; color: var(--contrast); }
+.pf-rang :is(b, strong) { color: var(--pf-accent); }
+.pf-contacts { flex-direction: row; justify-content: space-around; padding: 14px; border-radius: 10px 30px 10px 30px; }
+.pf-contacts a { display: flex; align-items: center; justify-content: center; width: 38px; height: 38px; background: var(--neutralDark); border-radius: 50%; font-size: 17px; color: var(--pf-accent) !important; transition: all .3s; }
+.pf-contacts a:hover { background: var(--qeel-plein); color: #fff !important; transform: scale(1.1); }
+.pf-charte { flex: 1; }
+.pf-charte .pf-corps { display: flex; align-items: center; gap: 12px; padding: 16px 12px 16px 14px; }
+.new-profile-container .pf-signes .pf-champ > .field_uneditable:not(.invisible) { font-size: 12px; }
+.pf-medaillon { flex: none; width: 62px; height: 62px; }
+.pf-signes { flex: 1; min-width: 0; display: grid; gap: 4px; }
+.pf-signes .pf-champ { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 5px; padding-right: 17px; }
+.pf-signes .field_editable:not(.invisible) { flex-basis: 100%; }
+
+.new-profile-container .pf-signes .pf-champ > .pf-titre { margin: 0; font-size: 9px; letter-spacing: .6px; }
+
+/* --- Les cases --- */
+.pf-cases { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 10px; }
+.pf-case { flex: 1 1 calc(50% - 5px); min-width: 0; background: var(--neutralDark); border-radius: 10px; }
+.pf-case.pf-large { flex-basis: 100%; }
+.pf-case .pf-champ { height: 100%; padding: 12px 14px; }
+.new-profile-container .profile_field { margin: 0; }
+.new-profile-container .pf-champ { position: relative; }
+.new-profile-container .pf-champ > .pf-titre { display: block; margin: 0 20px 0 0; font-size: 10px; font-weight: 600; letter-spacing: 1px; line-height: 1.5; text-transform: uppercase; color: var(--pf-accent) !important; }
+.new-profile-container .pf-champ > .pf-sans-titre { display: none; }
+.new-profile-container .pf-champ > .field_uneditable:not(.invisible) { display: block; color: var(--textColorAccent); font: italic 13px/1.55 var(--font-4), serif; overflow-wrap: anywhere; }
+.new-profile-container :is(.pf-cases, .pf-longs) .pf-champ > .field_uneditable:not(.invisible) { margin-top: 4px; }
+.new-profile-container :is(.pf-cases, .pf-longs) .field_uneditable [style*="justify"] { text-align: inherit !important; }
+.new-profile-container .field_uneditable :is(i, em) { color: var(--textColorAccent); }
+.new-profile-container :is(.pf-cases, .pf-signes, .pf-longs) .field_uneditable :is(i, em) { font: inherit; color: inherit; }
+.new-profile-container .field_uneditable :is(b, strong) { background: none; -webkit-text-fill-color: currentColor; color: var(--pf-accent); }
+
+/* Longs textes : la case grandit, puis défile */
+.new-profile-container .pf-texte .pf-champ > .field_uneditable:not(.invisible),
+.new-profile-container .pf-mot .pf-champ > .field_uneditable:not(.invisible) { max-height: 220px; padding-right: 6px; overflow-y: auto; font: 400 13px/1.65 var(--font), sans-serif; color: var(--textColor); }
+.new-profile-container .pf-grand .pf-champ > .field_uneditable:not(.invisible) { max-height: 420px; }
+.pf-parchemin .pf-cases { flex: none; padding-bottom: 10px; }
+.pf-longs { display: flex; flex-direction: column; gap: 10px; padding-top: 0; }
+.pf-longs .pf-case { flex: 1 0 auto; }
+.pf-longs .pf-grand { flex-grow: 2; }
+
+/* --- Étage 2 : empreinte magique --- */
+.pf-empreinte .pf-case { flex-basis: calc(33.333% - 7px); text-align: center; }
+.pf-empreinte .pf-champ { padding: 16px 14px; }
+.pf-empreinte .pf-icone { display: block; margin-bottom: 8px; font-size: 26px; line-height: 1; color: var(--co-1); }
+.new-profile-container .pf-empreinte .pf-champ > .pf-titre { margin: 0; }
+
+/* --- Étage 3 : liens du sort et patronus --- */
+.pf-etage3 { display: flex; gap: 16px; }
+.pf-liens { flex: 1; }
+.pf-patronus { flex: 0 0 306px; }
+.pf-liens .pf-corps { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 14px; }
+.pf-photo { display: flex; flex-direction: column; gap: 10px; }
+.pf-cadre { flex: 1; min-height: 180px; }
+.new-profile-container .pf-mot .pf-champ > .field_uneditable:not(.invisible) { max-height: 300px; }
+.pf-coeur .pf-champ { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px; min-height: 34px; padding: 6px 26px; background: var(--qeel-plein); border-radius: 10px; color: #fff; }
+.new-profile-container .pf-coeur .pf-champ > .field_uneditable:not(.invisible), .new-profile-container .pf-coeur .field_uneditable * { font: 600 10px/1.5 var(--font), sans-serif; letter-spacing: 1px; text-transform: uppercase; text-align: center; color: #fff; }
+.pf-miroir { height: 150px; }
+.pf-animal { margin-top: 14px; text-align: center; }
+.new-profile-container .pf-animal .pf-champ > .field_uneditable:not(.invisible) { font: 400 22px/1.2 'Daisy', cursive; }
+
+/* --- Images (GIF, médaillon, photo, patronus) --- */
+.pf-image .pf-champ { width: 100%; height: 100%; }
+.new-profile-container .pf-image .pf-champ > .field_uneditable, .new-profile-container .pf-image .pf-champ > .field_uneditable.invisible { display: block !important; visibility: visible !important; width: 100%; height: 100%; overflow: hidden; background: var(--neutralDarker); border: 2px solid var(--co-1); border-radius: 14px; font-size: 0; }
+.new-profile-container .pf-image .field_uneditable :not(img) { display: contents; }
+.new-profile-container .pf-image .field_uneditable img { display: block; width: 100% !important; height: 100% !important; max-width: none !important; margin: 0 !important; padding: 0; object-fit: cover !important; border-radius: 0 !important; }
+.new-profile-container .pf-gif .pf-champ > .field_uneditable.field_uneditable { border-radius: 22px; }
+.new-profile-container .pf-medaillon .pf-champ > .field_uneditable.field_uneditable { border-radius: 50%; }
+.new-profile-container .pf-miroir .pf-champ > .field_uneditable.field_uneditable { border-radius: 60px 60px 10px 10px; }
+
+/* --- Cases vides : cachées aux visiteurs, à remplir pour le propriétaire --- */
+.pf-vide:not(:has(.pf-modifiable)) { display: none; }
+.pf-vide:not(.pf-image) .pf-modifiable > .field_uneditable:not(.invisible) { font-size: 0 !important; }
+.pf-vide:not(.pf-image) .pf-modifiable > .field_uneditable:not(.invisible)::before { content: "À remplir"; font: italic 12px/1.5 var(--font), sans-serif; opacity: .55; }
+.pf-liens .pf-corps:has(.pf-photo > .pf-vide + .pf-vide):not(:has(.pf-photo .pf-modifiable)) { grid-template-columns: minmax(0, 1fr); }
+.pf-photo:not(:has(.pf-modifiable)):has(> .pf-vide + .pf-vide) { display: none; }
+
+/* ========================================
+   ÉDITION RAPIDE (flèche jaune et verte, puis V vert)
+   ======================================== */
+/* Petit crayon discret : visible seulement par la personne qui peut modifier */
+.pf-modifiable::after { content: '\ea7d'; position: absolute; z-index: 2; top: 8px; right: 8px; font: 400 11px/1 var(--font-ic); color: var(--pf-accent); opacity: .45; pointer-events: none; }
+.pf-modifiable:hover::after, .pf-modifiable:has(.field_editable:not(.invisible))::after { display: none; }
+.pf-coeur .pf-modifiable::after { top: 11px; color: #fff; }
+/* La flèche, au survol */
+.ajax-profil_edit { position: absolute; z-index: 5; top: 5px; right: 5px; display: flex; padding: 3px; background: var(--neutralDarker); border: 1px solid var(--co-1); border-radius: 6px; line-height: 0; cursor: pointer; }
+/* Sur les images, la flèche et le crayon passent dans le coin, en dehors du rond */
+.pf-image .pf-modifiable::after { top: 4px; right: 4px; padding: 4px; background: var(--neutralDarker); border: 1px solid var(--co-1); border-radius: 6px; opacity: .9; }
+.pf-medaillon .pf-modifiable::after { top: -8px; right: -8px; }
+.pf-medaillon .ajax-profil_edit { top: -9px; right: -9px; }
+.pf-signes .pf-modifiable::after { top: 4px; right: 0; }
+.pf-signes .ajax-profil_edit { top: 0; right: 0; padding: 1px; }
+/* Le V vert */
+.ajax-profil_valid { display: block; width: 30px; height: 30px; margin: 8px 0 0; padding: 6px; background: var(--neutralDarker); border: 1px solid #4caf50; border-radius: 8px; cursor: pointer; }
+/* Les zones de saisie */
+.new-profile-container .field_editable:not(.invisible) { display: block; width: 100%; margin-top: 6px; font: 400 12px/1.5 var(--font), sans-serif; text-align: left; color: var(--textColor); }
+.new-profile-container .field_editable :is(input[type="text"], textarea) { display: block; width: 100% !important; margin: 4px 0; padding: 7px 10px; background: var(--neutralDarker); border: 1px solid var(--co-1) !important; border-radius: 8px; font: 400 12px/1.5 var(--font), sans-serif; text-transform: none; color: var(--textColorAccent) !important; }
+.new-profile-container .field_editable textarea { min-height: 120px; resize: vertical; }
+/* Images : la saisie s'ouvre dans un petit cadre */
+.new-profile-container .pf-image .field_editable:not(.invisible) { position: absolute; z-index: 30; top: calc(100% + 8px); left: 0; width: 290px; margin: 0; padding: 12px; background: var(--neutralDarker); border: 1px solid var(--co-1); border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,.45); }
+.new-profile-container .pf-miroir .field_editable:not(.invisible) { left: auto; right: 0; }
+.form-error { margin: 4px 0; color: #d9534f; font-size: 11px; }
 
 /*** EDITION DE PROFIL ------------- ***/
 
@@ -3462,232 +2791,6 @@ div#tabs li:nth-child(5) {
 .profil_preferences .italic {
 	font-size: var(--little-size);
 }
-.ajax-profil_parent {
-	position: relative;
-}
-
-.ajax-profil_edit {
-	left: -7px !important;
-}
-/* Bouton Ã©dition d'un champ de profil */
-.ajax-profil_edit {
-cursor: pointer;
-position: absolute;
-top: 0;
-left: 0px;
-}
-
-/* Bouton Ã©dition d'un champ de profil */
-.ajax-profil_edit {
-cursor: pointer;
-position: absolute;
-top: 0;
-left: -15px;
-}
-
-/* Bouton validation des modifications */
-.ajax-profil_valid {
-cursor: pointer;
-margin-left: 4px;
-vertical-align: middle;
-}
-
-/* ==================== APPARENCE ÉDITABLE SUR CERCLE ET ASTRO ==================== */
-
-/* Le conteneur du cercle */
-.header-gif-circle {
-  position: relative !important;
-  overflow: visible !important;
-}
-
-/* Le champ APPARENCE positionné sur le cercle */
-.header-gif-circle .profile_field {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 5;
-  overflow: visible !important;
-}
-
-/* Les icônes d'édition ForumActif bien visibles */
-.header-gif-circle .ajax-profil_edit {
-  display: block !important;
-  position: absolute !important;
-  bottom: -5px !important;
-  right: -5px !important;
-  z-index: 100 !important;
-  opacity: 1 !important;
-}
-
-.header-gif-circle .ajax-profil_edit img {
-  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5));
-}
-
-/* ==================== CORRECTION FORMULAIRES D'ÉDITION V3 FINALE ==================== */
-/* APPARENCE - Formulaire d'édition */
-.header-gif-circle {
-  position: relative;
-  overflow: visible !important;
-}
-
-.header-gif-circle .field_editable {
-  position: absolute !important;
-  top: calc(100% + 5px) !important;
-  left: 0 !important;
-  transform: none !important;
-  width: 240px !important;
-  background: var(--neutralDarker) !important;
-  padding: 10px !important;
-  border-radius: 8px !important;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.4) !important;
-  z-index: 150 !important;
-}
-
-.header-gif-circle .field_editable label {
-  display: block !important;
-  font-size: 10px !important;
-  margin-bottom: 4px !important;
-  color: var(--textColor) !important;
-}
-
-.header-gif-circle .field_editable input[type="text"] {
-  width: 100% !important;
-  box-sizing: border-box !important;
-  padding: 5px 6px !important;
-  font-size: 10px !important;
-  border: 1px solid var(--neutral) !important;
-  border-radius: 4px !important;
-  background: var(--neutralDarker) !important;
-  color: var(--textColor) !important;
-}
-
-.header-gif-circle .ajax-profil_valid {
-  display: block !important;
-  margin: 8px auto 0 !important;
-  max-width: 18px !important;
-  height: auto !important;
-  cursor: pointer !important;
-}
-
-/* ASTRO IMAGE - Superposer le champ sur l'image */
-.astro-image {
-  position: relative !important;
-}
-
-.astro-image .profile_field {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 5;
-}
-
-/* RELATIONSHIP IMAGE - Superposer le champ sur l'image */
-.relationship-image {
-  position: relative !important;
-}
-
-.relationship-image .profile_field {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 5;
-}
-/* Déplacer le bouton d'édition de RELATIONSHIP IMAGE */
-.relationship-image .ajax-profil_edit {
-  top: 5px !important;
-  right: 5px !important;
-  left: auto !important;
-  bottom: auto !important;
-}
-.aes-module .module-content {
-  padding: 15px;
-  background: var(--neutral);
-}
-
-/* Boussole Céleste */
-.boussole-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 10px;
-}
-
-.boussole-card {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: 4px;
-  background: var(--neutralDark);
-  border-radius: 16px 6px 16px 6px;
-  padding: 14px 8px;
-  transition: all .3s ease;
-}
-
-.boussole-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 6px 14px rgba(0,0,0,0.2);
-}
-
-.boussole-icon {
-  font-size: 22px;
-  background: var(--co-gradient);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  display: inline-block;
-  margin-bottom: 2px;
-}
-
-.boussole-label {
-  font-size: 8px;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  font-weight: 600;
-  color: var(--co-2);
-}
-
-.boussole-value {
-  font-size: 11px;
-  color: var(--textColor);
-  line-height: 1.3;
-  display: block;
-}
-
-/* Ligne avec étoiles */
-.astro-divider {
-  width: 100%;
-  height: 30px;
-  margin-top: 15px;
-  overflow: visible;
-  filter: drop-shadow(0 0 4px var(--co-1));
-}
-
-.astro-divider path {
-  fill: none;
-  stroke: var(--co-2);
-  stroke-width: 1.5;
-}
-
-.astro-divider-spark path {
-  fill: var(--co-1);
-  transform-origin: center;
-  animation: astroSparkPulse 2.4s ease-in-out infinite;
-}
-
-.astro-divider-spark:nth-of-type(2) path {
-  animation-delay: .6s;
-}
-
-@keyframes astroSparkPulse {
-  0%, 100% { transform: scale(.75); opacity: .55; }
-  50% { transform: scale(1.3); opacity: 1; }
-}
-
 /* ========================================
    CONSOMMATIONS - SYSTÈME D'ONGLETS & CARTES
    ======================================== */
