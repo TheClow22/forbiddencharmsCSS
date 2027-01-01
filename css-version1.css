@@ -5832,6 +5832,9 @@ a.fsb-btn:hover{color:var(--co-3)!important}
    ========================================================== */
 
 .repert-page {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
   max-width: 940px;
   margin: 0 auto;
   padding: 20px 10px 60px;
@@ -5839,30 +5842,35 @@ a.fsb-btn:hover{color:var(--co-3)!important}
 
 .repert-tabs-nav {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
-  gap: 14px;
-  margin-bottom: 34px;
+  gap: 8px;
+  max-width: 660px;
+  margin: 0 auto 26px;
 }
 
 .repert-tab-btn {
   display: flex;
+  flex: 1 1 125px;
+  min-width: 0;
+  justify-content: center;
   align-items: center;
-  gap: 8px;
-  padding: 10px 26px;
+  gap: 6px;
+  padding: 8px 6px;
   background: var(--neutral);
   border: 1px solid var(--neutralDark);
   border-radius: var(--radius);
   color: var(--textColor);
   font-family: var(--font-3);
-  font-size: var(--small-size);
+  font-size: 11px;
   text-transform: uppercase;
-  letter-spacing: 1px;
+  letter-spacing: .5px;
   cursor: pointer;
   transition: all .35s ease;
 }
 
 .repert-tab-btn .cp {
-  font-size: var(--medium-size);
+  font-size: 13px;
   transition: transform .3s;
 }
 
@@ -5894,18 +5902,19 @@ a.fsb-btn:hover{color:var(--co-3)!important}
 
 .repert-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 26px;
 }
 
 @media (max-width: 560px) {
-  .repert-grid { grid-template-columns: 1fr; }
+  .repert-grid { grid-template-columns: minmax(0, 1fr); }
 }
 
 .repert-card {
   position: relative;
   display: flex;
   flex-direction: column;
+  min-width: 0;
   height: 690px;
   background: var(--lighter);
   border-radius: 20px 20px 90px 90px;
