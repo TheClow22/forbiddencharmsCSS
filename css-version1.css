@@ -6959,7 +6959,7 @@ a.fsb-btn:hover{color:var(--co-3)!important}
 
 /* Onglets */
 .gz-onglets { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
-.gz-pret .gz-onglet { padding: 7px 18px; border-radius: 30px; border: 2px solid var(--gz-accent); background: transparent; color: var(--gz-encre); font-family: 'Grimoire', serif; font-size: 19px; line-height: 1.2; letter-spacing: .5px; cursor: pointer; height: auto; width: auto; }
+.gz-pret .gz-onglet { padding: 5px 14px; border-radius: 30px; border: 2px solid var(--gz-accent); background: transparent; color: var(--gz-encre); font-family: 'Grimoire', serif; font-size: 16px; line-height: 1.2; letter-spacing: .5px; cursor: pointer; height: auto; width: auto; }
 .gz-pret .gz-onglet[aria-pressed="true"] { background: var(--gz-accent); color: var(--gz-papier); }
 .gz-page { display: flex; flex-direction: column; gap: 22px; animation: gz-page .45s ease; }
 .gz-page[hidden], .gz-pret [hidden] { display: none !important; }
