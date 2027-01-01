@@ -6924,3 +6924,119 @@ a.fsb-btn:hover{color:var(--co-3)!important}
 @keyframes jdp-remue { 0%, 100% { transform: rotate(0); } 30% { transform: rotate(-20deg); } 70% { transform: rotate(20deg); } }
 @keyframes jdp-ouvre { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .jdp-pret *, .jdp-pret *::before, .jdp-pret *::after { animation: none !important; transition: none !important; } }
+
+/* =========================================================
+   THE HOGWARTS GAZETTE
+   Papier crème le jour, vieux parchemin sombre la nuit.
+   Les accents suivent --co-1, --co-3 et --co-gradient.
+   ========================================================= */
+.gazette { --gz-papier: #f6efdc; --gz-encre: #1d1712; --gz-trait: #1d1712; --gz-accent: color-mix(in srgb, var(--co-1) 75%, #1d1712); }
+[data-color-scheme="dark"] .gazette { --gz-papier: #1c1915; --gz-encre: #e8dfc9; --gz-trait: #a89d84; --gz-accent: color-mix(in srgb, var(--co-1) 75%, #e8dfc9); }
+
+/* Noms aux couleurs des maisons */
+.gazette gry, .gazette serp, .gazette serd, .gazette pouf { font-weight: 700; }
+.gazette gry, .gz-gry { --maison: #9d1c1c; color: var(--maison); }
+.gazette serp, .gz-serp { --maison: #1f5c38; color: var(--maison); }
+.gazette serd, .gz-serd { --maison: #1f3a73; color: var(--maison); }
+.gazette pouf, .gz-pouf { --maison: #7a5600; color: var(--maison); }
+[data-color-scheme="dark"] .gazette gry, [data-color-scheme="dark"] .gz-gry { --maison: #f08078; }
+[data-color-scheme="dark"] .gazette serp, [data-color-scheme="dark"] .gz-serp { --maison: #6fcf97; }
+[data-color-scheme="dark"] .gazette serd, [data-color-scheme="dark"] .gz-serd { --maison: #8fb0f5; }
+[data-color-scheme="dark"] .gazette pouf, [data-color-scheme="dark"] .gz-pouf { --maison: #f0c24b; }
+.gz-autre { --maison: var(--gz-accent); color: var(--maison); }
+
+/* La feuille : sa hauteur suit le texte */
+.gazette.gz-pret { max-width: 720px; margin: 0 auto; text-align: left; }
+.gz-pret * { box-sizing: border-box; }
+.gz-papier { background: var(--gz-papier); color: var(--gz-encre); border: 1px solid var(--co-3); border-radius: 8px; box-shadow: 0 12px 30px rgba(0,0,0,.35); padding: 24px 28px; font-family: 'Libre Baskerville', Georgia, serif; font-size: 14px; line-height: 1.75; display: flex; flex-direction: column; gap: 14px; }
+.gz-bandeau { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 11px; font-style: italic; border-bottom: 1px solid var(--gz-trait); padding-bottom: 5px; }
+.gz-edition::after { content: "Édition du matin"; }
+[data-color-scheme="dark"] .gz-edition::after { content: "Édition du soir"; }
+.gz-manchette { font-family: 'Grimoire', serif; font-size: clamp(34px, 8vw, 62px); line-height: 1.1; text-align: center; color: var(--gz-accent); }
+.gz-devise { font-family: 'Handwriting', cursive; font-size: 27px; line-height: 1.2; text-align: center; }
+.gz-dateline { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; border-top: 4px double var(--gz-trait); border-bottom: 4px double var(--gz-trait); padding: 6px 0; font-family: 'Glamour', serif; font-size: 15px; text-transform: uppercase; letter-spacing: 2px; }
+.gz-dateline b { color: var(--gz-accent); }
+
+/* Onglets */
+.gz-onglets { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.gz-pret .gz-onglet { padding: 7px 18px; border-radius: 30px; border: 2px solid var(--gz-accent); background: transparent; color: var(--gz-encre); font-family: 'Glamour', serif; font-size: 15px; text-transform: uppercase; letter-spacing: 1px; cursor: pointer; height: auto; width: auto; }
+.gz-pret .gz-onglet[aria-pressed="true"] { background: var(--gz-accent); color: var(--gz-papier); }
+.gz-page { display: flex; flex-direction: column; gap: 22px; animation: gz-page .45s ease; }
+.gz-page[hidden], .gz-pret [hidden] { display: none !important; }
+
+/* La Une */
+.gz-gros-titre { font-family: 'Glamour', serif; font-size: clamp(24px, 5vw, 36px); line-height: 1.15; text-transform: uppercase; text-align: center; }
+.gz-pret .gz-photo { margin: 0; padding: 5px; border: 2px solid var(--gz-trait); }
+.gz-cadre { overflow: hidden; }
+.gz-pret .gz-photo img { display: block; width: 100%; height: 100%; max-width: none; margin: 0; object-fit: cover; border-radius: 0; animation: gz-vivant 6s ease-in-out infinite alternate; }
+.gz-photo figcaption { font-size: 11px; font-style: italic; text-align: center; padding-top: 4px; }
+.gz-grande .gz-cadre { height: 320px; }
+.gz-edito { columns: 2 260px; column-gap: 30px; column-rule: 1px solid var(--gz-trait); text-align: justify; }
+.gz-pret .gz-p { margin: 0 0 10px; }
+.gz-pret .gz-p:last-child { margin-bottom: 0; }
+.gz-edito .gz-p:first-child::first-letter { float: left; font-family: 'Grimoire', serif; font-size: 54px; line-height: .95; padding: 2px 8px 0 0; color: var(--gz-accent); }
+
+/* Articles */
+.gz-article { display: flow-root; }
+.gz-article + .gz-article { border-top: 1px solid var(--gz-trait); padding-top: 18px; }
+.gz-titre-article { font-family: 'Glamour', serif; font-size: 25px; line-height: 1.2; text-transform: uppercase; margin-bottom: 10px; }
+.gz-article .gz-photo { float: left; width: 210px; margin: 4px 18px 10px 0; }
+.gz-article .gz-cadre { height: 260px; }
+.gz-article.gz-inverse .gz-photo { float: right; margin: 4px 0 10px 18px; transform: rotate(1.5deg); }
+.gz-corps { text-align: justify; }
+.gz-rubrique .gz-titre-article, .gz-sabliers-zone > .gz-titre-article, .gz-horoscope-zone > .gz-titre-article { text-align: center; color: var(--gz-accent); margin-bottom: 12px; }
+.gz-article.gz-rubrique + .gz-article, .gz-article + .gz-article.gz-rubrique { border-top: 0; padding-top: 0; }
+
+/* Potins, annonces, avis de recherche */
+.gz-potin { border: 2px dashed var(--gz-accent); border-radius: 14px; padding: 16px 20px; }
+.gz-signature { font-family: 'Handwriting', cursive; font-size: 25px; text-align: right; }
+.gz-encarts { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; align-items: start; }
+.gz-wanted { border: 3px double var(--gz-trait); padding: 14px; text-align: center; }
+.gz-wanted-mot { font-family: 'Grimoire', serif; font-size: 36px; line-height: 1.1; color: var(--gz-accent); }
+.gz-wanted .gz-cadre, .gz-annonce .gz-cadre { height: 230px; }
+.gz-encarts.gz-seul .gz-wanted .gz-photo { max-width: 260px; margin: 0 auto 8px; }
+.gz-annonce { border: 1px solid var(--gz-trait); padding: 14px 16px; }
+.gz-titre-encart { font-family: 'Glamour', serif; font-size: 18px; line-height: 1.3; text-transform: uppercase; margin: 6px 0; }
+
+/* Revelio */
+.gz-revelio { text-align: center; }
+.gz-pret .gz-encre-bouton { display: inline-flex; align-items: center; gap: 10px; padding: 10px 26px; height: auto; width: auto; border: 1px solid var(--co-3); border-radius: 30px; background: var(--co-gradient); color: #fff; font-family: 'Glamour', serif; font-size: 17px; text-transform: uppercase; letter-spacing: 3px; text-shadow: 0 1px 3px #000; cursor: pointer; }
+.gz-encre { margin-top: 12px; padding: 14px 18px; border-radius: 12px; border: 1px dashed var(--gz-trait); text-align: left; animation: gz-encre 1.2s ease; }
+
+/* Sabliers des maisons */
+.gz-sabliers { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.gz-pret .gz-sablier { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 6px 2px 10px; height: auto; width: auto; min-width: 0; border: 0; background: transparent; color: var(--maison); cursor: pointer; }
+.gz-couronne { height: 20px; font-size: 20px; color: var(--maison); animation: gz-flotte 3s ease-in-out infinite; }
+.gz-verre { position: relative; display: block; width: 76px; max-width: 100%; height: 130px; border-top: 5px solid var(--maison); border-bottom: 5px solid var(--maison); }
+.gz-verre::before { content: ""; position: absolute; inset: 0; background: var(--gz-trait); opacity: .14; clip-path: polygon(0 0, 100% 0, 56% 50%, 100% 100%, 0 100%, 44% 50%); }
+.gz-verre { clip-path: none; }
+.gz-sable { position: absolute; left: 0; right: 0; bottom: 0; background: var(--maison); animation: gz-coule 1.4s ease; clip-path: polygon(6% 100%, 94% 100%, 50% 0); }
+.gz-sablier:hover .gz-verre { transform: rotate(-6deg); }
+.gz-retourne .gz-verre { animation: gz-retourne .8s ease; }
+.gz-retourne .gz-sable { animation: gz-coule 1.4s ease .6s backwards; }
+.gz-maison { font-family: 'Glamour', serif; font-size: 14px; text-transform: uppercase; }
+.gz-points { font-family: 'Glamour', serif; font-size: 24px; line-height: 1; }
+
+/* Horoscope */
+.gz-horoscope { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+.gz-signe { border: 1px solid var(--gz-trait); padding: 12px; text-align: center; font-size: 13px; }
+.gz-signe > .cp { font-size: 24px; color: var(--gz-accent); }
+
+/* Sommaire en bas de la Une */
+.gz-sommaire { display: flex; flex-wrap: wrap; justify-content: center; border-top: 1px solid var(--gz-trait); padding-top: 10px; }
+.gz-pret .gz-renvoi { flex: 1 1 130px; display: flex; flex-direction: column; align-items: center; height: auto; width: auto; padding: 4px 10px; border: 0; background: transparent; color: var(--gz-encre); font-family: 'Glamour', serif; font-size: 17px; cursor: pointer; }
+.gz-renvoi small { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--gz-accent); }
+.gz-renvoi:hover span { text-decoration: underline; }
+
+@media (max-width: 520px) {
+  .gz-papier { padding: 16px 14px; }
+  .gz-article .gz-photo, .gz-article.gz-inverse .gz-photo { float: none; width: 100%; margin: 0 0 10px; transform: none; }
+  .gz-sabliers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@keyframes gz-vivant { from { transform: scale(1); } to { transform: scale(1.07); } }
+@keyframes gz-page { from { opacity: 0; transform: translateX(14px); } to { opacity: 1; transform: none; } }
+@keyframes gz-encre { from { opacity: 0; filter: blur(6px); } to { opacity: 1; filter: none; } }
+@keyframes gz-coule { from { height: 0; } }
+@keyframes gz-retourne { from { transform: rotate(0); } to { transform: rotate(360deg); } }
+@keyframes gz-flotte { 50% { transform: translateY(-4px); } }
+@media (prefers-reduced-motion: reduce) { .gz-pret * { animation: none !important; transition: none !important; } }
