@@ -391,6 +391,33 @@ a.specials_links:empty {
 	display: none;
 }
 
+/* Petits liens de l'accueil : au-dessus et au-dessous des catégories */
+.links_bar:has(#mark_read),
+.links_bar--bottom { display: flex; align-items: center; margin: 26px 0; padding: 0 4px 11px; border-bottom: 1px solid var(--menu-trait); font-size: 0; text-transform: none; }
+.links_bar:has(#mark_read) a,
+.links_bar--bottom a { font-size: 12.5px; font-weight: 500; letter-spacing: .3px; color: var(--menu-texte) !important; text-shadow: 0 1px 3px var(--menu-ombre), 0 0 10px var(--menu-ombre); }
+.links_bar:has(#mark_read) a:hover,
+.links_bar--bottom a:hover { color: var(--menu-trait) !important; }
+.links_bar:has(#mark_read) a + a::before,
+.links_bar--bottom a + a:not(.specials_links)::before { content: "✦"; margin: 0 14px; font-size: 8px; vertical-align: middle; color: var(--menu-trait); }
+.links_bar:has(#mark_read) .specials_links,
+.links_bar--bottom .specials_links { float: none; display: inline-flex; gap: 7px; align-items: center; margin-left: auto; padding: 5px 14px !important; border: 1px solid var(--menu-trait); border-radius: 20px; background: rgba(0,0,0,.45); }
+.links_bar--bottom .specials_links::after { content: "Supprimer les cookies"; }
+
+/* PIED DE PAGE (template overall_footer_begin). Le fond prend toute la largeur de l'écran */
+.pied { --pied-haut: #2a0d0bd9; --pied-bas: #170706f2; position: relative; margin: 60px 0 -20px; padding: 42px 0 20px; border-image: linear-gradient(var(--menu-trait) 1px, var(--pied-haut) 1px, var(--pied-bas)) 0 fill / 0 / 0 100vw; color: #e9dfc8; text-align: center; }
+[data-color-scheme="dark"] .pied { --pied-haut: #06110de0; --pied-bas: #040a08f5; color: #dfe9e4; }
+.pied::before { content: "✦"; position: absolute; top: -16px; left: calc(50% - 16px); display: grid; place-items: center; width: 32px; height: 32px; border: 1px solid var(--menu-trait); border-radius: 50%; background: var(--qeel-plein); color: var(--menu-trait); font-size: 13px; }
+.pied a { color: inherit !important; }
+.pied a:hover { color: var(--menu-trait) !important; }
+.pied-titre { color: #fff; font: 400 36px/1.1 'Grimoire'; }
+.pied-phrase { margin: 6px 0 20px; font: italic 400 13px/1.5 var(--font-4); opacity: .85; }
+.pied-liens { display: flex; justify-content: center; align-items: center; }
+.pied-liens a { font: 400 17px/1 var(--font-3); letter-spacing: 1.5px; text-transform: uppercase; }
+.pied-liens a + a::before { content: "✦"; margin: 0 20px; font: 8px/1 var(--font); vertical-align: middle; color: var(--menu-trait); }
+.pied-mentions { overflow: hidden; max-width: max(940px, 60vw); margin: 24px auto 0; padding-top: 13px; border-top: 1px solid #ffffff22; font-size: 11px; text-align: left; }
+.pied-mentions :is(a, strong) { font-size: 11px; font-weight: 400; }
+
 /*** ------------------------------- ***/
 /*** SONDAGE ----------------------- ***/
 .poll {
@@ -2309,7 +2336,7 @@ summary::marker {content: ""; display:none}
 /* --- La tringle et les fanions --- */
 .tableaux .cateNav { position: relative; z-index: 4; display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: center; column-gap: 12px; margin: 0 -8px; padding: 0 20px; background: linear-gradient(var(--co-1), color-mix(in srgb, var(--co-1) 55%, black)) 0 14px / 100% 5px no-repeat; }
 .tableaux .cateNav:empty { height: 22px; background: none; }
-.tableaux .cateBtn { position: relative; height: 48px; margin: 10px 0 0; padding: 0 18px 8px; border: 0; border-top: 5px solid var(--co-1); border-radius: 0; background: var(--fs-fanion); color: var(--fs-encre); font-size: 12px; font-weight: 600; line-height: 1; letter-spacing: 1.2px; text-transform: uppercase; white-space: nowrap; cursor: pointer; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 11px), 0 100%); transform-origin: top; transition: background .3s, color .3s, height .3s, margin .3s; }
+.tableaux .cateBtn { position: relative; height: 48px; margin: 10px 0 0; padding: 0 18px 8px; border: 0; border-top: 5px solid var(--co-1); border-radius: 0; background: var(--fs-fanion); color: var(--fs-encre); font: 400 16px/1 var(--font-3); letter-spacing: 1.5px; text-transform: uppercase; white-space: nowrap; cursor: pointer; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 11px), 0 100%); transform-origin: top; transition: background .3s, color .3s, height .3s, margin .3s; }
 .tableaux .cateBtn:hover { background: var(--co-3); color: #fff; animation: fs-balance .9s ease; }
 .tableaux .cateBtn:focus-visible { outline: 2px solid #fff; outline-offset: -8px; }
 .tableaux .cateBtn[aria-pressed="true"] { z-index: 1; height: 66px; margin-bottom: -18px; padding-bottom: 12px; background: var(--co-3); color: #fff; }
@@ -2381,8 +2408,8 @@ summary::marker {content: ""; display:none}
 .fs-sansAvatar { flex: none; display: grid; place-items: center; width: 50px; height: 50px; overflow: hidden; border: 2px solid var(--co-1); border-radius: 50%; background: var(--co-3); color: var(--co-1); font-size: 23px; }
 .fs-lastAvatar img { width: 100%; height: 100%; object-fit: cover; }
 .fs-lastMeta { min-width: 0; }
-.fs-lastTitle { display: block; overflow: hidden; font-size: 13px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
-.fs-vide { display: block; font-size: 13px; color: var(--fs-encre); }
+.fs-lastTitle { display: block; overflow: hidden; font: 400 16px/1.25 var(--font-3); letter-spacing: .4px; text-overflow: ellipsis; white-space: nowrap; }
+.fs-vide { display: block; font: 400 16px/1.25 var(--font-3); letter-spacing: .4px; color: var(--fs-encre); }
 .fs-stats b { color: var(--fs-encre); }
 .fs-side:has(.fs-lastTitle[href*="/t"]) .fs-sansAvatar,
 .fs-side:has(.fs-lastTitle[href*="/t"]) .fs-vide,
@@ -3454,9 +3481,10 @@ body#phpbb{margin-top:0!important}
 #FAM-button-open{position:fixed!important;left:-9999px!important;opacity:0!important;pointer-events:none!important}
 
 /* LES DEUX PASTILLES — flottantes, au milieu des bords gauche et droit */
-:root{--pastille:var(--co-3)}
-[data-color-scheme="dark"]{--pastille:var(--co-1)}
-.fsb-sidebar{position:fixed;left:10px;top:0;bottom:0;width:44px;height:fit-content;margin:auto 0;z-index:998;display:flex;flex-direction:column;align-items:center;padding:5px 0 6px;background:var(--neutralDarker);border:1px solid var(--co-1);border-radius:22px;box-shadow:0 4px 16px rgba(0,0,0,.35);transition:all .3s;animation:fsb-bar .5s cubic-bezier(.4,0,.2,1) both}
+/* --pastille : accent des panneaux / fond, icone, bord : verre fumé des pastilles le jour, noir la nuit */
+:root{--pastille:var(--co-3);--pastille-fond:rgba(35,16,11,.55);--pastille-icone:#e8d6a0;--pastille-bord:#d9c68c99}
+[data-color-scheme="dark"]{--pastille:var(--co-1);--pastille-fond:var(--neutralDarker);--pastille-icone:var(--co-1);--pastille-bord:var(--co-1)}
+.fsb-sidebar{position:fixed;left:10px;top:0;bottom:0;width:44px;height:fit-content;margin:auto 0;z-index:998;display:flex;flex-direction:column;align-items:center;padding:5px 0 6px;background:var(--pastille-fond);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid var(--pastille-bord);border-radius:22px;box-shadow:0 4px 16px rgba(0,0,0,.35);transition:all .3s;animation:fsb-bar .5s cubic-bezier(.4,0,.2,1) both}
 /* celle de droite : recherche, jour/nuit, comptes, haut/bas de page */
 .fsb-sidebar.fsb-droite{--fsb-depart:100%;left:auto;right:10px;padding:6px 0}
 @keyframes fsb-bar{from{transform:translateX(var(--fsb-depart,-100%));opacity:0}to{transform:translateX(0);opacity:1}}
@@ -3477,12 +3505,13 @@ body#phpbb{margin-top:0!important}
 .fsb-droite .fsb-tip{left:auto;right:calc(100% + 12px)}
 .fsb-droite .fsb-tip::before{left:auto;right:-4px}
 .fsb-avatar:hover .fsb-tip,.fsb-btn:hover .fsb-tip{opacity:1;transform:translateY(-50%) scale(1)}
+.fsb-btn.is-active .fsb-tip{opacity:0}
 
 /* SÉPARATEUR */
 .fsb-sep{width:18px;height:1px;background:var(--co-gradient);margin:5px 0;flex-shrink:0;opacity:.6}
 
 /* BOUTONS */
-.fsb-btn,a.fsb-btn{position:relative;width:34px;height:32px;border-radius:50%;border:none;background:0 0;color:var(--pastille)!important;font-weight:normal!important;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:15px;transition:all .25s;flex-shrink:0;margin:1px 0}
+.fsb-btn,a.fsb-btn{position:relative;width:34px;height:32px;border-radius:50%;border:none;background:0 0;color:var(--pastille-icone)!important;font-weight:normal!important;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:15px;transition:all .25s;flex-shrink:0;margin:1px 0}
 .fsb-btn:hover{background:var(--co-3);color:white!important;transform:scale(1.08)}
 .fsb-btn.is-active{background:var(--co-gradient);color:white!important;border-radius:10px}
 /* la lune le jour, le soleil la nuit */
@@ -3541,435 +3570,142 @@ body#phpbb{margin-top:0!important}
 .fsb-pop-qm:not(.is-open) .fsb-qm-link{animation:none;opacity:0}
 
 /* ====================================== */
-/* PA VAL ASTRA — VERSION FEERIQUE (v3)   */
+/* PAGE D'ACCUEIL (PA)                    */
+/* Textes et avatars : dans le message de la page d'accueil. Gif de la carte : --pa-arch-icon, en haut du CSS principal */
 /* ====================================== */
 
-.pa_links,
-.flex.pa_links {
-  display: none !important;
+/* Couleurs propres à la PA : jour, puis nuit */
+.pa, .pa-liane {
+  --pa-metal: linear-gradient(135deg, #f2e2a8, #a98d44 28%, #f5e6b0 52%, #8f7633 78%, #e9d695);
+  --pa-accent: #801914;
+  --pa-lueur: #ffdf8e;
+  --pa-papier: linear-gradient(160deg, #f3e6c6, #e6d3a5);
+  --pa-encre: #3a2413;
+  --pa-lumos: #a5341f;
+  --pa-lunes: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-10 -10 144 144'%3E%3Cpath d='M74 1A61 61 0 0 1 123 50M123 74A61 61 0 0 1 74 123M50 123A61 61 0 0 1 1 74M1 50A61 61 0 0 1 50 1' fill='none' stroke='%23801914' stroke-width='1.5'/%3E%3Cg fill='%23ffdf8e' stroke='%236b4a10' stroke-opacity='.55' stroke-width='.6'%3E%3Cpath transform='translate(62 0)' d='M0-8A8 8 0 1 0 8 0 6.5 6.5 0 0 1 0-8Z'/%3E%3Cpath transform='translate(124 62)' d='M0-8A8 8 0 1 0 8 0 6.5 6.5 0 0 1 0-8Z'/%3E%3Cpath transform='translate(62 124)' d='M0-8A8 8 0 1 0 8 0 6.5 6.5 0 0 1 0-8Z'/%3E%3Cpath transform='translate(0 62)' d='M0-8A8 8 0 1 0 8 0 6.5 6.5 0 0 1 0-8Z'/%3E%3C/g%3E%3C/svg%3E");
+}
+[data-color-scheme="dark"] :is(.pa, .pa-liane) {
+  --pa-metal: linear-gradient(135deg, #f1f6f3, #82918a 28%, #eef4f0 52%, #6d7c75 78%, #dfe6e2);
+  --pa-accent: #ced9d3;
+  --pa-lueur: #bff5de;
+  --pa-papier: linear-gradient(160deg, #15201c, #0c1411);
+  --pa-encre: #dfe9e4;
+  --pa-lumos: #fff;
+  --pa-lunes: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-10 -10 144 144'%3E%3Cpath d='M74 1A61 61 0 0 1 123 50M123 74A61 61 0 0 1 74 123M50 123A61 61 0 0 1 1 74M1 50A61 61 0 0 1 50 1' fill='none' stroke='%23ced9d3' stroke-width='1.5'/%3E%3Cg fill='%23bff5de' stroke='%236b4a10' stroke-opacity='.55' stroke-width='.6'%3E%3Cpath transform='translate(62 0)' d='M0-8A8 8 0 1 0 8 0 6.5 6.5 0 0 1 0-8Z'/%3E%3Cpath transform='translate(124 62)' d='M0-8A8 8 0 1 0 8 0 6.5 6.5 0 0 1 0-8Z'/%3E%3Cpath transform='translate(62 124)' d='M0-8A8 8 0 1 0 8 0 6.5 6.5 0 0 1 0-8Z'/%3E%3Cpath transform='translate(0 62)' d='M0-8A8 8 0 1 0 8 0 6.5 6.5 0 0 1 0-8Z'/%3E%3C/g%3E%3C/svg%3E");
 }
 
-/* ====================================== */
-/* LIANE + ETINCELLES — agrandies et plus lumineuses */
-/* ====================================== */
+.flex.pa_links { display: none !important; }
 
-.pa-fae-divider {
-  width: 100%;
-  height: 40px;
-  margin-bottom: 26px;
-  overflow: visible;
-  position: relative;
-  filter: drop-shadow(0 0 8px var(--co-1)) drop-shadow(0 0 4px var(--co-3));
-}
-.pa-fae-divider path {
-  fill: none;
-  stroke: url(#pa-fae-vine-gradient);
-  stroke-width: 2.4;
-}
-.pa-fae-spark {
-  transform-origin: center;
-  animation: paFaeSparkPulse 2.4s ease-in-out infinite;
-  filter: drop-shadow(0 0 6px var(--co-3)) drop-shadow(0 0 3px var(--co-1));
-}
-.pa-fae-spark:nth-of-type(2) { animation-delay: .4s; }
-.pa-fae-spark:nth-of-type(3) { animation-delay: .8s; }
-.pa-fae-spark:nth-of-type(4) { animation-delay: 1.2s; }
-@keyframes paFaeSparkPulse {
-  0%, 100% { transform: scale(.75); opacity: .55; }
-  50% { transform: scale(1.3); opacity: 1; }
-}
+/* LIANE ET SES ÉTOILES */
+.pa-liane { position: relative; height: 40px; margin-bottom: 26px; filter: drop-shadow(0 0 7px var(--co-1)); }
+.pa-liane::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--co-1), var(--co-3), var(--co-1)); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 940 40' preserveAspectRatio='none'%3E%3Cpath d='M0 20C150 7 200 33 350 20 500 7 550 33 700 20 800 11 850 29 940 20' fill='none' stroke='%23000' stroke-width='2.4'/%3E%3C/svg%3E") center / 100% 100%; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 940 40' preserveAspectRatio='none'%3E%3Cpath d='M0 20C150 7 200 33 350 20 500 7 550 33 700 20 800 11 850 29 940 20' fill='none' stroke='%23000' stroke-width='2.4'/%3E%3C/svg%3E") center / 100% 100%; }
+.pa-liane span { position: absolute; left: 15%; top: -6px; font: 26px/1 var(--font); color: var(--pa-lueur); text-shadow: 0 0 9px var(--pa-lueur); animation: pa-scintille 2.6s ease-in-out infinite; }
+.pa-liane span::before { content: "✦"; }
+.pa-liane span:nth-child(2) { left: 37%; top: 20px; font-size: 18px; animation-delay: -.6s; }
+.pa-liane span:nth-child(3) { left: 58%; top: -8px; animation-delay: -1.2s; }
+.pa-liane span:nth-child(4) { left: 82%; top: 18px; font-size: 18px; animation-delay: -1.9s; }
+@keyframes pa-scintille { 0%, 100% { transform: scale(.6); opacity: .5; } 50% { transform: scale(1.15) rotate(90deg); opacity: 1; } }
 
-/* ====================================== */
-/* PANNEAU COMMUN — utilise les vraies variables du forum (jour/nuit) */
-/* ====================================== */
+/* LE PANNEAU */
+.pa { position: relative; display: grid; grid-template-columns: 232px minmax(0, 1fr) 290px; gap: 20px 22px; margin-bottom: 30px; padding: 26px 24px 22px; background: var(--neutral); border: 1px solid color-mix(in srgb, var(--co-1), transparent 45%); border-radius: 44px 14px 44px 14px; box-shadow: var(--shadowBox); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); color: var(--contrast); font-size: 12px; line-height: 1.5; text-align: left; }
+.pa, .pa * { box-sizing: border-box; }
+.pa :is(h4, p, ul) { margin: 0; padding: 0; }
+.pa h4 { font-weight: 400; }
 
-.pa-fae-shell {
-  position: relative;
-  background: var(--neutral);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: var(--border);
-  border-radius: 40px 12px 40px 12px;
-  padding: 26px;
-  box-shadow: var(--shadowBox);
-  margin-bottom: 30px;
-}
+/* Poussière dorée qui monte */
+.pa-poussiere { position: absolute; inset: 0; z-index: 4; overflow: hidden; border-radius: inherit; pointer-events: none; -webkit-mask: linear-gradient(transparent, #000 35% 85%, transparent); mask: linear-gradient(transparent, #000 35% 85%, transparent); }
+.pa-poussiere::before, .pa-poussiere::after { content: ""; position: absolute; inset: 0 0 -480px; background: radial-gradient(circle at 21% 53%, var(--pa-lueur) 0 1.4px, transparent 4.8999999999999995px), radial-gradient(circle at 8% 12%, var(--pa-lueur) 0 1.8px, transparent 6.3px), radial-gradient(circle at 14% 49%, var(--pa-lueur) 0 1.8px, transparent 6.3px), radial-gradient(circle at 9% 67%, var(--pa-lueur) 0 1.8px, transparent 6.3px), radial-gradient(circle at 6% 14%, var(--pa-lueur) 0 1px, transparent 3.5px), radial-gradient(circle at 55% 11%, var(--pa-lueur) 0 1.4px, transparent 4.8999999999999995px), radial-gradient(circle at 13% 73%, var(--pa-lueur) 0 1px, transparent 3.5px), radial-gradient(circle at 9% 75%, var(--pa-lueur) 0 1.4px, transparent 4.8999999999999995px), radial-gradient(circle at 30% 83%, var(--pa-lueur) 0 1px, transparent 3.5px), radial-gradient(circle at 76% 10%, var(--pa-lueur) 0 1.8px, transparent 6.3px), radial-gradient(circle at 76% 53%, var(--pa-lueur) 0 1.8px, transparent 6.3px), radial-gradient(circle at 30% 8%, var(--pa-lueur) 0 1px, transparent 3.5px), radial-gradient(circle at 19% 40%, var(--pa-lueur) 0 1.8px, transparent 6.3px); background-size: 100% 480px; animation: pa-monte 17s linear infinite; }
+.pa-poussiere::after { background-image: radial-gradient(circle at 20% 72%, var(--pa-lueur) 0 1.4px, transparent 4.8999999999999995px), radial-gradient(circle at 75% 42%, var(--pa-lueur) 0 1px, transparent 3.5px), radial-gradient(circle at 89% 26%, var(--pa-lueur) 0 1.8px, transparent 6.3px), radial-gradient(circle at 76% 76%, var(--pa-lueur) 0 1px, transparent 3.5px), radial-gradient(circle at 26% 50%, var(--pa-lueur) 0 1.8px, transparent 6.3px), radial-gradient(circle at 72% 94%, var(--pa-lueur) 0 1px, transparent 3.5px), radial-gradient(circle at 74% 10%, var(--pa-lueur) 0 1px, transparent 3.5px), radial-gradient(circle at 28% 66%, var(--pa-lueur) 0 1.8px, transparent 6.3px), radial-gradient(circle at 70% 57%, var(--pa-lueur) 0 1.8px, transparent 6.3px), radial-gradient(circle at 61% 77%, var(--pa-lueur) 0 1.4px, transparent 4.8999999999999995px); animation-duration: 27s; opacity: .7; }
+@keyframes pa-monte { to { transform: translateY(-480px); } }
 
-.pa-fae-grid {
-  display: grid;
-  grid-template-columns: 230px 1fr 320px;
-  grid-template-rows: 190px 130px;
-  gap: 20px;
-}
+/* CARTE CHOCOGRENOUILLE : flotte, et se retourne au survol */
+.pa-carte { --pa-forme: polygon(50% 0, 100% 15%, 100% 85%, 50% 100%, 0 85%, 0 15%); grid-row: 1 / 3; align-self: center; position: relative; width: 214px; height: 350px; margin: 14px auto; perspective: 900px; animation: pa-flotte 6s ease-in-out infinite; }
+.pa-carte::before { content: ""; position: absolute; inset: 0 -18px; background: radial-gradient(closest-side, var(--pa-lueur), transparent); opacity: .5; animation: pa-halo 4s ease-in-out infinite; }
+.pa-carte::after { content: "✦"; position: absolute; top: 20px; left: -4px; font: 20px/1 var(--font); color: var(--pa-lueur); text-shadow: 0 0 8px var(--pa-lueur); animation: pa-scintille 2.6s ease-in-out infinite; }
+.pa-carte-dedans { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .9s cubic-bezier(.3, 1.3, .5, 1); }
+.pa-carte:hover .pa-carte-dedans { transform: rotateY(180deg); }
+.pa-recto, .pa-verso { position: absolute; inset: 0; -webkit-backface-visibility: hidden; backface-visibility: hidden; filter: drop-shadow(0 8px 12px rgba(0,0,0,.45)); }
+.pa-verso { transform: rotateY(180deg); }
+@keyframes pa-flotte { 50% { transform: translateY(-9px) rotate(-1.2deg); } }
+@keyframes pa-halo { 50% { opacity: .9; transform: scale(1.07); } }
 
-/* ====================================== */
-/* ARCHE — code identique à l'ancien, non modifié (sauf police du titre) */
-/* ====================================== */
+/* son cadre : doré, rouge, doré */
+.pa-cadre, .pa-cadre::before, .pa-cadre::after, .pa-image { position: absolute; inset: 0; background: var(--pa-metal); clip-path: var(--pa-forme); }
+.pa-cadre::before { content: ""; inset: 8px; background: var(--qeel-plein); }
+.pa-cadre::after { content: ""; inset: 12px; }
+.pa-image { inset: 14px; background: #120d0a var(--pa-arch-icon) center / cover; }
+.pa-image::after { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 42%, rgba(255,244,205,.55) 50%, transparent 58%) 130% 0 / 300% 100% no-repeat, linear-gradient(transparent 50%, rgba(20,6,4,.8) 85%); animation: pa-reflet 6s ease-in-out infinite; }
+@keyframes pa-reflet { 0%, 55% { background-position: 130% 0, 0 0; } 85%, 100% { background-position: -30% 0, 0 0; } }
 
-.pa-fae-arche-cell {
-  grid-column: 1;
-  grid-row: 1 / 3;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  overflow: visible;
-}
-.pa-arche-wrap {
-  position: relative;
-  width: 200px;
-  height: 323px;
-}
-.pa-arch-cyber {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  align-items: center;
-  width: 200px;
-  height: 323px;
-  border-radius: var(--radius) var(--radius) 150px 150px;
-  color: white;
-  overflow: hidden;
-  outline: 2px solid transparent;
-  outline-offset: 6px;
-  animation: neonPulse 3s ease-in-out infinite;
-}
-.pa-arch-cyber::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: var(--pa-arch-icon);
-  background-size: cover;
-  background-position: center;
-  z-index: 0;
-}
-.pa-arch-cyber::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(135deg, var(--co-3), var(--co-1));
-  opacity: 0.45;
-  mix-blend-mode: multiply;
-  z-index: 1;
-}
-@keyframes neonPulse {
-  0%, 100% {
-    outline-color: var(--co-1);
-    box-shadow: 0 0 20px rgba(117, 207, 8, 0.4), 0 0 40px rgba(103, 0, 194, 0.2);
-  }
-  50% {
-    outline-color: var(--co-3);
-    box-shadow: 0 0 30px rgba(103, 0, 194, 0.6), 0 0 50px rgba(117, 207, 8, 0.3);
-  }
-}
-.pa-arch-cyber span {
-  position: relative;
-  z-index: 2;
-  text-shadow: 0 0 10px rgba(0, 0, 0, 0.8), 0 0 20px var(--co-1);
-}
-.pa-arch-cyber span:first-child {
-  font-family: 'Daisy';
-  font-size: 30px;
-  line-height: 30px;
-  margin-bottom: 5px;
-}
-.pa-arch-cyber span:nth-child(2) {
-  font-family: 'Glamour';
-  text-transform: uppercase;
-  font-size: var(--title-size);
-  letter-spacing: 2px;
-  margin-bottom: 15px;
-}
+/* son médaillon : reliques devant, grenouille derrière */
+.pa-recto::after, .pa-verso::after { content: "\eb01"; position: absolute; top: -8px; left: calc(50% - 19px); display: grid; place-items: center; width: 38px; height: 38px; border: 2px solid var(--co-1); border-radius: 50%; background: var(--qeel-plein); box-shadow: 0 0 14px var(--pa-lueur); color: var(--pa-lueur); font: 18px/1 var(--font-ic); }
+.pa-verso::after { content: "\eacd"; }
 
-/* ====================================== */
-/* HALO DECORATIF AUTOUR DE L'ARCHE (contour en 2 moities + roses) */
-/* ====================================== */
+/* son ruban, et le texte au dos */
+.pa-ruban { position: absolute; left: -10px; right: -10px; bottom: 48px; display: grid; place-content: center; height: 74px; text-align: center; background: var(--qeel-plein); border: solid var(--co-1); border-width: 1px 0; clip-path: polygon(0 0, 100% 0, calc(100% - 11px) 50%, 100% 100%, 0 100%, 11px 50%); }
+.pa-ruban small { color: var(--pa-lueur); font: 400 24px/1.1 'Daisy', var(--font-2); }
+.pa-ruban big { color: #fff; font: 400 25px/1.1 var(--font-3); letter-spacing: 2.5px; text-transform: uppercase; }
+.pa-dos { position: absolute; inset: 14px; display: flex; flex-direction: column; justify-content: center; gap: 8px; padding: 50px 22px 40px; text-align: center; background: var(--pa-papier); color: var(--pa-encre); clip-path: var(--pa-forme); }
+.pa-dos h4 { color: var(--pa-accent); font: 400 25px/1 'Grimoire'; }
+.pa-dos p { font: italic 400 11px/1.5 var(--font-4); }
 
-.pa-arche-halo {
-  position: absolute;
-  top: -20px;
-  left: -20px;
-  width: 240px;
-  height: 363px;
-  pointer-events: none;
-}
-.pa-arche-halo path {
-  fill: none;
-  stroke-width: 1.4;
-  animation: paFaeArcPulse 3s ease-in-out infinite;
-}
-@keyframes paFaeArcPulse {
-  0%, 100% { stroke: var(--co-1); }
-  50% { stroke: var(--co-3); }
-}
-.pa-arche-rose {
-  position: absolute;
-  font-size: 20px;
-  transform: translate(-50%, -50%);
-  background: var(--co-gradient);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  display: inline-block;
-  filter: drop-shadow(0 0 4px var(--co-3));
-}
+/* GAZETTE : un parchemin et sa plume */
+.pa-gazette { position: relative; }
+.pa-gazette::after { content: "\ea9b"; position: absolute; top: -16px; right: 6px; font: 38px/1 var(--font-ic); color: var(--co-1); filter: drop-shadow(0 3px 3px rgba(0,0,0,.45)); transform-origin: 20% 90%; animation: pa-ecrit 3.4s ease-in-out infinite; }
+.pa-feuille { padding: 14px 20px 12px; background: var(--pa-papier); box-shadow: inset 0 0 34px rgba(120,75,20,.33); color: var(--pa-encre); transform: rotate(-.6deg); clip-path: polygon(0 1.5%, 8% 0, 20% 1.3%, 34% .2%, 50% 1.4%, 66% 0, 81% 1.5%, 93% .3%, 100% 1.6%, 99.3% 20%, 100% 42%, 99.2% 66%, 100% 86%, 99.4% 99%, 88% 98.6%, 73% 100%, 57% 98.7%, 41% 100%, 25% 98.8%, 11% 100%, .6% 98.8%, 0 80%, .8% 55%, 0 30%); }
+.pa-feuille h4 { text-align: center; color: var(--pa-encre); font: 400 30px/1.05 'Grimoire'; }
+.pa-entete { display: flex; justify-content: space-between; align-items: center; margin: 5px 0 8px !important; padding: 3px 0 !important; border: solid color-mix(in srgb, var(--pa-encre), transparent 50%); border-width: 1px 0; font: italic 400 10px/1.3 var(--font-4); }
+.pa-entete::before { content: "\ebbf"; order: 1; color: var(--pa-accent); font: 13px/1 var(--font-ic); }
+.pa-entete span:last-child { order: 2; }
+.pa-feuille ul { height: 118px; padding-right: 8px; overflow-y: auto; list-style: none; scrollbar-width: thin; scrollbar-color: var(--pa-accent) transparent; }
+.pa-feuille li { margin: 0 0 9px; color: inherit; }
+.pa-feuille b3 { margin-right: 6px; color: var(--pa-accent); background: none; -webkit-text-fill-color: currentColor; font: 700 10.5px/1.5 var(--font); letter-spacing: 1.2px; text-transform: uppercase; }
+@keyframes pa-ecrit { 0%, 100% { transform: rotate(8deg); } 25% { transform: rotate(-4deg) translate(-4px, 3px); } 50% { transform: rotate(7deg) translate(2px, 1px); } 75% { transform: rotate(-2deg) translate(-2px, 4px); } }
 
-/* ====================================== */
-/* CHRONIQUES DE VAL ASTRA — style manchette de journal */
-/* ====================================== */
+/* LE DUO : les lunes tournent autour des avatars */
+.pa-duo { display: flex; justify-content: space-around; align-items: center; text-align: center; }
+.pa-photo { position: relative; width: 132px; height: 132px; margin: 0 auto; }
+.pa-photo::before { content: ""; position: absolute; inset: 0; background: var(--pa-lunes) center / contain no-repeat; filter: drop-shadow(0 0 4px var(--pa-lueur)); animation: pa-tourne 22s linear infinite; }
+.pa-duo > :last-child .pa-photo::before { animation-direction: reverse; }
+.pa-photo img { position: absolute; inset: 20px; width: 92px !important; height: 92px !important; max-width: none !important; object-fit: cover; border: 3px solid var(--co-1); border-radius: 50%; box-shadow: 0 0 16px color-mix(in srgb, var(--pa-lueur), transparent 35%); filter: grayscale(1); transition: filter .5s; }
+.pa-photo:hover img { filter: none; }
+.pa-nom { display: inline-block; margin-top: 6px; padding: 5px 16px 4px; background: var(--qeel-plein); color: #fff6dc; font: 400 19px/1.15 'Daisy', var(--font-2); white-space: nowrap; clip-path: polygon(0 0, 100% 0, calc(100% - 9px) 50%, 100% 100%, 0 100%, 9px 50%); }
+@keyframes pa-tourne { to { transform: rotate(360deg); } }
 
-.pa-fae-news {
-  grid-column: 2;
-  grid-row: 1;
-  background: var(--neutralDark);
-  border-radius: 26px 8px 26px 8px;
-  padding: 14px 18px;
-  position: relative;
-  border: var(--border);
-  overflow: hidden;
-}
-.pa-fae-news-title {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  margin-bottom: 10px;
-}
-.pa-fae-news-title .pa-fae-line {
-  flex: 1;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--co-1), transparent);
-}
-.pa-fae-news-title h3 {
-  font-family: 'Glamour';
-  font-size: 15px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  color: var(--co-1);
-  margin: 0;
-  white-space: nowrap;
-}
-.pa-fae-news-title .th {
-  font-size: 13px;
-  background: var(--co-gradient);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  display: inline-block;
-}
-.pa-fae-news-divider {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin: 0 0 10px;
-}
-.pa-fae-news-divider .trait {
-  flex: 1;
-  height: 1px;
-  background: var(--co-1);
-  opacity: 0.35;
-}
-.pa-fae-news-divider .centre {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 11px;
-  color: var(--co-1);
-}
-.pa-fae-news ul {
-  list-style: none;
-  margin: 0;
-  padding: 0 4px 0 6px;
-  max-height: 92px;
-  overflow-y: auto;
-}
-.pa-fae-news li {
-  font-size: 12px;
-  line-height: 1.4;
-  margin-bottom: 8px;
-  color: var(--contrast);
-}
-.pa-fae-news li b3 {
-  margin-right: 6px;
-}
+/* MÉTÉO ET RADIO : même boîte */
+.pa-meteo, .pa-radio { background: var(--neutralDark); border: 1px solid color-mix(in srgb, var(--co-1), transparent 40%); border-radius: 10px 30px; }
+.pa-radio { display: flex; flex-direction: column; justify-content: center; padding: 10px 13px 13px; border-radius: 30px 10px; }
+.pa-meteo { display: grid; grid-template-columns: 74px 1fr; align-items: center; gap: 16px; padding: 13px 20px 13px 16px; }
+.pa-meteo h4, .pa-radio h4 { color: var(--pa-accent); font: 400 14px/1.4 var(--font-3); letter-spacing: .6px; text-transform: uppercase; white-space: nowrap; }
 
-/* ====================================== */
-/* METEO — texte normal + Glamour pour les chiffres uniquement */
-/* ====================================== */
+/* la boule : automne, hiver, printemps ou ete (à changer dans le message) */
+.pa-boule { --pa-flocon: "\eb7a"; --pa-ciel: #f3c983, #a9593a 45%, #3d1a24; position: relative; width: 74px; height: 74px; overflow: hidden; border: 3px solid var(--co-1); border-radius: 50%; background: radial-gradient(circle at 65% 30%, var(--pa-ciel)); box-shadow: 0 0 0 2px var(--qeel-plein), 0 0 16px color-mix(in srgb, var(--pa-lueur), transparent 40%); }
+.pa-boule.hiver { --pa-flocon: "\ec88"; --pa-ciel: #e3eef8, #7f9dbd 45%, #26364f; }
+.pa-boule.printemps { --pa-flocon: "\eab7"; --pa-ciel: #fbe3ea, #c98aa0 45%, #4b2540; }
+.pa-boule.ete { --pa-flocon: "\eca7"; --pa-ciel: #fff0b8, #e0a63c 45%, #7a3d12; }
+[data-color-scheme="dark"] .pa-boule { --pa-ciel: #9fc3b5, #2a5a4a 40%, #071510; }
+.pa-boule::before, .pa-boule::after { content: var(--pa-flocon); position: absolute; top: -100px; left: 10px; color: #fff0cf; font: 14px/1 var(--font-ic); text-shadow: 28px 48px, 0 96px, 28px 144px; animation: pa-chute 5s linear infinite; --chute: 96px; }
+.pa-boule::after { --chute: 120px; top: -84px; left: 42px; font-size: 11px; text-shadow: -20px 60px, 0 120px, -20px 180px; animation-duration: 8s; }
+@keyframes pa-chute { to { transform: translateY(var(--chute)); } }
 
-.pa-meteo-cyber-v3 {
-  grid-column: 2;
-  grid-row: 2;
-  display: flex;
-  gap: 12px;
-  align-items: center;
-  background: var(--neutralDark);
-  border-radius: 8px 26px 8px 26px;
-  padding: 12px;
-  border: var(--border);
-}
-.meteo-icon {
-  flex-shrink: 0;
-  width: 46px;
-  height: 46px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--co-gradient);
-  border-radius: 50%;
-}
-.meteo-icon .th { font-size: 22px; color: white; }
-.meteo-info { flex: 1; }
-.meteo-info bg3 {
-  font-size: 9px;
-}
-.meteo-temp {
-  font-family: 'Glamour';
-  font-size: 16px;
-  color: var(--co-1);
-  margin: 4px 0;
-  display: block;
-}
-.meteo-info little-tx {
-  display: block;
-  line-height: 1.3;
-  font-size: 11px;
-}
+/* la radio et ses ondes */
+.pa-radio h4 { display: flex; align-items: center; justify-content: center; gap: 11px; margin-bottom: 8px; font-size: 17px; letter-spacing: 1.2px; }
+.pa-radio h4::before, .pa-radio h4::after { content: ""; width: 21px; height: 16px; --b: linear-gradient(var(--co-1) 0 0) no-repeat; background: var(--b) 0 50% / 3px 30%, var(--b) 33% 50% / 3px 100%, var(--b) 67% 50% / 3px 50%, var(--b) 100% 50% / 3px 80%; animation: pa-ondes 1.3s ease-in-out infinite; }
+.pa-radio iframe { display: block; width: 100%; height: 80px; border: 0; border-radius: 12px; }
+@keyframes pa-ondes { 33% { background-size: 3px 90%, 3px 40%, 3px 100%, 3px 30%; } 66% { background-size: 3px 50%, 3px 80%, 3px 25%, 3px 100%; } }
 
-/* ====================================== */
-/* DUO — cercles avec marge augmentée + papillons th-butterfly + prénoms mis en valeur */
-/* ====================================== */
+/* LUMOS MAXIMA : la baguette s'allume, puis les mots */
+.pa-lumos { grid-column: 1 / -1; display: flex; align-items: center; justify-content: center; gap: 13px; height: 34px; font: 400 25px/1 'Grimoire'; }
+.pa-lumos::before, .pa-lumos::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--pa-accent), var(--co-1)); }
+.pa-lumos::after { transform: scaleX(-1); }
+.pa-lumos span { position: relative; padding: 6px 0 6px 84px; color: color-mix(in srgb, var(--pa-lumos), #222 45%); animation: pa-mots 5s ease-in-out infinite; }
+.pa-lumos span::before { content: ""; position: absolute; left: 0; top: 18px; width: 62px; height: 5px; border-radius: 5px 2px 2px 5px; background: linear-gradient(90deg, #4a2a14 30%, #9a6a3a); transform: rotate(-14deg); }
+.pa-lumos span::after { content: ""; position: absolute; left: 53px; top: 3px; width: 18px; height: 18px; border-radius: 50%; background: radial-gradient(#fff, var(--pa-lueur) 35%, transparent 70%); box-shadow: 0 0 18px 6px var(--pa-lueur); animation: pa-baguette 5s ease-in-out infinite; }
+@keyframes pa-baguette { 0%, 12%, 100% { opacity: .1; transform: scale(.4); } 30%, 80% { opacity: 1; transform: scale(1.25); } }
+@keyframes pa-mots { 0%, 18%, 100% { text-shadow: none; } 40%, 78% { color: var(--pa-lumos); text-shadow: 0 0 5px var(--pa-lueur), 0 0 14px var(--pa-lueur); } }
 
-.pa-fae-duo-cell {
-  grid-column: 3;
-  grid-row: 1;
-  display: flex;
-  gap: 14px;
-  justify-content: center;
-  align-items: center;
-}
-.pa-fae-duo-single {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-.pa-fae-duo-ring {
-  position: relative;
-  width: 148px;
-  height: 148px;
-}
-.pa-fae-duo-ring svg {
-  position: absolute;
-  inset: 0;
-  overflow: visible;
-}
-.pa-fae-duo-circle {
-  position: absolute;
-  top: 24px;
-  left: 24px;
-  width: 100px;
-  height: 100px;
-  border-radius: 50%;
-  overflow: hidden;
-}
-.pa-fae-duo-circle img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  filter: grayscale(1) contrast(1.05);
-}
-.pa-fae-duo-icon.th {
-  position: absolute;
-  font-size: 17px;
-  color: var(--co-1);
-  filter: drop-shadow(0 0 3px var(--co-1));
-  transform: translate(-50%, -50%);
-}
-.pa-fae-duo-name-banner {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  margin-top: 6px;
-  padding: 3px 12px;
-  background: var(--lighter);
-  border-radius: 20px;
-}
-.pa-fae-duo-name {
-  font-family: 'Daisy';
-  font-size: 21px;
-  color: var(--co-1);
-  text-shadow: 0 0 8px var(--co-3);
-}
-.pa-fae-duo-name-banner .pa-fae-mini-spark {
-  font-size: 10px;
-  color: var(--co-3);
-  animation: paFaeSparkPulse 2s ease-in-out infinite;
-}
-
-/* ====================================== */
-/* PLAYLIST — repositionnée, police Glamour pour le titre */
-/* ====================================== */
-
-.pa-cyber-playlist-v3 {
-  grid-column: 3;
-  grid-row: 2;
-  background: var(--neutralDark);
-  border-radius: 26px 8px 26px 8px;
-  padding: 10px 14px;
-  border: var(--border);
-  display: flex;
-  flex-direction: column;
-}
-.playlist-title {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  margin-bottom: 8px;
-  font-family: 'Glamour';
-  text-transform: uppercase;
-  font-size: 18px;
-  letter-spacing: 1.5px;
-  color: var(--co-1);
-}
-.playlist-title .cp {
-  font-size: 15px;
-  background: var(--co-gradient);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  display: inline-block;
-}
-.pa-cyber-playlist-v3 iframe {
-  display: block;
-  border-radius: 12px;
-  flex: 1;
-}
-
-/* ====================================== */
-/* TOUCHE ELFIQUE DECORATIVE (filigrane, purement decoratif) */
-/* ====================================== */
-
-.pa-fae-elfique-deco {
-  position: absolute;
-  bottom: 10px;
-  right: 28px;
-  font-family: 'Grimoire';
-  font-size: 22px;
-  color: var(--co-1);
-  opacity: 0.3;
-  pointer-events: none;
-}
-
-/* ====================================== */
-/* RESPONSIVE */
-/* ====================================== */
-
-@media screen and (max-width: 1200px) {
-  .pa-fae-grid { grid-template-columns: 1fr; grid-template-rows: auto; }
-  .pa-fae-arche-cell,
-  .pa-fae-news,
-  .pa-meteo-cyber-v3,
-  .pa-fae-duo-cell,
-  .pa-cyber-playlist-v3 { grid-column: 1; grid-row: auto; }
-}
+/* Pour les membres qui ont désactivé les animations sur leur ordinateur */
+@media (prefers-reduced-motion: reduce) { .pa *, .pa *::before, .pa *::after, .pa-liane span { animation: none !important; } }
 
 /* FICHE DE PRÉSENTATION — ZODIAC GARDEN — --fiche-gradient3 est sur .fiche-zg (pas :root) : si la fiche est dans une classe qui redéfinit --co-1/-2 (ex: .test), le dégradé suit ces couleurs locales. */
 
