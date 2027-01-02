@@ -2117,7 +2117,7 @@ padding: 25px;
 /*SMS MINIFIED*/
 .bubble .post-ctnr { overflow: auto } .bubble .sms_post, .bubble .sms_post_message { width: 100% } .bubble .post_message { position: relative; background: var(--lighter); border: 1px solid var(--neutral); text-align: justify }
 .bubble .profile-icons { display: flex; gap: 10px } .bubble .profile-icons span { display: flex; justify-content: center; align-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--co-gradient); color: var(--neutralDark); font-size: 9px }
-.bubble .like_button { position: absolute; display: flex; justify-content: center; align-items: center; width: 82px; height: 25px; cursor: pointer } .bubble .like_list p { width: fit-content; padding: 0 6px; border-radius: var(--radius); background: var(--neutral); font-size: var(--small-size); text-transform: lowercase }
+.bubble .like_button { --vote: 20px !important; gap: 6px; position: absolute; display: flex; justify-content: center; align-items: center; width: 82px; height: 25px; cursor: pointer } .bubble .like_list p { width: fit-content; padding: 0 6px; border-radius: var(--radius); background: var(--neutral); font-size: var(--small-size); text-transform: lowercase }
 .bubble #wrapper {width:550px; margin: 0 auto; background: var(--neutral); padding: 20px; border-radius: var(--radius); border: 2px solid var(--neutral) } .bubble #wrapper::before { content: ''; display: block; margin: -20px auto 5px; width: 150px; height: 20px; background: var(--neutral); border-radius: 0 0 30px 30px }
 .bubble .poster-list { margin: 20px 0 0; background: var(--neutralDark); border-radius: var(--radius) var(--radius) 0 0 } 
 .bubble .h1-ctnr { background: none; border: none; padding: 0; }
@@ -4631,6 +4631,19 @@ body#phpbb{margin-top:0!important}
 .myr-auteur { font-size: 14px; }
 .myr-heure { font-size: 11px; opacity: .6; }
 
+/* Un reflet se présente comme une publication : l'auteur en haut, la photo, puis le titre en légende */
+.myr-sujet .myr-carte:has(.myr-reflet) .myr-verre { display: flex; flex-direction: column; }
+.myr-sujet .myr-carte:has(.myr-reflet) .myr-ligne { order: -1; flex-wrap: nowrap; gap: 13px; margin-bottom: 14px; }
+.myr-sujet .myr-carte:has(.myr-reflet) .myr-auteur { flex: 1; min-width: 0; font: 400 27px/1.1 'Grimoire', serif; }
+.myr-sujet .myr-carte:has(.myr-reflet) .myr-auteur * { font-family: inherit; font-size: inherit; font-weight: 400; }
+.myr-sujet .myr-carte:has(.myr-reflet) .myr-auteur::after { content: "a laissé un reflet dans le miroir"; display: block; margin-top: 3px; font: italic 400 11.5px/1.3 var(--font-4); color: var(--textColorAccent); opacity: .75; }
+.myr-sujet .myr-carte:has(.myr-reflet) .myr-grand-titre { order: 1; margin: 18px 0 0; font: 400 32px/1.15 'Handwriting', cursive; text-transform: none; color: var(--textColorAccent); }
+.myr-sujet .myr-carte:has(.myr-reflet) .myr-grand-titre::before, .myr-sujet .myr-carte:has(.myr-reflet) .myr-grand-titre::after { content: "✦"; margin: 0 12px; font: 400 12px var(--font); color: var(--co-1); vertical-align: middle; }
+/* l'avatar de l'auteur dans un petit miroir */
+.myr-mini { flex: none; width: 58px; height: 58px; padding: 2px; background: var(--co-gradient); clip-path: polygon(15px 0, calc(100% - 15px) 0, 100% 15px, 100% calc(100% - 15px), calc(100% - 15px) 100%, 15px 100%, 0 calc(100% - 15px), 0 15px); }
+.myr-mini:not(:has(img)), .myr-carte:has(.myr-accueil) .myr-mini { display: none; }
+.myr-mini img { display: block; width: 54px !important; max-width: none !important; height: 54px !important; max-height: none !important; margin: 0; object-fit: cover; object-position: 50% 20%; clip-path: polygon(15px 0, calc(100% - 15px) 0, 100% 15px, 100% calc(100% - 15px), calc(100% - 15px) 100%, 15px 100%, 0 calc(100% - 15px), 0 15px); }
+
 .myr-sujet .myr-actions {
   display: flex;
   float: none;
@@ -4790,7 +4803,8 @@ body#phpbb{margin-top:0!important}
 .myr-lieu { font-family: var(--font-4); font-style: italic; font-size: 14px; color: var(--perso1); }
 .myr-lieu::before { content: "⌖ "; }
 
-/* L'ornement : lune, boule de cristal, étoiles */
+/* L'ornement : étincelles, boule de cristal, étincelles */
+.myr-ornement .cp-moon::before { content: "\eca0"; }
 .myr-ornement {
   display: flex;
   align-items: center;
@@ -5102,13 +5116,10 @@ body#phpbb{margin-top:0!important}
   padding: 0;
   background: transparent;
 }
-.myr-sujet .myr-jaime .rep-button {
-  padding: 3px 12px;
-  font-size: 12px;
-  color: var(--textColorAccent);
-  border: 1px solid var(--co-1);
-  border-radius: 20px;
-}
+/* les boutons Lumos et Nox sont après la partie « LES POSTS » */
+.myr-sujet .myr-carte .myr-jaime { --vote: 40px; order: 3; margin-top: 18px; }
+.myr-com .myr-jaime { --vote: 30px; }
+.myr-sujet .myr-jaime button.rep-button { gap: 4px; }
 
 /* ===== MYRÉA : RÉPONSES (citations des commentaires) ===== */
 .myr-texte blockquote {
@@ -5274,31 +5285,31 @@ body#phpbb{margin-top:0!important}
 .gz-autre { --maison: var(--gz-accent); color: var(--maison); }
 
 /* La feuille : sa hauteur suit le texte */
-.gazette.gz-pret { max-width: 720px; margin: 0 auto; text-align: left; }
+.gazette.gz-pret { max-width: 800px; margin: 0 auto; text-align: left; }
 .gz-pret * { box-sizing: border-box; }
-.gz-papier { background: var(--gz-papier); color: var(--gz-encre); border: 1px solid var(--co-3); border-radius: 8px; box-shadow: 0 12px 30px rgba(0,0,0,.35); padding: 24px 28px; font-family: 'Libre Baskerville', Georgia, serif; font-size: 14px; line-height: 1.75; display: flex; flex-direction: column; gap: 14px; }
+.gz-papier { background: var(--gz-papier); color: var(--gz-encre); border: 1px solid var(--co-3); border-radius: 8px; box-shadow: 0 12px 30px rgba(0,0,0,.35); padding: 28px 34px 32px; font-family: 'Libre Baskerville', Georgia, serif; font-size: 14.5px; line-height: 1.75; display: flex; flex-direction: column; gap: 14px; }
 .gz-bandeau { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 11px; font-style: italic; border-bottom: 1px solid var(--gz-trait); padding-bottom: 5px; }
 .gz-edition::after { content: "Édition du matin"; }
 [data-color-scheme="dark"] .gz-edition::after { content: "Édition du soir"; }
-.gz-manchette { font-family: 'Grimoire', serif; font-size: clamp(34px, 8vw, 62px); line-height: 1.1; text-align: center; color: var(--gz-accent); }
-.gz-devise { font-family: 'Handwriting', cursive; font-size: 27px; line-height: 1.2; text-align: center; }
+.gz-manchette { font-family: 'Grimoire', serif; font-size: clamp(34px, 8vw, 70px); line-height: 1.1; text-align: center; color: var(--gz-accent); }
+.gz-devise { font-family: 'Handwriting', cursive; font-size: 29px; line-height: 1.2; text-align: center; }
 .gz-dateline { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; border-top: 4px double var(--gz-trait); border-bottom: 4px double var(--gz-trait); padding: 6px 0; font-family: 'Glamour', serif; font-size: 15px; text-transform: uppercase; letter-spacing: 2px; }
 .gz-dateline b { color: var(--gz-accent); }
 
 /* Onglets */
-.gz-onglets { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
-.gz-pret .gz-onglet { padding: 5px 14px; border-radius: 30px; border: 2px solid var(--gz-accent); background: transparent; color: var(--gz-encre); font-family: 'Grimoire', serif; font-size: 16px; line-height: 1.2; letter-spacing: .5px; cursor: pointer; height: auto; width: auto; }
+.gz-onglets { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 2px 0; }
+.gz-pret .gz-onglet { padding: 6px 20px; border-radius: 30px; border: 2px solid var(--gz-accent); background: transparent; color: var(--gz-encre); font-family: 'Grimoire', serif; font-size: 18px; line-height: 1.2; letter-spacing: .5px; cursor: pointer; height: auto; width: auto; }
 .gz-pret .gz-onglet[aria-pressed="true"] { background: var(--gz-accent); color: var(--gz-papier); }
 .gz-page { display: flex; flex-direction: column; gap: 22px; animation: gz-page .45s ease; }
 .gz-page[hidden], .gz-pret [hidden] { display: none !important; }
 
 /* La Une */
-.gz-gros-titre { font-family: 'Glamour', serif; font-size: clamp(24px, 5vw, 36px); line-height: 1.15; text-transform: uppercase; text-align: center; }
+.gz-gros-titre { font-family: 'Glamour', serif; font-size: clamp(24px, 5vw, 40px); line-height: 1.15; text-transform: uppercase; text-align: center; }
 .gz-pret .gz-photo { margin: 0; padding: 5px; border: 2px solid var(--gz-trait); }
 .gz-cadre { overflow: hidden; }
 .gz-pret .gz-photo img { display: block; width: 100%; height: 100%; max-width: none; margin: 0; object-fit: cover; border-radius: 0; animation: gz-vivant 6s ease-in-out infinite alternate; }
 .gz-photo figcaption { font-size: 11px; font-style: italic; text-align: center; padding-top: 4px; }
-.gz-grande .gz-cadre { height: 320px; }
+.gz-grande .gz-cadre { height: 350px; }
 .gz-edito { columns: 2 260px; column-gap: 30px; column-rule: 1px solid var(--gz-trait); text-align: justify; }
 .gz-pret .gz-p { margin: 0 0 10px; }
 .gz-pret .gz-p:last-child { margin-bottom: 0; }
@@ -5308,8 +5319,8 @@ body#phpbb{margin-top:0!important}
 .gz-article { display: flow-root; }
 .gz-article + .gz-article { border-top: 1px solid var(--gz-trait); padding-top: 18px; }
 .gz-titre-article { font-family: 'Glamour', serif; font-size: 25px; line-height: 1.2; text-transform: uppercase; margin-bottom: 10px; }
-.gz-article .gz-photo { float: left; width: 210px; margin: 4px 18px 10px 0; }
-.gz-article .gz-cadre { height: 260px; }
+.gz-article .gz-photo { float: left; width: 235px; margin: 4px 22px 10px 0; }
+.gz-article .gz-cadre { height: 290px; }
 .gz-article.gz-inverse .gz-photo { float: right; margin: 4px 0 10px 18px; transform: rotate(1.5deg); }
 .gz-corps { text-align: justify; }
 .gz-rubrique .gz-titre-article, .gz-sabliers-zone > .gz-titre-article, .gz-horoscope-zone > .gz-titre-article { text-align: center; color: var(--gz-accent); margin-bottom: 12px; }
@@ -5524,9 +5535,7 @@ body#phpbb{margin-top:0!important}
   .post_pied::before { content: var(--ico); position: absolute; right: 26px; bottom: 34px; font: 400 210px/1 var(--ico-police); color: var(--mai); opacity: .055; pointer-events: none; }
   .signature_div { position: relative; z-index: 1; min-width: 0; overflow: hidden; text-align: left; font: 400 24px/1.25 Handwriting, cursive; color: var(--mai); }
   .signature_div img { max-width: 100%; max-height: 300px; }
-  .like_button { position: relative; z-index: 1; flex: none; display: flex; align-items: center; gap: 6px; margin-left: auto; padding: 4px 10px; border-radius: 20px; background: #fffdf8; box-shadow: 0 2px 8px #0003; cursor: pointer; }
-  .like_button .rep-button { display: flex; align-items: center; gap: 4px; padding: 2px 4px; color: #3d3833; font-size: 12px; }
-  .like_button img { display: block; width: 20px; height: 20px; }
+  .like_button { position: relative; z-index: 1; flex: none; margin-left: auto; }
   .like_list { padding: 10px 0 0 4px; font: 400 11px/1.5 var(--font); color: color-mix(in srgb, var(--post-clair), transparent 25%); }
   .like_list p { max-width: 40%; margin: 0; padding: 0; background: none; font-size: 11px; text-align: left; color: inherit; }
   .like_list a { color: var(--post-clair); }
@@ -5588,6 +5597,19 @@ body#phpbb{margin-top:0!important}
 }
 @keyframes post-aile-g { to { transform: rotate(-20deg); } }
 @keyframes post-aile-d { to { transform: scaleX(-1) rotate(-20deg); } }
+
+/* J'AIME : LUMOS, JE N'AIME PAS : NOX (posts et Myréa)
+   Taille des médaillons : --vote. Ternes sans vote, en couleurs dès qu'il y a un vote, illuminés si c'est le tien. */
+.like_button { display: flex; align-items: center; gap: 14px; cursor: pointer; }
+.like_button button.rep-button { display: flex; align-items: center; gap: 10px; width: auto; height: auto; padding: 0; border: 0; background: none; box-shadow: none; font-size: 0; color: inherit; cursor: pointer; }
+.like_button .rep-button .like_text { display: none; }
+.like_button .rep-button::before { content: ""; flex: none; width: var(--vote, 44px); height: var(--vote, 44px); margin: 5px; border-radius: 50%; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cdefs%3E%3CradialGradient id='gl'%3E%3Cstop offset='0' stop-color='%23fffbe0'/%3E%3Cstop offset='.35' stop-color='%23ffe07a'/%3E%3Cstop offset='1' stop-color='%23ffc23a' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cpath d='M9.6 42.6L6 39.2 26.6 18.2 28.6 20.2Z' fill='%238a5a2c'/%3E%3Cpath d='M9.6 42.6L6 39.2 12.6 32.5 16 36Z' fill='%235d3818'/%3E%3Cpath d='M12.3 32.8l3.4 3.5M14.4 30.7l3.2 3.3' stroke='%23d9b36a' stroke-width='1.5'/%3E%3Ccircle cx='31' cy='15.5' r='14.5' fill='url(%23gl)'/%3E%3Cpath transform='translate(31 15.5) scale(1.15)' d='M0-9Q.9-.9 9 0 .9.9 0 9-.9.9-9 0-.9-.9 0-9Z' fill='%23fffdf0'/%3E%3Cpath transform='translate(41.5 28) scale(0.38)' d='M0-9Q.9-.9 9 0 .9.9 0 9-.9.9-9 0-.9-.9 0-9Z' fill='%23ffd86b'/%3E%3Cpath transform='translate(19.5 7) scale(0.34)' d='M0-9Q.9-.9 9 0 .9.9 0 9-.9.9-9 0-.9-.9 0-9Z' fill='%23ffd86b'/%3E%3C/svg%3E") center/76% no-repeat, radial-gradient(circle at 35% 28%, #3a3350, #15111f); box-shadow: 0 0 0 1px #cfae63, 0 0 0 4px #15111f, 0 0 0 5px #cfae6388; filter: saturate(.5) brightness(.8); transition: filter .3s, transform .3s, box-shadow .3s; }
+.like_button .rep-button + .rep-button::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M9.6 42.6L6 39.2 26.6 18.2 28.6 20.2Z' fill='%238a5a2c'/%3E%3Cpath d='M9.6 42.6L6 39.2 12.6 32.5 16 36Z' fill='%235d3818'/%3E%3Cpath d='M12.3 32.8l3.4 3.5M14.4 30.7l3.2 3.3' stroke='%23d9b36a' stroke-width='1.5'/%3E%3Cpath d='M28.5 18c5-1 6.5-4 3.8-6.3-2.4-2-5.6 0-4.4 2.7M30 12c-2.8-5.5 2.3-9 6.2-7 4 2.1 3 7.3-.8 7.4M35 12c4.5.3 7.5 3 6.5 6.6-.8 2.7-4 3.2-5 1.2' fill='none' stroke='%23aab2d6' stroke-width='2.6' stroke-linecap='round'/%3E%3Ccircle cx='27.8' cy='19' r='1.7' fill='%2339405c'/%3E%3C/svg%3E"), radial-gradient(circle at 35% 28%, #3a3350, #15111f); }
+.like_button .rep-button:has(.rep-nb)::before, .like_button .rep-button:hover::before, .like_button .rep-button:is([class*="voted"], [class*="active"], [class*="liked"])::before { filter: none; }
+.like_button .rep-button:hover::before { transform: rotate(-8deg) scale(1.06); }
+.like_button .rep-button:is([class*="voted"], [class*="active"], [class*="liked"])::before { box-shadow: 0 0 0 1px #ffe08a, 0 0 0 4px #15111f, 0 0 0 5px #ffe08a, 0 0 18px 3px #ffcf5caa; }
+.like_button .rep-button + .rep-button:is([class*="voted"], [class*="active"], [class*="liked"])::before { box-shadow: 0 0 0 1px #9aa6d8, 0 0 0 4px #15111f, 0 0 0 5px #9aa6d8, 0 0 18px 3px #6f7bb388; }
+.like_button button.rep-button .rep-nb { margin: 0; padding: 0; background: none; font: 400 20px/1 Grimoire, serif; color: inherit; }
 
 /* =========================================================
    ANNEXES : LE GRIMOIRE
