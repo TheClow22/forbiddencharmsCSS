@@ -5418,7 +5418,11 @@ body#phpbb{margin-top:0!important}
   .post_dos { transform: rotateY(180deg); }
   .post_avatar::after, .post_dos::after { content: ""; position: absolute; z-index: -1; inset: 8px -8px -8px 8px; border: 1px solid var(--post-filet); border-radius: 30px 8px 30px 8px; pointer-events: none; }
   .post_avatar::before { content: var(--ico); position: absolute; inset: 0; display: grid; place-items: center; border-radius: 30px 8px 30px 8px; background: color-mix(in srgb, var(--ciel), #000 30%); color: color-mix(in srgb, var(--ciel), #fff 22%); font: 400 90px/1 var(--ico-police); }
-  .post_avatar img { position: relative; display: block; width: 100%; height: var(--post-avatar); border-radius: 30px 8px 30px 8px; object-fit: cover; box-shadow: 0 12px 28px #0009; }
+  /* !important : Forumactif limite les avatars à 200px de large */
+  .post_avatar img { position: relative; display: block; width: 100% !important; max-width: none !important; height: var(--post-avatar) !important; max-height: none !important; margin: 0; border-radius: 30px 8px 30px 8px; object-fit: cover !important; box-shadow: 0 12px 28px #0009; }
+
+  /* le GIF ajouté sur l'avatar par l'ancien script : il est maintenant dans la médaille */
+  .post_avatar > * ~ *, .post_avatar a > * ~ * { display: none !important; }
 
   /* le dos de la carte : tous les champs du profil */
   .post_champs { height: 100%; padding: 16px 15px 32px; overflow: auto; border-radius: 30px 8px 30px 8px; background: linear-gradient(165deg, #f5ead0, #e3cf9f); box-shadow: 0 12px 28px #0009; scrollbar-width: thin; scrollbar-color: var(--post-filet) transparent; font-size: 12px; line-height: 1.6; color: var(--post-encre); }
@@ -5452,7 +5456,7 @@ body#phpbb{margin-top:0!important}
   .profil_contact { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 8px; }
   .profil_contact a { display: grid; place-items: center; width: 31px; height: 31px; padding: 0; border: 1px solid color-mix(in srgb, var(--post-clair), transparent 62%); border-radius: 50%; background: none; color: var(--post-clair) !important; font-size: 14px; transition: transform .25s, background .25s; }
   .profil_contact a:hover { transform: translateY(-3px); background: var(--post-clair); color: var(--ciel) !important; }
-  .profil_contact a > * { margin: 0; padding: 0; background: none; color: inherit !important; font-size: 14px; }
+  .profil_contact a * { margin: 0; padding: 0; background: none; color: inherit !important; -webkit-text-fill-color: currentColor; font-size: 14px; }
   .profil_contact a img { max-width: 14px; height: auto; }
 
   /* LE CIEL : GIF, pseudo, date, château ------------------ */
