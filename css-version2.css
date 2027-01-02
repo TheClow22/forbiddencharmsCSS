@@ -2071,7 +2071,10 @@ revelio:hover { background-position: 0 0; }
 beuglante { display: inline-block; color: #c4161c; font-weight: 700; letter-spacing: .6px; text-transform: uppercase; }
 [data-color-scheme="dark"] beuglante { color: #ff6b62; }
 beuglante:hover { animation: t-tremble .09s linear infinite; }
-encre { color: var(--t-rouge); font: 400 1.5em/1 Handwriting; }
+/* encre : comme dans le journal de Jedusor, au passage de la souris le papier boit l'encre, puis la phrase se réécrit */
+encre { padding: 0 .15em; color: transparent; cursor: help; font: 400 1.7em/1.25 'Great Vibes'; background: linear-gradient(90deg, var(--t-rouge) 0 45%, transparent 55%) 0 0/250% 100%; -webkit-background-clip: text; background-clip: text; }
+encre:hover { animation: t-encre 3.4s linear; }
+@keyframes t-encre { 0% { opacity: 1; filter: none; } 30% { opacity: 0; filter: blur(5px); background-position: 0 0; } 36% { opacity: 0; filter: none; background-position: 100% 0; } 37% { opacity: 1; background-position: 100% 0; } 100% { background-position: 0 0; } }
 
 /* TITRES ET SOUS-TITRES */
 b1, b2, b3, b4 { display: inline-flex; align-items: center; gap: 11px; font: 600 .86em/1.5 var(--font); letter-spacing: 1.6px; text-transform: uppercase; }
