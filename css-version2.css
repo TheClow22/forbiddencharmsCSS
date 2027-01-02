@@ -2115,6 +2115,9 @@ padding: 25px;
 .lieu:not(:has(.fo-img)) .fs-plaque { position: static; display: inline-block; transform: none; }
 
 /*SMS MINIFIED*/
+.bubble .post-ctnr { overflow: auto } .bubble .sms_post, .bubble .sms_post_message { width: 100% } .bubble .post_message { position: relative; background: var(--lighter); border: 1px solid var(--neutral); text-align: justify }
+.bubble .profile-icons { display: flex; gap: 10px } .bubble .profile-icons span { display: flex; justify-content: center; align-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--co-gradient); color: var(--neutralDark); font-size: 9px }
+.bubble .like_button { position: absolute; display: flex; justify-content: center; align-items: center; width: 82px; height: 25px; cursor: pointer } .bubble .like_list p { width: fit-content; padding: 0 6px; border-radius: var(--radius); background: var(--neutral); font-size: var(--small-size); text-transform: lowercase }
 .bubble #wrapper {width:550px; margin: 0 auto; background: var(--neutral); padding: 20px; border-radius: var(--radius); border: 2px solid var(--neutral) } .bubble #wrapper::before { content: ''; display: block; margin: -20px auto 5px; width: 150px; height: 20px; background: var(--neutral); border-radius: 0 0 30px 30px }
 .bubble .poster-list { margin: 20px 0 0; background: var(--neutralDark); border-radius: var(--radius) var(--radius) 0 0 } 
 .bubble .h1-ctnr { background: none; border: none; padding: 0; }
@@ -2133,7 +2136,7 @@ padding: 25px;
 .bubble .sms_name {background: var(--neutralDark); padding: 3px 11px; border-radius: 15px 15px 0 0; width: 100%}
 .bubble .sms_name a { font-size: var(--small-size); font-family: var(--font); text-transform: uppercase; font-weight: 600; }
 .bubble .post_message:has(jr) {margin-top: 20px}
-.bubble .post_message>div:last-child {padding:10px}
+.bubble .post_message>.post_texte {padding:10px}
 .bubble .like_button { background: none; padding: 0; right: -11px; bottom: -14px;opacity:0;transition:opacity .5s }
 .bubble .post-ctnr>.post:nth-child(even) .like_button {right: auto; left: 3px !important}
 .bubble .like_list p { margin: 7px 70px 0 0; max-width: 225px }
@@ -5365,16 +5368,224 @@ body#phpbb{margin-top:0!important}
 @media (prefers-reduced-motion: reduce) { .gz-pret * { animation: none !important; transition: none !important; } }
 
 /* =========================================================
+   LES POSTS : LE CIEL ENCHANTÉ
+   Un post = le profil (à gauche, il suit la lecture), le ciel
+   (GIF, pseudo, château) et le parchemin (le message).
+   La maison est reconnue toute seule grâce à la couleur du pseudo.
+   Tout est rangé dans « .post-ctnr », sauf les sujets en bulles SMS.
+   ========================================================= */
+
+/* LARGEUR de la page des sujets (les annexes gardent la largeur du forum) */
+.main_forum:has(.post-ctnr):not(:has(.annexe)):not(.bubble *) { width: min(1180px, 100vw - 130px); min-width: 0; }
+@media (max-width: 900px) { .main_forum:has(.post-ctnr):not(:has(.annexe)):not(.bubble *) { width: 96vw; } }
+
+.post-ctnr:not(.bubble *) {
+
+  /* RÉGLAGES RAPIDES ------------------------------------- */
+  --post-ailes: block;        /* ailes du vif d'or : block = avec, none = sans */
+  --post-chateau: block;      /* château : block = avec, none = sans */
+  --post-pas: block;          /* pas du Maraudeur : block = avec, none = sans */
+  --post-sceau: grid;         /* sceau de cire : grid = avec, none = sans */
+  --post-avatar: 384px;       /* hauteur de l'avatar */
+  --post-filet: #d9bf78;      /* les filets dorés */
+  --post-encre: #3d3833;      /* le texte du message */
+  --post-clair: #f4e8cd;      /* le texte posé sur le ciel */
+  --post-papier: radial-gradient(120% 60% at 50% 0, #fffaf0, #f5ecd9);
+  --post-papier2: #e6d5ae;    /* la feuille de dessous */
+  --post-ombre: 0 14px 34px #0007, inset 0 0 50px #b08d4a26;
+
+  /* LES MAISONS : ciel, accent sur le parchemin, cire, icône */
+  .post_row { --ciel: #343c4b; --mai: #4a5468; --cire: #5d6779; --ico: "\eb01"; --ico-police: cappuccicons; }
+  .post_row:has(.post_pseudo [style*="#670404" i]) { --ciel: #5e120e; --mai: #801914; --cire: #a3201a; --ico: "\eb64"; }
+  .post_row:has(.post_pseudo [style*="#215037" i]) { --ciel: #163f2c; --mai: #1f5c38; --cire: #23704a; --ico: "\e306"; --ico-police: saturnicons; }
+  .post_row:has(.post_pseudo [style*="#243565" i]) { --ciel: #172750; --mai: #243565; --cire: #2f4f9c; --ico: "\ea76"; }
+  .post_row:has(.post_pseudo [style*="#B79415" i]) { --ciel: #4d380b; --mai: #7d5f06; --cire: #b27f16; --ico: "\e92b"; }
+
+  /* LE POST ---------------------------------------------- */
+  .post_row { position: relative; display: grid; grid-template-columns: 290px minmax(0, 1fr); margin: 0 0 62px !important; padding: 0; border-radius: 26px; color: var(--post-encre); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='600' fill='%23fff3d0'%3E%3Ccircle cx='335' cy='158' r='1.2' fill-opacity='0.64'/%3E%3Ccircle cx='78' cy='552' r='0.6' fill-opacity='0.47'/%3E%3Ccircle cx='63' cy='523' r='0.7' fill-opacity='0.27'/%3E%3Ccircle cx='448' cy='432' r='0.6' fill-opacity='0.39'/%3E%3Ccircle cx='568' cy='438' r='0.6' fill-opacity='0.75'/%3E%3Ccircle cx='130' cy='232' r='0.6' fill-opacity='0.60'/%3E%3Ccircle cx='410' cy='54' r='0.7' fill-opacity='0.28'/%3E%3Ccircle cx='883' cy='140' r='0.9' fill-opacity='0.50'/%3E%3Ccircle cx='557' cy='124' r='0.9' fill-opacity='0.59'/%3E%3Ccircle cx='702' cy='189' r='0.6' fill-opacity='0.60'/%3E%3Ccircle cx='658' cy='196' r='0.9' fill-opacity='0.31'/%3E%3Ccircle cx='733' cy='68' r='0.6' fill-opacity='0.62'/%3E%3Ccircle cx='512' cy='548' r='1.2' fill-opacity='0.72'/%3E%3Ccircle cx='480' cy='468' r='0.9' fill-opacity='0.43'/%3E%3Ccircle cx='817' cy='188' r='0.7' fill-opacity='0.30'/%3E%3Ccircle cx='311' cy='541' r='1.2' fill-opacity='0.78'/%3E%3Ccircle cx='750' cy='463' r='0.9' fill-opacity='0.62'/%3E%3Ccircle cx='78' cy='124' r='1.2' fill-opacity='0.35'/%3E%3Ccircle cx='354' cy='159' r='1.2' fill-opacity='0.50'/%3E%3Ccircle cx='688' cy='83' r='0.9' fill-opacity='0.45'/%3E%3Ccircle cx='362' cy='512' r='1.2' fill-opacity='0.29'/%3E%3Ccircle cx='99' cy='280' r='1.2' fill-opacity='0.67'/%3E%3Ccircle cx='70' cy='66' r='0.9' fill-opacity='0.64'/%3E%3Ccircle cx='701' cy='460' r='0.9' fill-opacity='0.68'/%3E%3Ccircle cx='688' cy='359' r='0.6' fill-opacity='0.81'/%3E%3Ccircle cx='367' cy='176' r='0.6' fill-opacity='0.55'/%3E%3Ccircle cx='227' cy='298' r='0.7' fill-opacity='0.69'/%3E%3Ccircle cx='411' cy='404' r='1.2' fill-opacity='0.30'/%3E%3Ccircle cx='463' cy='415' r='0.9' fill-opacity='0.78'/%3E%3Ccircle cx='842' cy='444' r='0.9' fill-opacity='0.67'/%3E%3Ccircle cx='371' cy='393' r='0.7' fill-opacity='0.34'/%3E%3Ccircle cx='184' cy='158' r='0.7' fill-opacity='0.65'/%3E%3Ccircle cx='16' cy='500' r='0.7' fill-opacity='0.41'/%3E%3Ccircle cx='8' cy='153' r='1.2' fill-opacity='0.57'/%3E%3Ccircle cx='628' cy='583' r='0.9' fill-opacity='0.82'/%3E%3Ccircle cx='711' cy='531' r='0.6' fill-opacity='0.52'/%3E%3Ccircle cx='895' cy='576' r='1.2' fill-opacity='0.49'/%3E%3Ccircle cx='407' cy='110' r='1.2' fill-opacity='0.63'/%3E%3Ccircle cx='67' cy='199' r='0.6' fill-opacity='0.84'/%3E%3Ccircle cx='455' cy='170' r='0.6' fill-opacity='0.45'/%3E%3Ccircle cx='57' cy='108' r='0.6' fill-opacity='0.59'/%3E%3Ccircle cx='553' cy='107' r='0.9' fill-opacity='0.62'/%3E%3Ccircle cx='76' cy='216' r='1.2' fill-opacity='0.34'/%3E%3Ccircle cx='262' cy='359' r='0.9' fill-opacity='0.53'/%3E%3Ccircle cx='122' cy='503' r='1.2' fill-opacity='0.54'/%3E%3Ccircle cx='323' cy='91' r='0.7' fill-opacity='0.31'/%3E%3Ccircle cx='354' cy='275' r='1.2' fill-opacity='0.75'/%3E%3Ccircle cx='169' cy='532' r='0.6' fill-opacity='0.37'/%3E%3Ccircle cx='544' cy='374' r='0.7' fill-opacity='0.66'/%3E%3Ccircle cx='31' cy='544' r='0.9' fill-opacity='0.84'/%3E%3Ccircle cx='888' cy='97' r='0.9' fill-opacity='0.56'/%3E%3Ccircle cx='175' cy='368' r='0.7' fill-opacity='0.57'/%3E%3Ccircle cx='801' cy='518' r='0.9' fill-opacity='0.63'/%3E%3Ccircle cx='631' cy='203' r='0.7' fill-opacity='0.74'/%3E%3Ccircle cx='761' cy='236' r='0.7' fill-opacity='0.56'/%3E%3Ccircle cx='368' cy='33' r='0.6' fill-opacity='0.72'/%3E%3Ccircle cx='487' cy='269' r='0.7' fill-opacity='0.67'/%3E%3Ccircle cx='356' cy='461' r='0.9' fill-opacity='0.82'/%3E%3Ccircle cx='377' cy='86' r='0.7' fill-opacity='0.31'/%3E%3Ccircle cx='485' cy='205' r='0.9' fill-opacity='0.37'/%3E%3Ccircle cx='643' cy='5' r='1.2' fill-opacity='0.80'/%3E%3Ccircle cx='356' cy='90' r='0.6' fill-opacity='0.80'/%3E%3Ccircle cx='805' cy='208' r='1.2' fill-opacity='0.78'/%3E%3Ccircle cx='448' cy='344' r='0.6' fill-opacity='0.73'/%3E%3Ccircle cx='743' cy='409' r='1.2' fill-opacity='0.49'/%3E%3Ccircle cx='90' cy='166' r='0.7' fill-opacity='0.85'/%3E%3Ccircle cx='32' cy='158' r='1.2' fill-opacity='0.73'/%3E%3Ccircle cx='153' cy='489' r='0.9' fill-opacity='0.34'/%3E%3Ccircle cx='565' cy='138' r='0.6' fill-opacity='0.26'/%3E%3Ccircle cx='747' cy='109' r='0.7' fill-opacity='0.51'/%3E%3Ccircle cx='896' cy='203' r='0.7' fill-opacity='0.27'/%3E%3Ccircle cx='221' cy='303' r='0.7' fill-opacity='0.71'/%3E%3Ccircle cx='337' cy='269' r='1.2' fill-opacity='0.75'/%3E%3Ccircle cx='66' cy='366' r='1.2' fill-opacity='0.65'/%3E%3Ccircle cx='838' cy='533' r='1.2' fill-opacity='0.75'/%3E%3Ccircle cx='517' cy='137' r='0.7' fill-opacity='0.56'/%3E%3Ccircle cx='23' cy='454' r='0.7' fill-opacity='0.62'/%3E%3Ccircle cx='798' cy='157' r='0.7' fill-opacity='0.33'/%3E%3Ccircle cx='637' cy='127' r='0.6' fill-opacity='0.45'/%3E%3Ccircle cx='534' cy='547' r='1.2' fill-opacity='0.72'/%3E%3Ccircle cx='112' cy='577' r='0.6' fill-opacity='0.40'/%3E%3Ccircle cx='287' cy='47' r='0.6' fill-opacity='0.55'/%3E%3Ccircle cx='579' cy='32' r='0.6' fill-opacity='0.52'/%3E%3Ccircle cx='631' cy='521' r='0.7' fill-opacity='0.67'/%3E%3Ccircle cx='467' cy='524' r='1.2' fill-opacity='0.55'/%3E%3Ccircle cx='257' cy='539' r='0.9' fill-opacity='0.80'/%3E%3Ccircle cx='211' cy='462' r='0.7' fill-opacity='0.50'/%3E%3Ccircle cx='405' cy='456' r='0.9' fill-opacity='0.29'/%3E%3Ccircle cx='250' cy='442' r='0.6' fill-opacity='0.38'/%3E%3Ccircle cx='314' cy='129' r='0.7' fill-opacity='0.81'/%3E%3Ccircle cx='662' cy='378' r='0.7' fill-opacity='0.40'/%3E%3Ccircle cx='144' cy='482' r='0.7' fill-opacity='0.70'/%3E%3Ccircle cx='100' cy='411' r='1.2' fill-opacity='0.35'/%3E%3Ccircle cx='687' cy='233' r='0.7' fill-opacity='0.67'/%3E%3Ccircle cx='531' cy='417' r='0.9' fill-opacity='0.50'/%3E%3Cpath transform='translate(430 118) scale(0.45)' d='M0-9Q.8-.8 9 0 .8.8 0 9-.8.8-9 0-.8-.8 0-9Z' fill-opacity='.8'/%3E%3Cpath transform='translate(830 24) scale(0.60)' d='M0-9Q.8-.8 9 0 .8.8 0 9-.8.8-9 0-.8-.8 0-9Z' fill-opacity='.8'/%3E%3Cpath transform='translate(820 330) scale(0.50)' d='M0-9Q.8-.8 9 0 .8.8 0 9-.8.8-9 0-.8-.8 0-9Z' fill-opacity='.8'/%3E%3Cpath transform='translate(150 300) scale(0.40)' d='M0-9Q.8-.8 9 0 .8.8 0 9-.8.8-9 0-.8-.8 0-9Z' fill-opacity='.8'/%3E%3C/svg%3E"), radial-gradient(90% 60% at 78% 0, color-mix(in srgb, var(--ciel), #fff 20%), transparent 70%), radial-gradient(60% 50% at 0 100%, color-mix(in srgb, var(--ciel), #fff 11%), transparent 75%), linear-gradient(160deg, var(--ciel), color-mix(in srgb, var(--ciel), #000 42%)); box-shadow: 0 0 0 1px color-mix(in srgb, var(--post-filet), transparent 35%), 0 18px 44px #0008; }
+  .post_row:first-of-type { margin-top: 40px !important; }
+  .post_row * { box-sizing: border-box; }
+  .post_row > [id]:empty { position: absolute; }
+
+  /* LE PROFIL : il reste à l'écran pendant la lecture */
+  .post_suit { position: sticky; top: 28px; margin-top: -16px; padding: 0 8px 24px 26px; }
+
+  /* la carte : l'avatar devant, le parchemin derrière */
+  .post_carte { position: relative; height: var(--post-avatar); margin: 0 8px 8px 0; perspective: 1300px; outline: 0; }
+  .post_tour { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .9s cubic-bezier(.3, .9, .3, 1); }
+  .post_carte:hover .post_tour, .post_carte:focus-within .post_tour, .post_carte:focus .post_tour { transform: rotateY(180deg); }
+  .post_avatar, .post_dos { position: absolute; inset: 0; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+  .post_dos { transform: rotateY(180deg); }
+  .post_avatar::after, .post_dos::after { content: ""; position: absolute; z-index: -1; inset: 8px -8px -8px 8px; border: 1px solid var(--post-filet); border-radius: 30px 8px 30px 8px; pointer-events: none; }
+  .post_avatar::before { content: var(--ico); position: absolute; inset: 0; display: grid; place-items: center; border-radius: 30px 8px 30px 8px; background: color-mix(in srgb, var(--ciel), #000 30%); color: color-mix(in srgb, var(--ciel), #fff 22%); font: 400 90px/1 var(--ico-police); }
+  .post_avatar img { position: relative; display: block; width: 100%; height: var(--post-avatar); border-radius: 30px 8px 30px 8px; object-fit: cover; box-shadow: 0 12px 28px #0009; }
+
+  /* le dos de la carte : tous les champs du profil */
+  .post_champs { height: 100%; padding: 16px 15px 32px; overflow: auto; border-radius: 30px 8px 30px 8px; background: linear-gradient(165deg, #f5ead0, #e3cf9f); box-shadow: 0 12px 28px #0009; scrollbar-width: thin; scrollbar-color: var(--post-filet) transparent; font-size: 12px; line-height: 1.6; color: var(--post-encre); }
+  .user_field { margin: 0 0 11px; }
+  .user_field.post_vide, .field_separator { display: none; }
+  .field_label { display: block; margin: 0 0 2px; font: 400 15px/1.2 var(--font-3); letter-spacing: 1px; text-transform: uppercase; color: var(--mai); }
+  .field_label[data-nom] { font-size: 0; }
+  .field_label[data-nom]::before { content: attr(data-nom); font-size: 15px; }
+  .field_content { text-align: left; }
+  .field_content img { max-width: 100%; height: auto; }
+  .field_content :is(strong, b) { color: var(--mai); background: none; -webkit-text-fill-color: currentColor; }
+  .profile_stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0 0 13px; text-align: center; }
+  .profile_stats:empty { display: none; }
+  .profile_stats .user_field { display: flex; flex-direction: column-reverse; margin: 0; padding: 7px 3px 5px; border: 1px solid var(--post-filet); border-radius: 8px; }
+  .profile_stats .field_label, .profile_stats .field_label[data-nom]::before { margin: 0; font: 400 10px/1.4 var(--font); letter-spacing: .4px; text-transform: none; color: inherit; }
+  .profile_stats .field_label[data-nom] { font-size: 0; }
+  .profile_stats .field_content { text-align: center; font: 400 15px/1.3 Grimoire, serif; color: var(--mai); }
+
+  /* sous l'avatar : la maison, la devise, les quatre infos, les liens */
+  .post_rank { position: relative; z-index: 3; display: block; width: fit-content; max-width: 244px; margin: -25px auto 0; padding: 8px 22px 6px; border-radius: 30px; background: var(--post-clair); color: color-mix(in srgb, var(--ciel), #000 10%); box-shadow: 0 5px 14px #0007; text-align: center; font: 400 15px/1.1 var(--font-3); letter-spacing: 2px; text-transform: uppercase; transform: translateX(4px); }
+  .post_rank:empty { display: none; }
+  .post_rank > * { all: unset; }
+  .post_devise { margin: 9px 0 12px; text-align: center; font: italic 400 11.5px/1.4 var(--font-4); color: color-mix(in srgb, var(--post-clair), transparent 28%); }
+  .post_infos:empty, .post_devise:empty { display: none; }
+  .post_infos { margin: 0 0 4px; }
+  .post_info { display: grid; grid-template-columns: 24px minmax(0, 1fr); align-items: center; gap: 12px; padding: 8px 4px; border-bottom: 1px solid color-mix(in srgb, var(--post-clair), transparent 83%); font: 400 12.5px/1.35 var(--font); color: #fbf3df; }
+  .post_info:last-child { border: 0; }
+  .post_info .cp { font-size: 16px; text-align: center; color: var(--post-filet); }
+  .post_info small { display: block; font-size: 8.5px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: color-mix(in srgb, var(--post-clair), transparent 40%); }
+  .post_info b { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-weight: 400; color: inherit; background: none; -webkit-text-fill-color: currentColor; }
+  .profil_contact { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 8px; }
+  .profil_contact a { display: grid; place-items: center; width: 31px; height: 31px; padding: 0; border: 1px solid color-mix(in srgb, var(--post-clair), transparent 62%); border-radius: 50%; background: none; color: var(--post-clair) !important; font-size: 14px; transition: transform .25s, background .25s; }
+  .profil_contact a:hover { transform: translateY(-3px); background: var(--post-clair); color: var(--ciel) !important; }
+  .profil_contact a > * { margin: 0; padding: 0; background: none; color: inherit !important; font-size: 14px; }
+  .profil_contact a img { max-width: 14px; height: auto; }
+
+  /* LE CIEL : GIF, pseudo, date, château ------------------ */
+  .sms_post { position: relative; display: flex; flex-direction: column; min-width: 0; padding: 0 0 30px; }
+  .post_details { position: relative; display: flex; align-items: center; gap: 78px; height: 176px; padding: 0 26px 20px 92px; }
+  .post_details::before, .post_details::after { content: ""; display: var(--post-chateau); position: absolute; right: 0; bottom: 0; width: 330px; height: 150px; pointer-events: none; }
+  .post_details::before { background: color-mix(in srgb, var(--ciel), #000 52%); mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 330 150' preserveAspectRatio='none'%3E%3Cpath d='M0 150C40 128 70 132 96 118 150 104 250 100 330 112V150Z'/%3E%3Cpath d='M84 150V96h14V150Z'/%3E%3Cpath d='M81 96L91.0 70 101 96Z'/%3E%3Cpath d='M108 150V72h22V150Z'/%3E%3Cpath d='M105 72L119.0 32 133 72Z'/%3E%3Cpath d='M128 150V92h46v58Z'/%3E%3Cpath d='M128 92l6-5 6 5 6-5 6 5 6-5 6 5 6-5 4 5Z'/%3E%3Cpath d='M170 150V48h26V150Z'/%3E%3Cpath d='M167 48L183.0 2 199 48Z'/%3E%3Cpath d='M202 150V80h15V150Z'/%3E%3Cpath d='M199 80L209.5 50 220 80Z'/%3E%3Cpath d='M214 150V98l22-16 22 16v52Z'/%3E%3Cpath d='M256 150V62h20V150Z'/%3E%3Cpath d='M253 62L266.0 18 279 62Z'/%3E%3Cpath d='M284 150V88h14V150Z'/%3E%3Cpath d='M281 88L291.0 60 301 88Z'/%3E%3Cpath d='M304 150V76h18V150Z'/%3E%3Cpath d='M301 76L313.0 42 325 76Z'/%3E%3C/svg%3E") 0 0/100% 100%, linear-gradient(90deg, transparent, #000 22%); mask-composite: intersect; }
+  .post_details::after { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 330 150' preserveAspectRatio='none'%3E%3Cg fill='%23ffd98a'%3E%3Crect x='89.8' y='105' width='2.4' height='5' rx='1.2'/%3E%3Crect x='89.8' y='120' width='2.4' height='5' rx='1.2'/%3E%3Crect x='89.8' y='136' width='2.4' height='5' rx='1.2'/%3E%3C/g%3E%3Cg fill='%23ffd98a'%3E%3Crect x='117.8' y='81' width='2.4' height='5' rx='1.2'/%3E%3Crect x='113.8' y='96' width='2.4' height='5' rx='1.2'/%3E%3Crect x='121.8' y='112' width='2.4' height='5' rx='1.2'/%3E%3C/g%3E%3Cg fill='%23ffd98a'%3E%3Crect x='181.8' y='57' width='2.4' height='5' rx='1.2'/%3E%3Crect x='177.8' y='72' width='2.4' height='5' rx='1.2'/%3E%3Crect x='185.8' y='88' width='2.4' height='5' rx='1.2'/%3E%3C/g%3E%3Cg fill='%23ffd98a'%3E%3Crect x='208.3' y='89' width='2.4' height='5' rx='1.2'/%3E%3Crect x='208.3' y='104' width='2.4' height='5' rx='1.2'/%3E%3Crect x='208.3' y='120' width='2.4' height='5' rx='1.2'/%3E%3C/g%3E%3Cg fill='%23ffd98a'%3E%3Crect x='222' y='104' width='3' height='11' rx='1.5'/%3E%3Crect x='229' y='104' width='3' height='11' rx='1.5'/%3E%3Crect x='236' y='104' width='3' height='11' rx='1.5'/%3E%3Crect x='243' y='104' width='3' height='11' rx='1.5'/%3E%3Crect x='250' y='104' width='3' height='11' rx='1.5'/%3E%3C/g%3E%3Cg fill='%23ffd98a'%3E%3Crect x='264.8' y='71' width='2.4' height='5' rx='1.2'/%3E%3Crect x='260.8' y='86' width='2.4' height='5' rx='1.2'/%3E%3Crect x='268.8' y='102' width='2.4' height='5' rx='1.2'/%3E%3C/g%3E%3Cg fill='%23ffd98a'%3E%3Crect x='289.8' y='97' width='2.4' height='5' rx='1.2'/%3E%3Crect x='289.8' y='112' width='2.4' height='5' rx='1.2'/%3E%3Crect x='289.8' y='128' width='2.4' height='5' rx='1.2'/%3E%3C/g%3E%3Cg fill='%23ffd98a'%3E%3Crect x='311.8' y='85' width='2.4' height='5' rx='1.2'/%3E%3Crect x='311.8' y='100' width='2.4' height='5' rx='1.2'/%3E%3Crect x='311.8' y='116' width='2.4' height='5' rx='1.2'/%3E%3C/g%3E%3C/svg%3E") 0 0/100% 100%; filter: drop-shadow(0 0 3px #ffb84d); }
+
+  /* le GIF en vif d'or : les ailes battent au survol */
+  .post_gif { position: relative; z-index: 1; flex: none; width: 104px; height: 104px; border-radius: 50%; box-shadow: 0 0 0 1px #0003, 0 0 26px #ffdf8e55, 0 6px 16px #0008; }
+  .post_gif::before, .post_gif::after { content: ""; display: var(--post-ailes); position: absolute; top: -2px; width: 92px; height: 50px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-76 -34 78 42' preserveAspectRatio='none' fill='%23e3cf9f'%3E%3Cpath d='M0 0C-14-20-40-31-72-27-58-22-50-18-44-14-54-15-64-13-70-10-56-9-47-7-40-3-48-3-54-1-58 3-44 1-22 5 0 0Z'/%3E%3Cpath fill='none' stroke='%237d6d42' stroke-width='.9' d='M-4-1C-20-13-40-21-62-24M-6 0C-22-8-42-11-60-10M-8 1C-20-2-36-2-48 1'/%3E%3C/svg%3E") 0 0/100% 100%; filter: drop-shadow(0 3px 5px #0007); }
+  .post_gif::before { right: 84px; transform-origin: 100% 80%; transform: rotate(4deg); }
+  .post_gif::after { left: 84px; transform-origin: 50% 80%; transform: scaleX(-1) rotate(4deg); }
+  .post_gif span { position: relative; z-index: 1; display: block; width: 100%; height: 100%; border: 2px solid var(--post-filet); border-radius: 50%; background: center/cover color-mix(in srgb, var(--ciel), #000 30%); }
+  .post_gif:hover::before { animation: post-aile-g .28s ease-in-out 5 alternate; }
+  .post_gif:hover::after { animation: post-aile-d .28s ease-in-out 5 alternate; }
+
+  .post_identite { position: relative; z-index: 1; flex: 1; min-width: 0; }
+  .post_pseudo { display: block; color: #fff8e6; font: 400 50px/1.05 Grimoire, serif; text-shadow: 0 2px 10px #0009; }
+  .post_pseudo * { color: #fff8e6 !important; font-weight: 400 !important; font-family: inherit; font-size: inherit !important; text-transform: none; letter-spacing: normal; }
+  .post_pseudo .post_arobase { margin-right: 4px; font: 400 17px/1 var(--font) !important; vertical-align: middle; opacity: .55; }
+  .post_statut { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; margin-top: 9px; font: 400 11px/1.3 var(--font); letter-spacing: 1.2px; text-transform: uppercase; color: color-mix(in srgb, var(--post-clair), transparent 20%); }
+  .post_enligne { display: flex; align-items: center; gap: 8px; font-size: 0; }
+  .post_enligne::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #aaa; }
+  .post_enligne::after { content: "Hors ligne"; font-size: 11px; }
+  .post_enligne.online::before { background: #8fe08a; box-shadow: 0 0 8px #8fe08a; }
+  .post_enligne.online::after { content: "En ligne"; }
+  .post_date { display: flex; align-items: center; gap: 9px; color: inherit; }
+  .post_date::before { content: "·"; }
+  .post_date time { padding: 0; border-radius: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; }
+
+  /* lien du post, citer, éditer, supprimer */
+  .profile-icons { position: absolute; top: 18px; right: 20px; z-index: 3; display: flex; align-items: center; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .profile-icons li { margin: 0; padding: 0; list-style: none; }
+  .profile-icons a:not(.fa-mention) { display: block; color: var(--post-clair); }
+  .profile-icons span { display: grid; place-items: center; width: 27px; height: 27px; border: 1px solid var(--post-filet); border-radius: 50%; background: #0007; color: var(--post-clair); font-size: 11px; transition: background .25s, color .25s; }
+  .profile-icons span:hover { background: var(--post-filet); color: var(--ciel); }
+  .profile-icons .fa-mention { color: var(--post-clair); cursor: pointer; }
+
+  /* LES PAS DU MARAUDEUR : ils avancent avec la lecture */
+  .post_pas { display: var(--post-pas); position: absolute; left: 8px; top: 168px; z-index: 1; width: 34px; height: 0; max-height: calc(100% - 210px); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='76' fill='%23f0dca0'%3E%3Cg transform='translate(10 18) rotate(186)'%3E%3Cg%3E%3Cpath d='M.4-13C4-13 5.4-9.4 5.1-5.6 4.9-2.6 3.9-.6 3.5 2.2L-2.9 2.6C-3.1-.2-4.9-3-4.8-6.8-4.7-10.6-2.6-13 .4-13Z'/%3E%3Cpath d='M-3 5.2L3.5 4.8C4.3 9.4 3.2 12.4.5 12.5-2.4 12.6-3.5 9.6-3 5.2Z'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate(24 56) rotate(174)'%3E%3Cg%3E%3Cpath d='M.4-13C4-13 5.4-9.4 5.1-5.6 4.9-2.6 3.9-.6 3.5 2.2L-2.9 2.6C-3.1-.2-4.9-3-4.8-6.8-4.7-10.6-2.6-13 .4-13Z'/%3E%3Cpath d='M-3 5.2L3.5 4.8C4.3 9.4 3.2 12.4.5 12.5-2.4 12.6-3.5 9.6-3 5.2Z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") 0 0/34px 76px repeat-y; opacity: .75; mask: linear-gradient(#0003, #000 60px, #000 calc(100% - 46px), transparent); transition: height .5s linear; }
+
+  /* LE PARCHEMIN : le message ----------------------------- */
+  .sms_post > .flex { flex: 1; display: flex; min-width: 0; }
+  .sms_post_message { position: relative; z-index: 2; flex: 1; display: flex; flex-direction: column; min-width: 0; margin: -18px -14px 0 50px; }
+  .post_message { position: relative; flex: 1; display: flex; flex-direction: column; padding: 34px 44px 44px; border-radius: 3px 18px 3px 18px; background: var(--post-papier); box-shadow: var(--post-ombre); text-align: justify; font: 400 15px/1.75 var(--font); color: var(--post-encre); }
+  /* la feuille de dessous */
+  .post_message::before { content: ""; position: absolute; z-index: -1; inset: 5px -5px -7px 6px; border-radius: inherit; background: var(--post-papier2); box-shadow: 0 8px 20px #0006; transform: rotate(.45deg); }
+  /* le sceau de cire, à cheval sur le bord */
+  .post_message::after { content: var(--ico); display: var(--post-sceau); place-items: center; position: absolute; left: 50%; bottom: -31px; z-index: 3; width: 66px; height: 66px; margin-left: -33px; border-radius: 47% 53% 51% 49%/52% 47% 53% 48%; background: radial-gradient(circle at 34% 28%, color-mix(in srgb, var(--cire), #fff 30%), var(--cire) 62%); box-shadow: inset 0 0 0 6px #0000001f, inset 0 0 0 7px #ffffff1f, 0 6px 14px #0008; font: 400 29px/1 var(--ico-police); color: color-mix(in srgb, var(--cire), #000 45%); text-shadow: 0 1px 0 #ffffff47; }
+  .post_texte { position: relative; z-index: 1; overflow-wrap: anywhere; }
+  .post_texte img { max-width: 100%; }
+  .post_texte > strong, .post_texte > div > strong { color: var(--mai); }
+  .post_texte > em, .post_texte > div > em { color: inherit; }
+  /* bas du parchemin : l'animal en filigrane, la signature, les j'aime */
+  .post_pied { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-top: auto; padding-top: 24px; }
+  .post_pied::before { content: var(--ico); position: absolute; right: 26px; bottom: 34px; font: 400 210px/1 var(--ico-police); color: var(--mai); opacity: .055; pointer-events: none; }
+  .signature_div { position: relative; z-index: 1; min-width: 0; overflow: hidden; text-align: left; font: 400 24px/1.25 Handwriting, cursive; color: var(--mai); }
+  .signature_div img { max-width: 100%; max-height: 300px; }
+  .like_button { position: relative; z-index: 1; flex: none; display: flex; align-items: center; gap: 6px; margin-left: auto; padding: 4px 10px; border-radius: 20px; background: #fffdf8; box-shadow: 0 2px 8px #0003; cursor: pointer; }
+  .like_button .rep-button { display: flex; align-items: center; gap: 4px; padding: 2px 4px; color: #3d3833; font-size: 12px; }
+  .like_button img { display: block; width: 20px; height: 20px; }
+  .like_list { padding: 10px 0 0 4px; font: 400 11px/1.5 var(--font); color: color-mix(in srgb, var(--post-clair), transparent 25%); }
+  .like_list p { max-width: 40%; margin: 0; padding: 0; background: none; font-size: 11px; text-align: left; color: inherit; }
+  .like_list a { color: var(--post-clair); }
+
+  /* POST D'ANNEXE : toute la largeur, sans profil ni ciel -- */
+  .post_row:has(.annexe) { display: block; margin: 0 0 20px !important; padding: 20px; border-radius: var(--radius); background: var(--neutral); box-shadow: none; }
+  .post_row:has(.annexe) :is(.post_profile, .post_gif, .post_pas) { display: none; }
+  .post_row:has(.annexe) .sms_post { padding: 0; }
+  .post_row:has(.annexe) .post_details { height: auto; min-height: 30px; padding: 0 6px; }
+  .post_row:has(.annexe) :is(.post_details, .post_message, .post_pied)::before, .post_row:has(.annexe) :is(.post_details, .post_message)::after { display: none; }
+  .post_row:has(.annexe) .post_pseudo { display: inline-block; font-size: 24px; margin-right: 14px; }
+  .post_row:has(.annexe) .post_statut { display: inline-flex; margin: 0; }
+  .post_row:has(.annexe) .profile-icons { top: 0; right: 0; }
+  .post_row:has(.annexe) .sms_post_message { margin: 0; }
+  .post_row:has(.annexe) .post_message { padding: 12px 10px 0; background: none; box-shadow: none; }
+
+  /* message publicitaire de Forumactif : sans profil */
+  .post--0 { display: block; background: var(--panneau); }
+  .post--0 :is(.post_profile, .post_gif, .post_pas, .profile-icons, .post_statut, .post_pied) { display: none; }
+  .post--0 .sms_post { padding: 0; }
+  .post--0 .post_details { height: auto; padding: 14px 26px; }
+  .post--0 .post_details::before, .post--0 .post_details::after, .post--0 .post_message::before, .post--0 .post_message::after { display: none; }
+  .post--0 .post_pseudo { font-size: 20px; }
+  .post--0 .sms_post_message { margin: 0; }
+  .post--0 .post_message { padding: 10px 20px 20px; background: none; box-shadow: none; }
+
+  /* PETITS ÉCRANS */
+  @media (max-width: 900px) {
+    .post_row { display: block; }
+    .post_suit { position: static; max-width: 320px; margin: -16px auto 0; padding: 0 14px 16px; }
+    .post_details { gap: 20px; height: auto; padding: 58px 18px 40px; }
+    .post_gif { width: 80px; height: 80px; }
+    .post_gif::before, .post_gif::after, .post_pas { display: none; }
+    .post_pseudo { font-size: 34px; }
+    .sms_post_message { margin: -18px 8px 0; }
+    .post_message { padding: 24px 20px 44px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .post_tour, .post_pas { transition: none; }
+    .post_gif::before, .post_gif::after { animation: none !important; }
+  }
+}
+
+/* LA NUIT */
+[data-color-scheme="dark"] .post-ctnr:not(.bubble *) {
+  --post-filet: #ced9d3;
+  --post-encre: #d3dad6;
+  --post-papier: radial-gradient(120% 60% at 50% 0, #18221e, #0f1613);
+  --post-papier2: #22302a;
+  --post-ombre: 0 14px 34px #000a, inset 0 0 0 1px #ced9d32e;
+  .post_row { --mai: #aab4c6; }
+  .post_row:has(.post_pseudo [style*="#670404" i]) { --mai: #f08078; }
+  .post_row:has(.post_pseudo [style*="#215037" i]) { --mai: #6fcf97; }
+  .post_row:has(.post_pseudo [style*="#243565" i]) { --mai: #93b2f2; }
+  .post_row:has(.post_pseudo [style*="#B79415" i]) { --mai: #e6c25c; }
+  .post_rank { background: #dfe7e2; }
+  .post_champs { background: linear-gradient(165deg, #1c2a25, #101a16); }
+  .post_gif::before, .post_gif::after { filter: saturate(.25) brightness(1.15) drop-shadow(0 3px 5px #0007); }
+}
+@keyframes post-aile-g { to { transform: rotate(-20deg); } }
+@keyframes post-aile-d { to { transform: scaleX(-1) rotate(-20deg); } }
+
+/* =========================================================
    ANNEXES : LE GRIMOIRE
    Un post qui contient <div class="annexe"> devient un grimoire
    (le code JavaScript « annexes » fabrique les blocs).
    Les couleurs suivent --co-1 et --co-3, de jour comme de nuit.
    ========================================================= */
 
-/* LE POST : toute la largeur, sans profil ni cadre, mais avec la date et les boutons */
-.post_row:has(.annexe) .post_profile,
-.post_message:has(.annexe)::before, .post_message:has(.annexe)::after { display: none; }
-.post_message:has(.annexe) { padding: 12px 10px 40px; background: none; border: 0; }
+/* la présentation du post d'annexe est dans la partie « LES POSTS » */
 /* le texte brut reste caché le temps que le grimoire s'ouvre (il revient seul si le JavaScript manque) */
 .annexe { container-type: inline-size; text-align: left; }
 .annexe:not(.ax-pret) { opacity: 0; animation: ax-secours 0s 3s forwards; }
